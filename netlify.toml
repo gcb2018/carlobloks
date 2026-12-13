@@ -2,17 +2,14 @@
   publish = "public"
   command = "hugo"
 
-[context.production.environment]
-  HUGO_VERSION = "0.79.0"
-  HUGO_ENV = "production"
+# One Hugo version for production, deploy previews and branch deploys.
+[build.environment]
+  HUGO_VERSION = "0.154.5"
   HUGO_ENABLEGITINFO = "true"
-  
-[context.branch-deploy.environment]
-  HUGO_VERSION = "0.79.0"
 
-[context.deploy-preview.environment]
-  HUGO_VERSION = "0.79.0"
-  
+[context.production.environment]
+  HUGO_ENV = "production"
+
 [context.deploy-preview]
   command = "hugo -b $DEPLOY_PRIME_URL --buildFuture"
 
@@ -20,13 +17,14 @@
   command = "hugo -b $DEPLOY_PRIME_URL --buildFuture"
 
 [[redirects]]
-  from = "http://localhost:1313/blog/story-mapping-in-short"
+  from = "/blog/story-mapping-in-short"
   to = "/blog/story-discovery-in-short"
   status = 301
   force = true
 
+# Always send the default Netlify address to the real domain.
 [[redirects]]
   from = "https://carlobloks.netlify.app/*"
   to = "https://www.carlobloks.com/:splat"
   status = 301
-  force = true #COMMENT: ensure that we always redirect
+  force = true
