@@ -15,7 +15,7 @@ TocOpen: true
 
 Curious what others [say about me](/testimonials/)?
 
-Freelance Digital Product Owner with 14+ years of experience helping teams turn ideas into reliable, user-focused digital products.
+Freelance Product Owner and Product Manager with 14+ years of experience helping teams turn ideas into reliable, user-focused digital products.
 
 Over the years, I’ve led cross-functional Agile teams across industries and countries, always focused on creating products that make sense for both users and the business. Known for bridging the gap between strategy and technology, translating complex ideas into clear priorities and deliverables that move teams forward.
 
