@@ -1,8 +1,8 @@
 {{- $images := split (.Get "images") "," -}}
 {{- $id := printf "carousel-%s" (md5 (delimit $images "")) -}}
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
-<script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+<link rel="stylesheet" href="/vendor/splide/splide.min.css">
+<script src="/vendor/splide/splide.min.js"></script>
 
 <style>
   .splide__slide {

@@ -8,7 +8,7 @@ ShowToc: false
 ---
 So you might have tried upgrading your Unifi devices via the controller and for some reason it did not work. Usually this means that the download of the firmware-file failed and chances are big this happens for one of your Switches. In my usecase I am manually upgrading the US-8-60W.
 
-First you download the latest ```.bin```-file from the [Downloads](https://www.ui.com/download/unifi-switching-routing/unifi-switch-8-60w) page. Make sure to put it in the Downloads-folder on your Macbook in order to follow the steps I have specified below, else you need aadjust accordingly.
+First you download the latest ```.bin```-file from the [Downloads](https://ui.com/download) page. Make sure to put it in the Downloads-folder on your Macbook in order to follow the steps I have specified below, else you need aadjust accordingly.
 
 Open the Terminal app and add the following command:
 
