@@ -22,6 +22,12 @@
   status = 301
   force = true
 
+# The post list moved from the homepage to /blog/.
+[[redirects]]
+  from = "/page/*"
+  to = "/blog/page/:splat"
+  status = 301
+
 # Always send the default Netlify address to the real domain.
 [[redirects]]
   from = "https://carlobloks.netlify.app/*"

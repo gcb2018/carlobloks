@@ -1,0 +1,59 @@
+{{- define "main" }}
+{{- $h := .Site.Params.home }}
+<section class="home-hero">
+  <div class="home-hero-text">
+    <p class="home-name">Hi, I'm Carlo 👋</p>
+    <h1>{{ $h.headline }}</h1>
+    <p class="home-intro">{{ $h.intro | markdownify }}</p>
+    <p class="home-availability">{{ .Site.Params.availability }}</p>
+    <div class="home-actions">
+      <a class="home-button" href="{{ "about/#get-in-touch" | relURL }}">Get in touch</a>
+      <a class="home-link" href="{{ "resume/" | relURL }}">View my resume</a>
+    </div>
+  </div>
+  <img src="{{ "images/carlo2.png" | relURL }}" alt="Portrait of Carlo Bloks" width="200" height="200">
+</section>
+
+<section class="home-section" id="work">
+  <h2>Things I'm building</h2>
+  <div class="home-grid">
+    {{- range $h.products }}
+    <article class="home-card">
+      <h3>{{ .name }}</h3>
+      <p>{{ .text | markdownify }}</p>
+      <p class="home-card-links">
+        {{- range .links }}<a href="{{ .url }}">{{ .label }}</a>{{ end -}}
+      </p>
+    </article>
+    {{- end }}
+  </div>
+  <h2>Client work</h2>
+  <ul class="home-clients">
+    {{- range $h.clients }}
+    <li><strong>{{ .name }}</strong><span>{{ .text | markdownify }}</span></li>
+    {{- end }}
+  </ul>
+  <p><a class="home-link" href="{{ "resume/" | relURL }}">More about my experience</a></p>
+</section>
+
+<section class="home-section">
+  <h2>What others say</h2>
+  {{- range $h.quotes }}
+  <figure class="home-quote">
+    <blockquote>“{{ .text }}”</blockquote>
+    <figcaption>{{ .name }}, {{ .role }}</figcaption>
+  </figure>
+  {{- end }}
+  <p><a class="home-link" href="{{ "testimonials/" | relURL }}">Read all testimonials</a></p>
+</section>
+
+<section class="home-section">
+  <h2>Latest from the blog</h2>
+  <ul class="home-posts">
+    {{- range first 3 (where .Site.RegularPages "Section" "blog").ByDate.Reverse }}
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2006" }}</time></li>
+    {{- end }}
+  </ul>
+  <p><a class="home-link" href="{{ "blog/" | relURL }}">All posts</a></p>
+</section>
+{{- end }}

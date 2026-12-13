@@ -16,15 +16,21 @@ languages:
         weight: 1
         menu:
             main:
-                - name: About Me
-                  url: about/
+                - name: Work
+                  url: /#work
                   weight: 5
+                - name: About
+                  url: about/
+                  weight: 10
                 - name: Resume
                   url: resume/
-                  weight: 10
-                - name: Booklist
-                  url: blog/booklist-2021/
                   weight: 15
+                - name: Testimonials
+                  url: testimonials/
+                  weight: 20
+                - name: Blog
+                  url: blog/
+                  weight: 25
 outputs:
     home:
         - HTML
@@ -33,7 +39,14 @@ outputs:
 
 params:
     env: production
-    description: "This is my personal website. I'll share some of my interest as well as what I am currently working on. Feel free to reach out 🚀"
+    description: "Carlo Bloks is a freelance Product Owner who also builds. 14+ years of experience turning ideas into reliable, user-focused digital products."
+    # Shown on the homepage and the resume. Change it here only.
+    availability: "Open to conversations for spring 2027"
+    schema:
+        publisherType: Person
+        sameAs:
+            - "https://www.linkedin.com/in/carlobloks"
+            - "https://github.com/gcb2018/"
     # author: ["Me", "You"] # multiple authors
     ShowReadingTime: false
     defaultTheme: dark
@@ -56,13 +69,36 @@ params:
             - name: Tags
               url: tags
 
-    homeInfoParams:
-        Title: "Hi \U0001F44B"
-        Content: >
-            My name is Carlo and I am a **Freelance Product Owner / Digital Experience Manager** and constantly seeking new things to learn
-
-        Content2: >
-            > Some of those things I'll share here...
+    home:
+        headline: "Product Owner who also builds"
+        intro: "I'm a freelance Product Owner with 14+ years of experience helping teams turn ideas into reliable, user-focused digital products. In my own time I design, build and ship products myself."
+        products:
+            - name: Lokee
+              text: "An iOS app with travel phrases you can use on the spot. Find the phrase, hear how it sounds and use it, even offline."
+              links:
+                  - label: lokeeapp.com
+                    url: "https://www.lokeeapp.com"
+                  - label: Why I built it
+                    url: "/blog/lokee-travel-phrases-app/"
+            - name: PLOTT
+              text: "A planning app for home renovations that I'm building with a co-founder. Tasks, budget and documents in one place, on a timeline that moves along when something shifts."
+              links:
+                  - label: plottbuild.com
+                    url: "https://www.plottbuild.com"
+        clients:
+            - name: Elektramat
+              text: "Digital Product Owner at a Dutch electrical wholesaler that sells online to professionals and consumers. My current assignment."
+            - name: Omron Healthcare
+              text: "Product Owner for a multi-country Salesforce platform and omnichannel order management."
+            - name: Allianz Direct
+              text: "European Product Owner for a new, harmonized website and sales funnels used across several countries."
+        quotes:
+            - text: "Carlo is one of the rare product owners that combines a deep technological understanding with a clear product vision and strong communication skills."
+              name: Tobias Siebert
+              role: "Senior Software Developer at Allianz Global Digital Factory"
+            - text: "At Allianz Direct Carlo was able to bring a diverse group of technical and non technical people together in a high performing cohesive team."
+              name: Des Field Corbett
+              role: "CIO Allianz Direct"
 
     socialIcons:
         - name: linkedin
