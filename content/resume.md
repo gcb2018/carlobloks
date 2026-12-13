@@ -31,7 +31,7 @@ As you can read in the [About Me section](/about/) I have the _"sheer desire to 
 
 I truly own the topic/product/journey end-2-end. It starts with knowing the relevant data and checking the dashboards/data daily. All the way to knowing all customer journeys and making sure we build & improve (e.g. with A/B-testing, UX Research) incrementally and monitoring the production assets.
 
-I also like to describe myself as a Technical PO as I am used to diving into the different tools myself. I know my way around all the tools/services used by the team and don't shy away from diving in myself if it helps the team. For instance, in case of an incident I have no issues in opening up the monitoring & logging tools to see how we can solve the incident for the users. I feel it's truly necessary for a PO to understand the tools the experts in the team work with to make sure I understand the possibilities and limitations. 
+I also like to describe myself as a Technical PO as I am used to diving into the different tools myself. I know my way around all the tools/services used by the team and don't shy away from diving in myself if it helps the team. For instance, in case of an incident I have no issues in opening up the monitoring & logging tools to see how we can solve the incident for the users. I feel it's truly necessary for a PO to understand the tools the experts in the team work with to make sure I understand the possibilities and limitations. I use AI the same way: as a tool to get from idea to working product faster. 
 
 ### Current assignment: Elektramat
 
@@ -39,7 +39,7 @@ I currently work as a Digital Product Owner at [Elektramat](https://www.elektram
 
 ### Omron Healthcare
 
-Before Elektramat I was booked by Omron Healthcare. Without diving too deep into the details: I supported Omron as a Product Owner in the further development and automation of their multi-country platform in Salesforce (SFCC/SFSC/SFMC) as well as their omnichannel order management platform. Furthermore, I was fully involved in the automated E2E-tests setup as well as managing the Roadmap for the next 1-2 Qs to make sure the team works on the topics that deliver the most value to both users & business.
+Before Elektramat I did an assignment for the Dutch government, and before that I was booked by Omron Healthcare. Without diving too deep into the details: I supported Omron as a Product Owner in the further development and automation of their multi-country platform in Salesforce (SFCC/SFSC/SFMC) as well as their omnichannel order management platform. Furthermore, I was fully involved in the automated E2E-tests setup as well as managing the Roadmap for the next 1-2 Qs to make sure the team works on the topics that deliver the most value to both users & business.
 
 ### Allianz Direct
 

@@ -70,6 +70,7 @@ params:
               url: tags
 
     home:
+        title: "Carlo Bloks | Product Owner who also builds"
         headline: "Product Owner who also builds"
         intro: "I'm a freelance Product Owner and Product Manager with 14+ years of experience turning ideas into products people actually use. I connect business and development teams, from first idea to daily use, with AI where it makes sense. In my own time, I design, build and ship products myself."
         products:

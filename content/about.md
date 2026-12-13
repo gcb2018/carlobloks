@@ -8,7 +8,7 @@ TocOpen: true
 ---
 
 ### About me 
-I'm a freelance Product Owner who also builds: I help teams ship digital products, and I make my own.
+I'm a freelance Product Owner and Product Manager who also builds: I help teams ship digital products, and I make my own.
 
 The sheer desire to get ahead, solve problems and improve everyday. That's what drives me both in my personal and professional life. I like challenging the status quo and trying out completely new approaches.
 
