@@ -86,6 +86,8 @@ params:
               links:
                   - label: plottbuild.com
                     url: "https://www.plottbuild.com"
+                  - label: Why we're building it
+                    url: "/blog/plott-renovation-planning-app/"
         clients:
             - name: Elektramat
               text: "Digital Product Owner at a Dutch electrical wholesaler that sells online to professionals and consumers. My current assignment."
