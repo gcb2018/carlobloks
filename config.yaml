@@ -1,4 +1,4 @@
-baseURL: "/"
+baseURL: "https://www.carlobloks.com/"
 title: Carlo Bloks 😎
 pagination:
     pagerSize: 5
