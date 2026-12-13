@@ -7,21 +7,23 @@ tags: ["resume", "cv"]
 ShowToc: true
 TocOpen: true
 ---
-## Digital Product Owner / Digital Experience Manager
+## Product Owner who also builds
 
 [hi@carlobloks.com](mailto:hi@carlobloks.com) | [LinkedIn](https://www.linkedin.com/in/carlobloks/) | [+31614873993](tel:+31614873993)
 
-*I am currently not available as I am fully booked until July '26*
+*{{< availability >}}*
 
 Curious what others [say about me](/testimonials/)?
 
-Freelance Digital Product Owner with 14+ years of experience helping teams turn ideas into reliable, user-focused digital products.
+Freelance Product Owner and Product Manager with 14+ years of experience helping teams turn ideas into reliable, user-focused digital products.
 
 Over the years, I’ve led cross-functional Agile teams across industries and countries, always focused on creating products that make sense for both users and the business. Known for bridging the gap between strategy and technology, translating complex ideas into clear priorities and deliverables that move teams forward.
 
 I’m naturally curious and love understanding how things work, whether it’s the architecture behind a platform, the data driving a dashboard, or the small UX/UI tweaks that make a big difference. That curiosity keeps me exploring new tools and smarter ways of building products.
 
-As my current assignment wraps up later this year, I’m starting to look ahead to new opportunities for early 2026. If your team values a pragmatic, tech-savvy Product Owner who enjoys connecting people, processes, and technology — I’d love to connect.
+I also build products myself. I launched [Lokee](https://www.lokeeapp.com), an iOS app with travel phrases, and I'm building [PLOTT](https://www.plottbuild.com), a planning app for home renovations, together with a co-founder. It keeps me close to the work I ask of my teams.
+
+If you value a pragmatic, tech-savvy Product Owner who enjoys connecting people, processes, and technology, I'd love to connect.
 
 ### How I work
 
@@ -29,20 +31,24 @@ As you can read in the [About Me section](/about/) I have the _"sheer desire to 
 
 I truly own the topic/product/journey end-2-end. It starts with knowing the relevant data and checking the dashboards/data daily. All the way to knowing all customer journeys and making sure we build & improve (e.g. with A/B-testing, UX Research) incrementally and monitoring the production assets.
 
-I also like to describe myself as a Technical PO as I am used to diving into the different tools myself. I know my way around all the tools/services used by the team and don't shy away from diving in myself if it helps the team. For instance, in case of an incident I have no issues in opening up the monitoring & logging tools to see how we can solve the incident for the users. I feel it's truly necessary for a PO to understand the tools the experts in the team work with to make sure I understand the possibilities and limitations. 
+I also like to describe myself as a Technical PO as I am used to diving into the different tools myself. I know my way around all the tools/services used by the team and don't shy away from diving in myself if it helps the team. For instance, in case of an incident I have no issues in opening up the monitoring & logging tools to see how we can solve the incident for the users. I feel it's truly necessary for a PO to understand the tools the experts in the team work with to make sure I understand the possibilities and limitations. I use AI the same way: as a tool to get from idea to working product faster. 
 
-### At my last assignment
+### Current assignment: Elektramat
 
-My previous assignment I was booked by Omron Healthcare. Without diving too deep into the details: I've been supporting Omron as a Product Owner in the further development and automation of their multi-country platform in Salesforce (SFCC/SFSC/SFMC) as well as their omnichannel order management platform. Furthermore, I was fully involved in the automated E2E-tests setup as well as managing the Roadmap for the next 1-2 Qs to make sure the team works on the topics that deliver the most value to both users & business.
+I currently work as a Digital Product Owner at [Elektramat](https://www.elektramat.nl), a Dutch electrical wholesaler that sells online to both professionals and consumers.
 
-### Before Omron
+### Omron Healthcare
+
+Before Elektramat I did an assignment for the Dutch government, and before that I was booked by Omron Healthcare. Without diving too deep into the details: I supported Omron as a Product Owner in the further development and automation of their multi-country platform in Salesforce (SFCC/SFSC/SFMC) as well as their omnichannel order management platform. Furthermore, I was fully involved in the automated E2E-tests setup as well as managing the Roadmap for the next 1-2 Qs to make sure the team works on the topics that deliver the most value to both users & business.
+
+### Allianz Direct
 
 Together with the experts in my team we have shaped the digital landscape of all operating entities within Allianz Direct (previously known as Allsecur NL). We have developed brand new harmonized digital experiences with the latest technologies and insights that are being used by countries like NL/DE/IT/ES. 
 
 I was responsible for building and improving the website and the sales-funnels, including the external integrations.
 
 From the website UX/UI to the brand voice. From all documents to the omni-channel customer communication. From tracking & analytics to the DMP and Experience Manager.
-We implemented and optimized the entire Adobe suite to enable the 4 countries countries in achieving their goals.
+We implemented and optimized the entire Adobe suite to enable the 4 countries in achieving their goals.
 
 --- 
 
@@ -55,7 +61,7 @@ Github / Jenkins / Kibana / Kafka Operatr / Grafana / Sketch / Adobe CC / Adobe 
 
 ### Work together? Get in touch!
 
-*I am currently not available as I am fully booked until July '26*
+*{{< availability >}}*
 
 Curious about working together or have a (micro-) job you need to get done? Feel free to get in touch and drop me a line in the form below.
 

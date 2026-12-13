@@ -26,7 +26,7 @@
 {{- end -}}
 {{- end }}
 {{- end }}
-<meta name="twitter:title" content="{{ .Title }}"/>
+<meta name="twitter:title" content="{{ if .IsHome }}{{ .Site.Params.home.title | default .Title }}{{ else }}{{ .Title }}{{ end }}"/>
 <meta name="twitter:description" content="{{ with .Description }}{{ . }}{{ else }}{{if .IsPage}}{{ .Summary }}{{ else }}{{ with .Site.Params.description }}{{ . }}{{ end }}{{ end }}{{ end -}}"/>
 {{ with .Site.Params.Social.twitter -}}
 <meta name="twitter:site" content="@{{ . }}"/>
