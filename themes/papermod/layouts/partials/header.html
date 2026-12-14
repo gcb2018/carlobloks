@@ -81,28 +81,6 @@
                     </a>
                 </span>
                 {{- end}}
-                {{ $lang := .Lang}}
-                {{- with $.Site.Home.Translations }}
-                <span class="lang-switch">
-                    <span>|</span>
-                    <ul>
-                        {{- range . -}}
-                        {{- if ne $lang .Lang }}
-                        <li>
-                            <a href="{{- .Permalink -}}" title="{{ .Language.LanguageName | default (.Lang | humanize) }}"
-                                aria-label="{{ .Language.LanguageName | default (.Lang | humanize) }}">
-                                {{- if (and $.Site.Params.displayFullLangName (.Language.LanguageName)) }}
-                                {{- .Language.LanguageName | emojify -}}
-                                {{- else }}
-                                {{- .Lang | humanize -}}
-                                {{- end -}}
-                            </a>
-                        </li>
-                        {{- end -}}
-                        {{- end}}
-                    </ul>
-                </span>
-                {{- end }}
             </span>
         </div>
         {{- $currentPage := . }}
@@ -112,7 +90,7 @@
             {{- $page_url:= $currentPage.RelPermalink  | absLangURL }}
             {{- $is_search := eq ($.Site.GetPage .KeyName).Layout `search` }}
             <li>
-                <a href="{{ .URL | absLangURL }}" title="{{ .Title | default .Name }} {{- cond $is_search (" (Alt + /)" | safeHTMLAttr) ("" | safeHTMLAttr ) }}"
+                <a href="{{ if .Params.english }}{{ .URL | absURL }}{{ else }}{{ .URL | absLangURL }}{{ end }}" title="{{ .Title | default .Name }} {{- cond $is_search (" (Alt + /)" | safeHTMLAttr) ("" | safeHTMLAttr ) }}"
                 {{- cond $is_search (" accesskey=/" | safeHTMLAttr) ("" | safeHTMLAttr ) }}>
                     <span {{- if eq $menu_item_url $page_url }} class="active" {{- end }}>
                         {{- .Name -}}
@@ -121,5 +99,27 @@
             </li>
             {{- end -}}
         </ul>
+        {{- if hugo.IsMultilingual }}
+        <div class="lang-toggle" role="group" aria-label="{{ i18n "language" }}">
+            {{- range collections.Reverse $.Site.Home.AllTranslations }}
+            {{- if eq .Lang $currentPage.Lang }}
+            <span aria-current="true">{{ .Lang | upper }}</span>
+            {{- else }}
+            {{- /* Go to the same page in the other language, or its homepage. */}}
+            {{- $target := . }}
+            {{- range where $currentPage.Translations "Lang" .Lang }}{{ $target = . }}{{ end }}
+            <a href="{{ $target.Permalink }}" lang="{{ .Lang }}" hreflang="{{ .Lang }}" title="{{ .Language.LanguageName }}" aria-label="{{ .Language.LanguageName }}">{{ .Lang | upper }}</a>
+            {{- end }}
+            {{- end }}
+        </div>
+        <script>
+            // Remember the chosen language. head.html uses it.
+            document.querySelectorAll('.lang-toggle a').forEach(function (a) {
+                a.addEventListener('click', function () {
+                    try { localStorage.setItem('pref-lang', a.lang); } catch (e) {}
+                });
+            });
+        </script>
+        {{- end }}
     </nav>
 </header>

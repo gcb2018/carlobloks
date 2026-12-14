@@ -1,0 +1,11 @@
+/* Language toggle: far right on desktop, next to the name on a phone. */
+.nav .logo { margin-inline-end: auto; }
+.nav .menu { margin-inline-end: 0; }
+.lang-toggle { display: flex; align-self: center; margin: 0 var(--gap); padding: 2px; border: 1px solid var(--border); border-radius: 999px; line-height: 1; }
+.lang-toggle a, .lang-toggle span { padding: 7px 11px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+.lang-toggle span { background: #ee9c51; color: #1d1e20; }
+.lang-toggle a { color: var(--secondary); }
+.lang-toggle a:hover { color: var(--primary); }
+@media screen and (max-width: 768px) {
+  .nav .menu { order: 3; flex-basis: 100%; margin-inline-end: var(--gap); }
+}

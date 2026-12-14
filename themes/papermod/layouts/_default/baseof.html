@@ -15,7 +15,7 @@
 {{- print " dark" }}
 {{- end -}}
 " id="top">
-<button class="skip-main" onclick="(_ => document.querySelector('.main').focus())()">Skip to content</button>
+<button class="skip-main" onclick="(_ => document.querySelector('.main').focus())()">{{ i18n "skip_to_content" }}</button>
 
 
     {{- partialCached "header.html" . .Page}}
