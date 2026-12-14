@@ -8,17 +8,13 @@
 .home-button { padding: 10px 20px; border-radius: var(--radius); background: var(--accent); color: #1d1e20; font-weight: 600; }
 .home-button:hover { background: var(--accent-light); }
 .home-link, .home-card-links a { color: var(--accent); border-bottom: 1px solid var(--secondary); }
-.home-link:hover, .home-card-links a:hover, .home-posts a:hover { border-bottom: 1px solid var(--primary); }
+.home-link:hover, .home-card-links a:hover { border-bottom: 1px solid var(--primary); }
 .home-section { padding: 56px 0; color: var(--content); line-height: 1.6; scroll-margin-top: 16px; }
 .home-section h2 { font-size: 28px; color: var(--primary); margin-bottom: 28px; }
 .home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
 .home-card { display: flex; flex-direction: column; padding: var(--gap); border-radius: var(--radius); background: var(--entry); }
 .home-card h3 { color: var(--primary); font-size: 20px; margin-bottom: 8px; }
 .home-card-links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: auto; padding-top: 16px; }
-.home-posts { list-style: none; padding: 0; margin-bottom: 20px; }
-.home-posts a { color: var(--primary); }
-.home-posts li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--tertiary); }
-.home-posts time { color: var(--secondary); font-size: 14px; white-space: nowrap; }
 /* The portrait is already at the top of the homepage. */
 body:has(.home-hero) .footer .avatar { display: none; }
 @media screen and (max-width: 600px) {

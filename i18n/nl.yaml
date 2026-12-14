@@ -15,10 +15,10 @@
   translation: "Eigen projecten"
 
 - id: home_blog
-  translation: "Nieuwste blogposts (Engels)"
+  translation: "Nieuw op de blog"
 
 - id: home_posts
-  translation: "Alle blogposts (Engels)"
+  translation: "Alles op de blog"
 
 - id: skip_to_content
   translation: "Naar de inhoud"
@@ -100,3 +100,9 @@
 
 - id: cm_other
   translation: "Switch to English"
+
+- id: notes_more
+  translation: "Toon oudere notes"
+
+- id: reading_time
+  translation: "{{ . }} min lezen (Engels)"

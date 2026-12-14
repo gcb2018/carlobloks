@@ -1,0 +1,8 @@
+{{- /* One article in the list. assets/js/notes.js makes the same rows for notes. */ -}}
+{{- $image := "" -}}
+{{- with findRE `/images/[^)\s",]+` .RawContent 1 }}{{ $image = index . 0 }}{{ end -}}
+<a class="post-row" href="{{ .RelPermalink }}">
+  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ if eq .Date.Year now.Year }}{{ .Date | time.Format "2 Jan" }}{{ else }}{{ .Date | time.Format "Jan 2006" }}{{ end }}</time>
+  {{ if $image }}<img class="post-thumb" src="/.netlify/images?url={{ $image | urlquery }}&amp;w=192&amp;h=144&amp;fit=cover" data-full="{{ $image }}" alt="" width="96" height="72" loading="lazy">{{ else }}<span class="post-thumb" aria-hidden="true">✎</span>{{ end }}
+  <span class="post-words"><span class="post-title">{{ .Title }}</span><span class="post-kind">{{ i18n "reading_time" .ReadingTime }}</span></span>
+</a>
