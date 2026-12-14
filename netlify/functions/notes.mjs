@@ -152,7 +152,7 @@ export default async (req, context) => {
   if (picture) await photos.set(id, new Blob([picture.bytes]), { metadata: { type: picture.type } });
   const note = { id, date, text: words, link, title: page.title || null, photo: !!picture };
   await notes.setJSON(id, note);
-  return text('Posted! ' + url.origin + '/notes/' + forVisitors(note).path);
+  return text('Posted! ' + url.origin + '/blog/' + forVisitors(note).path);
 };
 
 export const config = { path: ['/api/notes', '/api/notes/photo/:code'], method: ['GET', 'POST'], rateLimit: { windowSize: 60, windowLimit: 100, aggregateBy: ['ip', 'domain'] } };

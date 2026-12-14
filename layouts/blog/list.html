@@ -1,0 +1,11 @@
+{{- define "main" }}
+<header class="page-header"><h1>{{ .Title }}</h1></header>
+<p class="posts-intro">{{ .Description }}</p>
+{{- /* Articles come from this repo. assets/js/notes.js puts the notes from /api/notes in between. */}}
+<div class="posts" data-notes>
+  {{- range .RegularPages.ByDate.Reverse }}
+  {{ partial "post-row.html" . }}
+  {{- end }}
+</div>
+<button type="button" class="notes-more" hidden>{{ i18n "notes_more" }}</button>
+{{- end }}

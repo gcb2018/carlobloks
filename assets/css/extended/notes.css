@@ -1,13 +1,13 @@
 /* The list: date, picture, title and site. */
-.notes-intro { margin: -8px 0 28px; color: var(--secondary); line-height: 1.6; }
-.note { display: grid; grid-template-columns: 62px 96px 1fr; gap: 18px; align-items: center; margin: 0 -14px; padding: 10px 14px; border-radius: 12px; color: var(--primary); }
-.note:hover { background: var(--entry); }
-.note time { color: var(--secondary); font-size: 14px; white-space: nowrap; }
-.note-thumb { display: flex; align-items: center; justify-content: center; width: 96px; height: 72px; border-radius: 8px; background: var(--field); color: var(--accent); font-size: 26px; font-weight: 700; object-fit: cover; }
-.note-words { min-width: 0; line-height: 1.35; }
-.note-title { display: -webkit-box; overflow: hidden; font-size: 18px; font-weight: 600; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-.note:hover .note-title { color: var(--accent); }
-.note-site { display: block; margin-top: 4px; color: var(--secondary); font-size: 14px; }
+.posts-intro { margin: -8px 0 28px; color: var(--secondary); line-height: 1.6; }
+.post-row { display: grid; grid-template-columns: 70px 96px 1fr; gap: 18px; align-items: center; margin: 0 -14px; padding: 10px 14px; border-radius: 12px; color: var(--primary); }
+.post-row:hover { background: var(--entry); }
+.post-row time { color: var(--secondary); font-size: 14px; white-space: nowrap; }
+.post-thumb { display: flex; align-items: center; justify-content: center; width: 96px; height: 72px; border-radius: 8px; background: var(--field); color: var(--accent); font-size: 26px; font-weight: 700; object-fit: cover; }
+.post-words { min-width: 0; line-height: 1.35; }
+.post-title { display: -webkit-box; overflow: hidden; font-size: 18px; font-weight: 600; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.post-row:hover .post-title { color: var(--accent); }
+.post-kind { display: block; margin-top: 4px; color: var(--secondary); font-size: 14px; }
 .notes-more { margin: 20px 0 40px; padding: 10px 18px; border: 1px solid var(--border); border-radius: 999px; background: none; color: var(--primary); font: inherit; font-size: 15px; cursor: pointer; }
 .notes-more:hover { border-color: var(--accent); }
 
@@ -25,10 +25,10 @@
 .note-go small { color: var(--accent); font-size: 15px; white-space: nowrap; }
 
 @media screen and (max-width: 600px) {
-  .note { grid-template-columns: 84px 1fr; gap: 4px 14px; }
-  .note time { grid-column: 2; grid-row: 2; align-self: start; font-size: 13px; }
-  .note-thumb { grid-row: 1 / 3; width: 84px; height: 63px; }
-  .note-words { align-self: end; }
-  .note-title { font-size: 17px; }
+  .post-row { grid-template-columns: 84px 1fr; gap: 4px 14px; }
+  .post-row time { grid-column: 2; grid-row: 2; align-self: start; font-size: 13px; }
+  .post-thumb { grid-row: 1 / 3; width: 84px; height: 63px; }
+  .post-words { align-self: end; }
+  .post-title { font-size: 17px; }
   .note-page h1 { font-size: 28px; }
 }

@@ -18,7 +18,7 @@
   translation: "Latest from the blog"
 
 - id: home_posts
-  translation: "All posts"
+  translation: "Everything on the blog"
 
 - id: skip_to_content
   translation: "Skip to content"
@@ -89,11 +89,8 @@
 - id: cm_other
   translation: "Naar het Nederlands"
 
-- id: home_notes
-  translation: "All notes"
-
 - id: notes_more
   translation: "Show older notes"
 
-- id: notes_empty
-  translation: "Nothing here yet. Soon!"
+- id: reading_time
+  translation: "{{ . }} min read"

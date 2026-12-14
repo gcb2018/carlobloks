@@ -50,7 +50,13 @@
 # The post list moved from the homepage to /blog/.
 [[redirects]]
   from = "/page/*"
-  to = "/blog/page/:splat"
+  to = "/blog/"
+  status = 301
+
+# The list is one page now.
+[[redirects]]
+  from = "/blog/page/*"
+  to = "/blog/"
   status = 301
 
 # Always send the default Netlify address to the real domain.

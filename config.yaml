@@ -32,9 +32,6 @@ languages:
                 - name: Testimonials
                   url: testimonials/
                   weight: 20
-                - name: Notes
-                  url: notes/
-                  weight: 22
                 - name: Blog
                   url: blog/
                   weight: 25
@@ -56,9 +53,6 @@ languages:
                   weight: 20
                   params:
                       english: true
-                - name: Notes
-                  url: notes/
-                  weight: 22
                 - name: Blog
                   url: blog/
                   weight: 25

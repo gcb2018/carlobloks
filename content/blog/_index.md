@@ -1,4 +1,4 @@
 ---
 title: Blog
-description: Notes on product work, home automation, books and things I am trying out.
+description: Articles, and short notes about things I find, like or think about. In whatever language comes to mind.
 ---
