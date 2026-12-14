@@ -20,9 +20,6 @@
 - id: home_experience
   translation: "Meer over mijn ervaring"
 
-- id: home_testimonials
-  translation: "Lees alle referenties (Engels)"
-
 - id: home_blog
   translation: "Nieuwste blogposts (Engels)"
 

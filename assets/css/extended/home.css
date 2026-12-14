@@ -31,6 +31,3 @@ body:has(.home-hero) .footer .avatar { display: none; }
   .home-clients li { grid-template-columns: 1fr; gap: 4px; }
 }
 .home-more { margin-top: 20px; }
-.hire-card figure { margin: auto 0 0; padding-top: 16px; }
-.hire-card blockquote { margin: 0; padding: 0 0 0 12px; border: 0; border-inline-start: 2px solid #ee9c51; color: var(--primary); font-size: 15px; font-style: italic; }
-.hire-card figcaption { margin-top: 6px; padding-inline-start: 14px; color: var(--secondary); font-size: 13px; }

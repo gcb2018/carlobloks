@@ -20,9 +20,6 @@
 - id: home_experience
   translation: "More about my experience"
 
-- id: home_testimonials
-  translation: "Read all testimonials"
-
 - id: home_blog
   translation: "Latest from the blog"
 
