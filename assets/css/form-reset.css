@@ -31,7 +31,7 @@ form textarea,
   box-sizing: border-box;
   border-radius: 4px;
   border: 1px solid var(--tertiary);
-  background-color: #3B4451;
+  background-color: var(--field);
   padding: 0.75em 1rem;
   margin-bottom: 1.5rem;
 }
@@ -39,7 +39,7 @@ form input:focus,
 form select:focus,
 form textarea:focus,
 .StripeElement:focus {
-  background-color: #3B4451;
+  background-color: var(--field);
   outline-style: solid;
   outline-width: thin;
   outline-color: gray;
@@ -70,8 +70,9 @@ form select {
 }
 
 .submit {
-    background: rgba(100, 128, 250);
-    color: rgba(252, 253, 255);
+    background: var(--accent);
+    color: #1d1e20;
+    font-weight: 600;
     border-radius: 4px;
     border: 1px solid var(--tertiary);
 }

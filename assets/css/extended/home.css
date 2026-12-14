@@ -5,9 +5,9 @@
 .home-intro { color: var(--content); font-size: 18px; line-height: 1.6; }
 .home-availability { margin: 16px 0 24px; color: var(--primary); font-weight: 500; }
 .home-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
-.home-button { padding: 10px 20px; border-radius: var(--radius); background: #ee9c51; color: #1d1e20; font-weight: 600; }
-.home-button:hover { background: #f5b277; }
-.home-link, .home-card-links a { color: #ee9c51; border-bottom: 1px solid var(--secondary); }
+.home-button { padding: 10px 20px; border-radius: var(--radius); background: var(--accent); color: #1d1e20; font-weight: 600; }
+.home-button:hover { background: var(--accent-light); }
+.home-link, .home-card-links a { color: var(--accent); border-bottom: 1px solid var(--secondary); }
 .home-link:hover, .home-card-links a:hover, .home-posts a:hover { border-bottom: 1px solid var(--primary); }
 .home-section { padding: 56px 0; color: var(--content); line-height: 1.6; scroll-margin-top: 16px; }
 .home-section h2 { font-size: 28px; color: var(--primary); margin-bottom: 28px; }

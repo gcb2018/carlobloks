@@ -1,10 +1,10 @@
 /* Small playful touches. Movement only for people who allow it. */
 .bridge { position: relative; display: inline-block; white-space: nowrap; }
-.bridge::after { content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 9px; background: no-repeat center / 100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 11 Q100 -7 198 11' fill='none' stroke='%23ee9c51' stroke-width='3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); }
+.bridge::after { --arch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 11 Q100 -7 198 11' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 9px; background: var(--accent); -webkit-mask: var(--arch) no-repeat center / 100% 100%; mask: var(--arch) no-repeat center / 100% 100%; }
 
 .wave, .rocket { display: inline-block; padding: 0; border: 0; background: none; font: inherit; line-height: inherit; cursor: pointer; }
 .wave { transform-origin: 70% 70%; }
-.wave-reply { margin-inline-start: 8px; color: #ee9c51; font-weight: 600; }
+.wave-reply { margin-inline-start: 8px; color: var(--accent); font-weight: 600; }
 
 
 @media (prefers-reduced-motion: no-preference) {
@@ -23,7 +23,7 @@
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes launch { 0% { transform: none; animation-timing-function: ease-in-out; } 12% { transform: translateY(5px); animation-timing-function: cubic-bezier(.6, 0, .9, .5); } 60% { transform: translate(40vw, -110vh) scale(1.8); opacity: 1; } 61% { transform: translateY(24px); opacity: 0; animation-timing-function: ease-out; } 80% { transform: translateY(24px); opacity: 0; animation-timing-function: ease-out; } 100% { transform: none; opacity: 1; } }
 
-.show-phone { padding: 0; border: 0; border-bottom: 1px solid; background: none; color: #ee9c51; font: inherit; line-height: 1.2; cursor: pointer; }
+.show-phone { padding: 0; border: 0; border-bottom: 1px solid; background: none; color: var(--accent); font: inherit; line-height: 1.2; cursor: pointer; }
 .house-line { display: block; margin: 0 auto 20px; padding: 0; border: 0; background: none; color: var(--secondary); font: inherit; font-size: 13px; line-height: 1.6; cursor: pointer; }
 .house-line[hidden] { display: none; }
 .house-line:hover { color: var(--primary); }

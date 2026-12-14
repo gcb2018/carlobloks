@@ -10,6 +10,25 @@ language toggle: that one first has to save the choice. */ -}}
   "date" (now.UTC.Format "2006-01-02 15:04 UTC")
   "pages" (len (where site.Sites.Default.RegularPages "Section" "blog"))
 -}}
-{{- with slice (resources.Get "js/house.js") (resources.Get "js/playful.js") | resources.Concat "js/site.js" | minify | fingerprint }}
-<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" data-build="{{ $build | jsonify }}"></script>
+{{- /* What the command menu (assets/js/menu.js) can find. Loaded when someone opens it. */ -}}
+{{- $items := slice (dict "g" (i18n "cm_pages") "t" (i18n "cm_home") "u" ("" | relLangURL)) -}}
+{{- range site.Menus.main -}}
+{{- $items = $items | append (dict "g" (i18n "cm_pages") "t" .Name "u" (cond (eq .Params.english true) (.URL | relURL) (.URL | relLangURL))) -}}
+{{- end -}}
+{{- range slice (slice "night" "Night" "Nacht") (slice "espresso" "Espresso" "Espresso") (slice "ocean" "Ocean" "Oceaan") (slice "forest" "Forest" "Bos") -}}
+{{- $items = $items | append (dict "g" (i18n "cm_colours") "t" (cond (eq site.Language.Lang "nl") (index . 2) (index . 1)) "colours" (index . 0) "k" "theme thema color colour kleur") -}}
+{{- end -}}
+{{- $items = $items | append (slice
+  (dict "g" (i18n "cm_contact") "t" (i18n "cm_email") "u" "mailto:hi@carlobloks.com" "k" "mail contact")
+  (dict "g" (i18n "cm_contact") "t" (i18n "cm_phone") "phone" site.Params.phone "k" "call bel phone telefoon contact")
+  (dict "g" (i18n "cm_contact") "t" "LinkedIn" "u" "https://www.linkedin.com/in/carlobloks/" "k" "contact")
+  (dict "g" (i18n "cm_contact") "t" (i18n "cm_cv") "u" (printf "/docs/CV_Carlo_Bloks_%s.pdf" (upper site.Language.Lang)) "k" "resume cv download pdf")
+) -}}
+{{- $items = $items | append (dict "g" (i18n "cm_more") "t" (i18n "cm_other") "lang" true "k" "language taal english engels dutch nederlands") (dict "g" (i18n "cm_more") "t" (i18n "cm_rocket") "rocket" true) -}}
+{{- range (where site.Sites.Default.RegularPages "Section" "blog").ByDate.Reverse -}}
+{{- $items = $items | append (dict "g" (i18n "cm_blog") "t" .Title "u" .RelPermalink "k" (delimit (.Params.tags | default slice) " ")) -}}
+{{- end -}}
+{{- $list := resources.FromString (printf "js/menu.%s.json" site.Language.Lang) (dict "placeholder" (i18n "cm_placeholder") "empty" (i18n "cm_empty") "label" (i18n "command_menu") "items" $items | jsonify) | fingerprint -}}
+{{- with slice (resources.Get "js/menu.js") (resources.Get "js/house.js") (resources.Get "js/playful.js") | resources.Concat "js/site.js" | minify | fingerprint }}
+<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" data-build="{{ $build | jsonify }}" data-menu="{{ $list.RelPermalink }}"></script>
 {{- end }}

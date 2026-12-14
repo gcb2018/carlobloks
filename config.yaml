@@ -104,6 +104,8 @@ outputs:
 
 params:
     env: production
+    # Phone number, reversed and in base64, so simple scrapers can't read it.
+    phone: "Mzk5Mzc4NDE2MTMr"
     description: "Carlo Bloks is a freelance Technical Product Manager and Product Owner who bridges business and technology. 15+ years of experience turning ideas into products people actually use."
     # Shown on the homepage and the resume. Also written out in the description in content/resume.md.
     # The Dutch text is under languages > nl.

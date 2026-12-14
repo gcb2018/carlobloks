@@ -13,6 +13,10 @@
   try { if (localStorage.getItem('pref-lang') === {{ .Lang }}) location.replace({{ .RelPermalink }} + location.search + location.hash); } catch (e) {}
 </script>
 {{- end }}{{ end }}
+<script>
+  // The colours chosen in the command menu. Set here, so the page never flashes in the wrong ones.
+  try { document.documentElement.dataset.colours = localStorage.getItem('pref-colours') || 'night'; } catch (e) {}
+</script>
 <!-- Plausible -->
 <script async src="https://plausible.io/js/pa-mi1AHA0IKEqBAAGT75nLT.js"></script>
 <script>

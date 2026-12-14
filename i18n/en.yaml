@@ -46,3 +46,45 @@
 
 - id: show_phone
   translation: "Show phone number"
+
+- id: command_menu
+  translation: "Search and shortcuts"
+
+- id: cm_placeholder
+  translation: "Where do you want to go?"
+
+- id: cm_empty
+  translation: "Nothing found. Try another word."
+
+- id: cm_pages
+  translation: "Pages"
+
+- id: cm_contact
+  translation: "Contact"
+
+- id: cm_blog
+  translation: "Blog"
+
+- id: cm_colours
+  translation: "Colours"
+
+- id: cm_more
+  translation: "More"
+
+- id: cm_home
+  translation: "Home"
+
+- id: cm_email
+  translation: "Send an email"
+
+- id: cm_phone
+  translation: "Show my phone number"
+
+- id: cm_cv
+  translation: "Open my CV (PDF)"
+
+- id: cm_rocket
+  translation: "Launch the rocket"
+
+- id: cm_other
+  translation: "Naar het Nederlands"

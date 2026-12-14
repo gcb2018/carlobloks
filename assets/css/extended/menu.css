@@ -1,0 +1,35 @@
+/* Colours. All dark; chosen in the command menu. "night" is the standard. */
+:root { --accent: #ee9c51; --accent-light: #f5b277; --field: #3b4451; }
+[data-colours=espresso] .dark { --accent: #e0a872; --accent-light: #ecc196; --theme: #1c1613; --entry: #2b221d; --border: #5f5046; --field: #382c25; --code-bg: #352a24; }
+[data-colours=ocean] .dark { --accent: #5cc8dc; --accent-light: #8bdbe9; --theme: #0f1c24; --entry: #1a2c37; --border: #41606f; --field: #223845; --code-bg: #213541; }
+[data-colours=forest] .dark { --accent: #93cc7d; --accent-light: #b3dea2; --theme: #141c16; --entry: #212c23; --border: #4d6150; --field: #2a382d; --code-bg: #29362b; }
+
+.menu-button { display: flex; align-items: center; align-self: center; gap: 6px; margin-inline-start: var(--gap); padding: 7px 10px; border: 1px solid var(--border); border-radius: 999px; background: none; color: var(--secondary); line-height: 1; cursor: pointer; }
+.menu-button:hover { color: var(--primary); }
+.menu-button kbd { font: 600 13px/1 inherit; font-family: inherit; }
+.menu-button + .lang-toggle { margin-inline-start: 10px; }
+
+.command-menu { width: min(560px, calc(100vw - 28px)); max-height: min(480px, 76vh); margin: 12vh auto auto; padding: 0; overflow: hidden; border: 1px solid var(--border); border-radius: 14px; background: var(--entry); color: var(--primary); box-shadow: 0 24px 60px rgba(0, 0, 0, .5); }
+.command-menu[open] { display: flex; flex-direction: column; }
+.command-menu::backdrop { background: rgba(0, 0, 0, .55); }
+.command-menu input { flex-shrink: 0; width: 100%; padding: 18px 20px; border: 0; border-bottom: 1px solid var(--tertiary); outline: 0; background: none; color: inherit; font: inherit; font-size: 18px; }
+.command-menu input::placeholder { color: var(--secondary); }
+#command-list { padding: 8px; overflow-y: auto; overscroll-behavior: contain; }
+#command-list p { padding: 12px 12px 4px; color: var(--secondary); font-size: 13px; }
+#command-list p.empty { padding: 20px 12px; font-size: 16px; }
+#command-list [role=option] { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 8px; font-size: 16px; line-height: 1.4; cursor: pointer; }
+#command-list [aria-selected=true] { background: var(--accent); color: #1d1e20; }
+#command-list [data-swatch]::before { content: ""; width: 14px; height: 14px; flex-shrink: 0; border: 2px solid rgba(255, 255, 255, .5); border-radius: 50%; }
+[data-swatch=night]::before { background: #ee9c51; } [data-swatch=espresso]::before { background: #e0a872; } [data-swatch=ocean]::before { background: #5cc8dc; } [data-swatch=forest]::before { background: #93cc7d; }
+#command-list .current::after { content: "✓"; margin-inline-start: auto; }
+
+@media screen and (max-width: 768px) { .menu-button kbd { display: none; } .menu-button { margin: 0; padding: 9px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .command-menu[open] { animation: rise .18s ease-out; }
+  body { transition: background-color .3s; }
+}
+
+/* The colours are one row of buttons. */
+#command-list [data-swatch] { display: inline-flex; margin-inline-end: 4px; }
+#command-list [data-swatch].current::after { margin-inline-start: 0; }
+@media screen and (max-width: 360px) { .logo a { margin-inline-end: 0; font-size: 19px; } .lang-toggle { margin-inline-end: 10px; } }

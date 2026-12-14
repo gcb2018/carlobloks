@@ -23,7 +23,7 @@ footer img.avatar {
 }
 
 .footer a {
-    color: #ee9c51;
+    color: var(--accent);
     border-bottom: 1px solid var(--secondary)
 }
 
