@@ -57,7 +57,7 @@ We implemented and optimized the entire Adobe suite to enable the 4 countries in
 Github / Jenkins / Kibana / Kafka Operatr / Grafana / Sketch / Adobe CC / Adobe Experience Manager / ElastAlert / Adobe Target / Final Cut X / Pixelmator / Blueconic / Node-RED / Zigbee2mqtt / LAKKA / RetroPie / Abstract / Postman / Hotjar / MySQL / Omnigraffle / Trello / Invision / Miro / Figma / Google & Adobe Analytics / Twilio / Wordpress  / Whimsical / Lottie / Ryte / Crashlytics / iTunes Connect / Home Automation / Raspberry Pi / Home Assistant / Workflow Productivity / Notion / Slack / Teams / IoT / Jekyll / Netlify / HUGO / Visual Studio Code
 
 ### Download
-- [Resume in PDF](/docs/CV_Carlo_Bloks_25.pdf) 
+- [Resume in PDF](/docs/CV_Carlo_Bloks_EN.pdf) 
 
 ### Work together? Get in touch!
 

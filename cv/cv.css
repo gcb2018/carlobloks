@@ -1,0 +1,28 @@
+@page { size: A4; margin: 15mm 17mm 14mm; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --accent: #c8691a; --line: #e4ddd5; --soft: #5d5d63; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font: 9.6pt/1.48 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #1d1e20; }
+a { color: inherit; text-decoration: none; }
+header { display: flex; gap: 7mm; align-items: center; padding-bottom: 5mm; border-bottom: 2px solid var(--accent); }
+header img { width: 29mm; height: 29mm; border-radius: 50%; object-fit: cover; }
+h1 { font-size: 23pt; line-height: 1.1; letter-spacing: -.3px; }
+.role { font-size: 11.5pt; font-weight: 600; color: var(--accent); margin: 1mm 0 2mm; }
+.contact { color: var(--soft); font-size: 9pt; }
+h2 { font-size: 12pt; margin: 5.5mm 0 2mm; color: var(--accent); break-after: avoid; }
+header + section h2 { margin-top: 4.5mm; }
+p + p { margin-top: 1.8mm; }
+.job { margin-bottom: 4mm; }
+.job > .head { display: flex; justify-content: space-between; gap: 6mm; break-after: avoid; }
+.job h3 { font-size: 10.4pt; }
+.job .when { white-space: nowrap; color: var(--soft); }
+.job .where { color: var(--soft); margin-bottom: 1.2mm; break-after: avoid; }
+ul { padding-left: 4.5mm; }
+li { margin-top: 1mm; break-inside: avoid; }
+li::marker { color: var(--accent); }
+blockquote { padding: 1mm 0 1mm 4mm; border-left: 2px solid var(--line); font-style: italic; break-inside: avoid; }
+blockquote + blockquote { margin-top: 2.5mm; }
+blockquote footer { font-style: normal; color: var(--soft); font-size: 8.8pt; margin-top: .6mm; }
+.facts { display: grid; grid-template-columns: 34mm 1fr; gap: 1.2mm 4mm; break-inside: avoid; }
+.facts dt { font-weight: 600; }
+.page { break-before: page; }

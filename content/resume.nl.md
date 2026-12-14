@@ -55,7 +55,7 @@ We hebben de volledige Adobe-suite geïmplementeerd en geoptimaliseerd, zodat de
 Github / Jenkins / Kibana / Kafka Operatr / Grafana / Sketch / Adobe CC / Adobe Experience Manager / ElastAlert / Adobe Target / Final Cut X / Pixelmator / Blueconic / Node-RED / Zigbee2mqtt / LAKKA / RetroPie / Abstract / Postman / Hotjar / MySQL / Omnigraffle / Trello / Invision / Miro / Figma / Google & Adobe Analytics / Twilio / Wordpress  / Whimsical / Lottie / Ryte / Crashlytics / iTunes Connect / Home Automation / Raspberry Pi / Home Assistant / Workflow Productivity / Notion / Slack / Teams / IoT / Jekyll / Netlify / HUGO / Visual Studio Code
 
 ### Download
-- [Cv in pdf (Engels)](/docs/CV_Carlo_Bloks_25.pdf)
+- [Cv in pdf](/docs/CV_Carlo_Bloks_NL.pdf)
 
 ### Samenwerken? Neem contact op!
 
