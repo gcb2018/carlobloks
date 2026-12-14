@@ -28,3 +28,8 @@
   .command-menu[open] { animation: rise .18s ease-out; }
   body { transition: background-color .3s; }
 }
+
+/* The colours are one row of buttons. */
+#command-list [data-swatch] { display: inline-flex; margin-inline-end: 4px; }
+#command-list [data-swatch].current::after { margin-inline-start: 0; }
+@media screen and (max-width: 360px) { .logo a { margin-inline-end: 0; font-size: 19px; } .lang-toggle { margin-inline-end: 10px; } }
