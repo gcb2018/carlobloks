@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Cv
-description: "Cv van Carlo Bloks, freelance Product Owner en Product Manager met meer dan 14 jaar ervaring. Open voor een gesprek over een opdracht vanaf voorjaar 2027."
+description: "Cv van Carlo Bloks, freelance Product Owner en Product Manager met meer dan 15 jaar ervaring. Open voor een gesprek over een opdracht vanaf voorjaar 2027."
 ShowToc: true
 TocOpen: true
 ---
@@ -13,7 +13,7 @@ TocOpen: true
 
 Benieuwd wat anderen [over mij zeggen](/testimonials/) (Engels)?
 
-Freelance Product Owner en Product Manager met meer dan 14 jaar ervaring in het helpen van teams om ideeën om te zetten in betrouwbare digitale producten waarin de gebruiker centraal staat.
+Freelance Product Owner en Product Manager met meer dan 15 jaar ervaring in het helpen van teams om ideeën om te zetten in betrouwbare digitale producten waarin de gebruiker centraal staat.
 
 Door de jaren heen heb ik cross-functionele Agile teams geleid in verschillende branches en landen, altijd gericht op producten die zowel voor de gebruiker als voor de business kloppen. Ik sta erom bekend dat ik de kloof tussen strategie en techniek overbrug en complexe ideeën vertaal naar duidelijke prioriteiten en resultaten waar teams mee vooruit kunnen.
 
