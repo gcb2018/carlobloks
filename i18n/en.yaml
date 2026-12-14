@@ -88,3 +88,12 @@
 
 - id: cm_other
   translation: "Naar het Nederlands"
+
+- id: home_notes
+  translation: "All notes"
+
+- id: notes_more
+  translation: "Show older notes"
+
+- id: notes_empty
+  translation: "Nothing here yet. Soon!"

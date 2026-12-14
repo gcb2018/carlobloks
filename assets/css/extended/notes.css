@@ -1,0 +1,11 @@
+.notes-intro { margin: -8px 0 32px; color: var(--secondary); line-height: 1.6; }
+.note { padding: 22px 0; border-top: 1px solid var(--tertiary); scroll-margin-top: 20px; }
+.note:first-of-type { border-top: 0; padding-top: 0; }
+.note-text { color: var(--primary); font-size: 19px; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+.note-photo { display: block; width: auto; max-width: 100%; max-height: 560px; margin-top: 14px; border-radius: 12px; }
+.note-foot { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; margin-top: 10px; color: var(--secondary); font-size: 14px; line-height: 1.5; }
+.note-foot a { color: var(--accent); border-bottom: 1px solid var(--secondary); overflow-wrap: anywhere; }
+.note-foot a:hover { border-bottom-color: var(--primary); }
+.note-foot a::after { content: " ↗" / ""; font-size: .85em; }
+.notes-more { margin: 12px 0 40px; padding: 10px 18px; border: 1px solid var(--border); border-radius: 999px; background: none; color: var(--primary); font: inherit; font-size: 15px; cursor: pointer; }
+.notes-more:hover { border-color: var(--accent); }

@@ -1,0 +1,7 @@
+{{- define "main" }}
+{{- /* The notes are not in this repo. assets/js/notes.js gets them from /api/notes. */}}
+<header class="page-header"><h1>{{ .Title }}</h1></header>
+<div class="notes-intro">{{ .Content }}</div>
+<div class="notes" data-notes="20" aria-live="polite"><p class="notes-empty" hidden>{{ i18n "notes_empty" }}</p></div>
+<button type="button" class="notes-more" hidden>{{ i18n "notes_more" }}</button>
+{{- end }}
