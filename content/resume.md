@@ -2,7 +2,7 @@
 layout: page
 title: Resume
 permalink: /resume/
-description: Check out what I currently do and what interests me... 
+description: "Resume of Carlo Bloks, freelance Product Owner and Product Manager with 14+ years of experience. Open to conversations for spring 2027."
 tags: ["resume", "cv"]
 ShowToc: true
 TocOpen: true
