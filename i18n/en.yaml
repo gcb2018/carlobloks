@@ -46,3 +46,12 @@
 
 - id: language
   translation: "Language"
+
+- id: wave
+  translation: "Wave back"
+
+- id: launch
+  translation: "Launch"
+
+- id: turtle
+  translation: "Slow and steady ships the product."

@@ -71,6 +71,27 @@ languages:
             home:
                 title: "Carlo Bloks | Product Owner die business en techniek verbindt"
                 headline: "Product Owner die business en techniek verbindt"
+                # This word in the headline gets the bridge under it.
+                headlineAccent: "verbindt"
+                translator:
+                    title: "Van wens naar werkend product"
+                    intro: "Kies een zin die je vast weleens op je werk hebt gehoord."
+                    wishLabel: "Iemand zegt"
+                    askLabel: "Ik vraag"
+                    buildLabel: "Het team krijgt"
+                    examples:
+                        - wish: "We hebben een app nodig."
+                          ask: "Wat kunnen je klanten nu nog niet?"
+                          build: "Als klant kan ik zelf mijn afspraak verzetten, zonder te bellen."
+                        - wish: "Alles heeft prioriteit."
+                          ask: "Als er deze maand maar één ding live kan, wat is dat dan?"
+                          build: "Eén doel voor deze sprint. De rest staat op volgorde op de lijst."
+                        - wish: "Kan het vrijdag af?"
+                          ask: "Wat is de kleinste versie waar iemand al iets aan heeft?"
+                          build: "Versie één: één pagina, één knop. De rest volgt als mensen het echt gebruiken."
+                        - wish: "We moeten iets met AI."
+                          ask: "Welke taak kost je mensen nu veel te veel tijd?"
+                          build: "Een proef: AI schrijft de eerste versie, een mens controleert. We meten hoeveel tijd het scheelt."
                 intro: "Ik ben freelance Technical Product Manager en Product Owner, met meer dan 15 jaar ervaring in het omzetten van ideeën in producten die mensen echt gebruiken. Ik ben hands-on en duik in de details, van het eerste idee tot dagelijks gebruik, met AI waar dat zinvol is."
                 products:
                     - name: Lokee
@@ -136,6 +157,27 @@ params:
     home:
         title: "Carlo Bloks | Product Owner who bridges business and technology"
         headline: "Product Owner who bridges business and technology"
+        # This word in the headline gets the bridge under it.
+        headlineAccent: "bridges"
+        translator:
+            title: "From wish to working product"
+            intro: "Pick a sentence you've probably heard at work."
+            wishLabel: "Someone says"
+            askLabel: "I ask"
+            buildLabel: "The team gets"
+            examples:
+                - wish: "We need an app."
+                  ask: "What can't your customers do today?"
+                  build: "As a customer, I can move my appointment myself, without calling."
+                - wish: "Everything is top priority."
+                  ask: "If only one thing can go live this month, what is it?"
+                  build: "One goal for this sprint. The rest is on the list, in order."
+                - wish: "Can it be done by Friday?"
+                  ask: "What's the smallest version that already helps someone?"
+                  build: "Version one: one page, one button. The rest follows once people really use it."
+                - wish: "We have to do something with AI."
+                  ask: "Which task takes your people far too much time?"
+                  build: "A trial: AI writes the first version, a person checks it. We measure the time it saves."
         intro: "I'm a freelance Technical Product Manager and Product Owner with 15+ years of experience turning ideas into products people actually use. I'm hands-on and dive into the details, from first idea to daily use, with AI where it makes sense."
         products:
             - name: Lokee

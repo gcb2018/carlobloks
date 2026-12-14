@@ -58,3 +58,12 @@
 
 - id: language
   translation: "Taal"
+
+- id: wave
+  translation: "Zwaai terug"
+
+- id: launch
+  translation: "Lanceren"
+
+- id: turtle
+  translation: "Rustig aan, dan komt het product live."
