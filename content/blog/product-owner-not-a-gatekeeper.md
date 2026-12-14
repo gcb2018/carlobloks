@@ -30,15 +30,15 @@ That has changed. You can have a working prototype in a day. AI does a lot of th
 
 [PLOTT](https://www.plottbuild.com/en/), the renovation app I'm building with Jason, has a blog. A new post gets a few automatic reviews, and if they all pass it goes live. Neither of us has to press a button. If one of the reviews has doubts, it comes to us.
 
-### And where it doesn't
+### Trust doesn't come for free
 
-A green build only tells you that the things you test are working.
+This only works if green really means something. For me, tests, monitoring and alerts are part of the definition of done, not something we'll add later. If something breaks, we should know before a user has to tell us.
 
-In October we were working on a feature that reads the documents you upload, so you can search in them. All tests were green. Then we uploaded real documents to our test environment and every single one failed. It turned out it had been broken there for two days.
+And you keep improving it. PLOTT reads the documents you upload, so you can search in them. The first version handled normal PDFs just fine. But a quote or a drawing from a builder is often partly a scan: a photo of a page, with no text in it. Our test files didn't look like that, so the tests had nothing to complain about.
 
-The reason was a bit silly: our tests ran on a database that was more forgiving than the real one.
+So we added those files to the tests. The app now checks every page, reads the scanned ones too and keeps track of any page it couldn't read. And if processing a document crashes in production, we get an alert within minutes.
 
-My first reaction could have been to add an approval step. But I would have looked at the same green build and said yes. What did help was uploading a real document, the way a user would. So that's what we do now after a change like this.
+An extra approval from me wouldn't have helped here. Better tests do, and they run again with every release.
 
 ### So what is left for the product owner?
 
