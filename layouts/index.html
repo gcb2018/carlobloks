@@ -37,7 +37,7 @@
       <h3>{{ .name }}</h3>
       <p>{{ .text | markdownify }}</p>
       <p class="home-card-links">
-        {{- range .links }}<a href="{{ .url }}">{{ .label }}</a>{{ end -}}
+        {{- range .links }}<a href="{{ .url }}"{{ if strings.HasPrefix .url "http" }} target="_blank" rel="noopener"{{ end }}>{{ .label }}</a>{{ end -}}
       </p>
     </article>
     {{- end }}

@@ -35,3 +35,4 @@ body:has(.home-hero) .footer .avatar { display: none; }
   .home-section { padding: 40px 0; }
   .home-points { grid-template-columns: 1fr; gap: 24px; }
 }
+.home-card-links a[target=_blank]::after { content: " ↗" / ""; font-size: .85em; }

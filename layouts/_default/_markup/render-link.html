@@ -1,0 +1,4 @@
+{{- /* Links to other sites open in a new tab. safeURL keeps tel: links working. */ -}}
+{{- $external := and (strings.HasPrefix .Destination "http") (not (strings.Contains .Destination "://www.carlobloks.com")) -}}
+<a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $external }} target="_blank" rel="noopener"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- /* */ -}}
