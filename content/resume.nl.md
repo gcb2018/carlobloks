@@ -1,11 +1,11 @@
 ---
 layout: page
 title: Cv
-description: "Cv van Carlo Bloks, freelance Product Owner en Product Manager met meer dan 15 jaar ervaring. Open voor een gesprek over een opdracht vanaf voorjaar 2027."
+description: "Cv van Carlo Bloks, freelance Technical Product Manager en Product Owner met meer dan 15 jaar ervaring. Open voor een gesprek over een opdracht vanaf voorjaar 2027."
 ShowToc: true
 TocOpen: true
 ---
-## Product Owner die ook zelf bouwt
+## Product Owner die business en techniek verbindt
 
 {{% contact %}}
 
@@ -13,13 +13,13 @@ TocOpen: true
 
 Benieuwd wat anderen [over mij zeggen](/testimonials/) (Engels)?
 
-Freelance Product Owner en Product Manager met meer dan 15 jaar ervaring in het helpen van teams om ideeën om te zetten in betrouwbare digitale producten waarin de gebruiker centraal staat.
+Freelance Technical Product Manager en Product Owner met meer dan 15 jaar ervaring in het helpen van teams om ideeën om te zetten in betrouwbare digitale producten waarin de gebruiker centraal staat.
 
 Door de jaren heen heb ik cross-functionele Agile teams geleid in verschillende branches en landen, altijd gericht op producten die zowel voor de gebruiker als voor de business kloppen. Ik sta erom bekend dat ik de kloof tussen strategie en techniek overbrug en complexe ideeën vertaal naar duidelijke prioriteiten en resultaten waar teams mee vooruit kunnen.
 
 Ik ben van nature nieuwsgierig en wil graag begrijpen hoe dingen werken: de architectuur achter een platform, de data achter een dashboard of de kleine UX/UI-aanpassingen die een groot verschil maken. Door die nieuwsgierigheid blijf ik nieuwe tools en slimmere manieren om producten te bouwen ontdekken.
 
-Ik bouw ook zelf producten. Ik heb [Lokee](https://www.lokeeapp.com) gelanceerd, een iOS-app met reiszinnen, en bouw samen met een medeoprichter aan [PLOTT](https://www.plottbuild.com), een planningsapp voor verbouwingen. Zo blijf ik dicht bij het werk dat ik van mijn teams vraag.
+Daarnaast heb ik twee eigen projecten. Ik heb [Lokee](https://www.lokeeapp.com) gelanceerd, een iOS-app met reiszinnen, en bouw samen met een medeoprichter aan [PLOTT](https://www.plottbuild.com), een planningsapp voor verbouwingen. Zo blijf ik dicht bij het werk dat ik van mijn teams vraag.
 
 Zoek je een pragmatische Product Owner met gevoel voor techniek, die graag mensen, processen en technologie verbindt? Dan kom ik graag met je in contact.
 
@@ -29,7 +29,7 @@ Zoals je op de pagina [Over mij](/nl/about/) leest, wil ik _"vooruitkomen, probl
 
 Ik ben echt end-to-end eigenaar van het onderwerp, het product of de journey. Dat begint met het kennen van de relevante data en dagelijks de dashboards bekijken. En het loopt door tot het kennen van alle customer journeys, stapsgewijs bouwen en verbeteren (bijvoorbeeld met A/B-testen en UX-research) en het monitoren van alles wat in productie staat.
 
-Ik noem mezelf ook graag een Technical PO, omdat ik gewend ben om zelf in de verschillende tools te duiken. Ik ken de weg in de tools en services die het team gebruikt en ga er zelf mee aan de slag als dat het team helpt. Bij een incident open ik bijvoorbeeld gewoon zelf de monitoring- en loggingtools om te zien hoe we het voor de gebruikers kunnen oplossen. Ik vind het echt nodig dat een PO de tools begrijpt waar de experts in het team mee werken, zodat ik de mogelijkheden en beperkingen ken. AI gebruik ik op dezelfde manier: als hulpmiddel om sneller van idee naar werkend product te komen.
+Ik ben hands-on, maar geen developer. Ik duik erin om het te begrijpen, betere vragen te stellen en betere keuzes te maken. Hoe het gebouwd wordt, is aan het team. Ik ken de weg in de tools en services die het team gebruikt en ga er zelf mee aan de slag als dat het team helpt. Bij een incident open ik bijvoorbeeld gewoon zelf de monitoring- en loggingtools om te zien hoe we het voor de gebruikers kunnen oplossen. Ik vind het echt nodig dat een PO de tools begrijpt waar de experts in het team mee werken, zodat ik de mogelijkheden en beperkingen ken. AI gebruik ik op dezelfde manier: als hulpmiddel om sneller van idee naar werkend product te komen.
 
 ### Huidige opdracht: Elektramat
 

@@ -1,13 +1,13 @@
 ---
 layout: page
 title: Over mij
-description: "Over Carlo Bloks, freelance Product Owner en Product Manager die ook zelf bouwt: ik help teams digitale producten op te leveren en maak ze ook zelf."
+description: "Over Carlo Bloks, freelance Technical Product Manager en Product Owner: ik verbind business en techniek en help teams digitale producten op te leveren."
 ShowToc: true
 TocOpen: true
 ---
 
 ### Over mij
-Ik ben freelance Product Owner en Product Manager en ik bouw ook zelf: ik help teams digitale producten op te leveren en maak ze ook zelf.
+Ik ben freelance Technical Product Manager en Product Owner. Ik verbind business en techniek en help teams digitale producten op te leveren.
 
 Vooruit willen komen, problemen oplossen en elke dag iets beter worden: dat drijft me, zowel in mijn werk als privé. Ik stel de status quo graag ter discussie en probeer graag een compleet nieuwe aanpak uit.
 

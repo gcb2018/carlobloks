@@ -15,6 +15,13 @@
 </section>
 
 <section class="home-section" id="work">
+  <h2>{{ i18n "home_clients" }}</h2>
+  <ul class="home-clients">
+    {{- range $h.clients }}
+    <li><strong>{{ .name }}</strong><span>{{ .text | markdownify }}</span></li>
+    {{- end }}
+  </ul>
+  <p><a class="home-link" href="{{ "resume/" | relLangURL }}">{{ i18n "home_experience" }}</a></p>
   <h2>{{ i18n "home_building" }}</h2>
   <div class="home-grid">
     {{- range $h.products }}
@@ -27,13 +34,6 @@
     </article>
     {{- end }}
   </div>
-  <h2>{{ i18n "home_clients" }}</h2>
-  <ul class="home-clients">
-    {{- range $h.clients }}
-    <li><strong>{{ .name }}</strong><span>{{ .text | markdownify }}</span></li>
-    {{- end }}
-  </ul>
-  <p><a class="home-link" href="{{ "resume/" | relLangURL }}">{{ i18n "home_experience" }}</a></p>
 </section>
 
 <section class="home-section">
