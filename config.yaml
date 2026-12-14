@@ -38,6 +38,62 @@ languages:
                 - name: Blog
                   url: blog/
                   weight: 25
+    nl:
+        languageName: "Nederlands"
+        weight: 2
+        # Only the homepage, About and resume are in Dutch. The rest links to the English pages.
+        disableKinds: ["taxonomy", "term"]
+        menu:
+            main:
+                - name: Werk
+                  url: /#work
+                  weight: 5
+                - name: Over mij
+                  url: about/
+                  weight: 10
+                - name: Cv
+                  url: resume/
+                  weight: 15
+                - name: Referenties
+                  url: testimonials/
+                  weight: 20
+                  params:
+                      english: true
+                - name: Blog
+                  url: blog/
+                  weight: 25
+                  params:
+                      english: true
+        params:
+            description: "Carlo Bloks is freelance Product Owner en Product Manager en bouwt ook zelf. Meer dan 14 jaar ervaring met het omzetten van ideeën in producten die mensen echt gebruiken."
+            # Also written out in the description in content/resume.nl.md.
+            availability: "Open voor een gesprek over een opdracht vanaf voorjaar 2027"
+            home:
+                title: "Carlo Bloks | Product Owner die ook zelf bouwt"
+                headline: "Product Owner die ook zelf bouwt"
+                intro: "Ik ben freelance Product Owner en Product Manager, met meer dan 14 jaar ervaring in het omzetten van ideeën in producten die mensen echt gebruiken. Ik verbind business en development, van het eerste idee tot dagelijks gebruik, met AI waar dat zinvol is. In mijn eigen tijd ontwerp, bouw en lanceer ik zelf producten."
+                products:
+                    - name: Lokee
+                      text: "Een iOS-app met reiszinnen die je meteen kunt gebruiken. Zoek de zin, hoor hoe je hem uitspreekt en gebruik hem, ook offline."
+                      links:
+                          - label: lokeeapp.com
+                            url: "https://www.lokeeapp.com"
+                          - label: Waarom ik dit maakte (Engels)
+                            url: "/blog/lokee-travel-phrases-app/"
+                    - name: PLOTT
+                      text: "Een planningsapp voor verbouwingen, die ik samen met een medeoprichter bouw. Taken, budget en documenten op één plek, met een tijdlijn die meebeweegt als er iets verschuift."
+                      links:
+                          - label: plottbuild.com
+                            url: "https://www.plottbuild.com"
+                          - label: Waarom we dit bouwen (Engels)
+                            url: "/blog/plott-renovation-planning-app/"
+                clients:
+                    - name: Elektramat
+                      text: "Digital Product Owner bij een elektrotechnische groothandel die online verkoopt aan professionals en consumenten. Mijn huidige opdracht."
+                    - name: Omron Healthcare
+                      text: "Product Owner voor een Salesforce-platform in meerdere landen en omnichannel ordermanagement."
+                    - name: Allianz Direct
+                      text: "European Product Owner voor een nieuwe, geharmoniseerde website en salesfunnels die in meerdere landen worden gebruikt."
 outputs:
     home:
         - HTML
@@ -48,6 +104,7 @@ params:
     env: production
     description: "Carlo Bloks is a freelance Product Owner and Product Manager who also builds. 14+ years of experience turning ideas into products people actually use."
     # Shown on the homepage and the resume. Also written out in the description in content/resume.md.
+    # The Dutch text is under languages > nl.
     availability: "Open to conversations for spring 2027"
     schema:
         publisherType: Person

@@ -74,9 +74,9 @@
 {{- range .AlternativeOutputFormats -}}
 <link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink | safeURL }}">
 {{ end -}}
-{{- range .Translations -}}
+{{- if .IsTranslated }}{{ range .AllTranslations -}}
 <link rel="alternate" hreflang="{{- .Lang -}}" href="{{- .Permalink -}}" />
-{{ end }}
+{{ end }}{{ end }}
 {{- partial "extend_head.html" . -}}
 <!-- Misc -->
 {{- if hugo.IsProduction | or (eq .Site.Params.env "production") }}

@@ -1,0 +1,45 @@
+# Fixed text in the templates. The theme has the rest.
+- id: home_hello
+  translation: "Hi, I'm Carlo 👋"
+
+- id: home_contact
+  translation: "Get in touch"
+
+- id: home_resume
+  translation: "View my resume"
+
+- id: home_portrait
+  translation: "Portrait of Carlo Bloks"
+
+- id: home_building
+  translation: "Things I'm building"
+
+- id: home_clients
+  translation: "Client work"
+
+- id: home_experience
+  translation: "More about my experience"
+
+- id: home_quotes
+  translation: "What others say"
+
+- id: home_testimonials
+  translation: "Read all testimonials"
+
+- id: home_blog
+  translation: "Latest from the blog"
+
+- id: home_posts
+  translation: "All posts"
+
+- id: skip_to_content
+  translation: "Skip to content"
+
+- id: rights
+  translation: "All rights reserved."
+
+- id: powered_by
+  translation: "Powered by"
+
+- id: deployed_by
+  translation: "and deployed by"

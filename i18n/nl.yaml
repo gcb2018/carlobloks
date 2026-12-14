@@ -1,0 +1,57 @@
+# Fixed text in the templates.
+- id: home_hello
+  translation: "Hoi, ik ben Carlo 👋"
+
+- id: home_contact
+  translation: "Neem contact op"
+
+- id: home_resume
+  translation: "Bekijk mijn cv"
+
+- id: home_portrait
+  translation: "Portret van Carlo Bloks"
+
+- id: home_building
+  translation: "Wat ik zelf bouw"
+
+- id: home_clients
+  translation: "Opdrachten"
+
+- id: home_experience
+  translation: "Meer over mijn ervaring"
+
+- id: home_quotes
+  translation: "Wat anderen zeggen"
+
+- id: home_testimonials
+  translation: "Lees alle referenties (Engels)"
+
+- id: home_blog
+  translation: "Nieuwste blogposts (Engels)"
+
+- id: home_posts
+  translation: "Alle blogposts (Engels)"
+
+- id: skip_to_content
+  translation: "Naar de inhoud"
+
+- id: rights
+  translation: "Alle rechten voorbehouden."
+
+- id: powered_by
+  translation: "Gemaakt met"
+
+- id: deployed_by
+  translation: "en gepubliceerd via"
+
+- id: prev_page
+  translation: "Vorige pagina"
+
+- id: next_page
+  translation: "Volgende pagina"
+
+- id: toc
+  translation: "Inhoud"
+
+- id: translations
+  translation: "Vertalingen"

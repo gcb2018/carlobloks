@@ -82,14 +82,18 @@
                 </span>
                 {{- end}}
                 {{ $lang := .Lang}}
+                {{- $page := . }}
                 {{- with $.Site.Home.Translations }}
                 <span class="lang-switch">
                     <span>|</span>
                     <ul>
                         {{- range . -}}
                         {{- if ne $lang .Lang }}
+                        {{- /* Go to the same page in the other language, or its homepage. */}}
+                        {{- $target := . }}
+                        {{- range where $page.Translations "Lang" .Lang }}{{ $target = . }}{{ end }}
                         <li>
-                            <a href="{{- .Permalink -}}" title="{{ .Language.LanguageName | default (.Lang | humanize) }}"
+                            <a href="{{- $target.Permalink -}}" lang="{{ .Lang }}" title="{{ .Language.LanguageName | default (.Lang | humanize) }}"
                                 aria-label="{{ .Language.LanguageName | default (.Lang | humanize) }}">
                                 {{- if (and $.Site.Params.displayFullLangName (.Language.LanguageName)) }}
                                 {{- .Language.LanguageName | emojify -}}
@@ -112,7 +116,7 @@
             {{- $page_url:= $currentPage.RelPermalink  | absLangURL }}
             {{- $is_search := eq ($.Site.GetPage .KeyName).Layout `search` }}
             <li>
-                <a href="{{ .URL | absLangURL }}" title="{{ .Title | default .Name }} {{- cond $is_search (" (Alt + /)" | safeHTMLAttr) ("" | safeHTMLAttr ) }}"
+                <a href="{{ if .Params.english }}{{ .URL | absURL }}{{ else }}{{ .URL | absLangURL }}{{ end }}" title="{{ .Title | default .Name }} {{- cond $is_search (" (Alt + /)" | safeHTMLAttr) ("" | safeHTMLAttr ) }}"
                 {{- cond $is_search (" accesskey=/" | safeHTMLAttr) ("" | safeHTMLAttr ) }}>
                     <span {{- if eq $menu_item_url $page_url }} class="active" {{- end }}>
                         {{- .Name -}}
