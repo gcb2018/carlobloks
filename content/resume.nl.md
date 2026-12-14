@@ -7,7 +7,7 @@ TocOpen: true
 ---
 ## Product Owner die business en techniek verbindt
 
-{{% contact %}}
+{{< contact >}}
 
 *{{< availability >}}*
 

@@ -3,3 +3,5 @@ public/
 resources/_gen/
 .hugo_build.lock
 .DS_Store
+# CV with the phone number, only for sending by hand
+cv/private/

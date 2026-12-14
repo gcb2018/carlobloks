@@ -1,5 +1,17 @@
-// Small playful touches. The site works fine without them.
+// Small scripts: the phone number, playful touches and the console message.
 (function () {
+  // Contact options: show the phone number after a click.
+  document.querySelectorAll('.show-phone').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var number = atob(button.dataset.phone).split('').reverse().join('');
+      var link = document.createElement('a');
+      link.href = 'tel:' + number;
+      link.textContent = number;
+      button.replaceWith(link);
+      link.focus();
+    });
+  });
+
   // Homepage: from wish to working product.
   var wishes = document.querySelectorAll('.translator-wishes button');
   var steps = document.querySelector('.translator-steps');
