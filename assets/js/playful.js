@@ -1,5 +1,8 @@
 // Small scripts: the phone number, playful touches and the console message.
 (function () {
+  // Footer: the year of today, also when the site was built last year.
+  document.querySelector('.footer .year').textContent = new Date().getFullYear();
+
   // Contact options: show the phone number after a click.
   document.querySelectorAll('.show-phone').forEach(function (button) {
     button.addEventListener('click', function () {
