@@ -65,13 +65,13 @@ languages:
                   params:
                       english: true
         params:
-            description: "Carlo Bloks is freelance Product Owner en Product Manager en bouwt ook zelf. Meer dan 14 jaar ervaring met het omzetten van ideeën in producten die mensen echt gebruiken."
+            description: "Carlo Bloks is freelance Product Owner en Product Manager en bouwt ook zelf. Meer dan 15 jaar ervaring met het omzetten van ideeën in producten die mensen echt gebruiken."
             # Also written out in the description in content/resume.nl.md.
             availability: "Open voor een gesprek over een opdracht vanaf voorjaar 2027"
             home:
                 title: "Carlo Bloks | Product Owner die ook zelf bouwt"
                 headline: "Product Owner die ook zelf bouwt"
-                intro: "Ik ben freelance Product Owner en Product Manager, met meer dan 14 jaar ervaring in het omzetten van ideeën in producten die mensen echt gebruiken. Ik verbind business en development, van het eerste idee tot dagelijks gebruik, met AI waar dat zinvol is. In mijn eigen tijd ontwerp, bouw en lanceer ik zelf producten."
+                intro: "Ik ben freelance Product Owner en Product Manager, met meer dan 15 jaar ervaring in het omzetten van ideeën in producten die mensen echt gebruiken. Ik verbind business en development, van het eerste idee tot dagelijks gebruik, met AI waar dat zinvol is. In mijn eigen tijd ontwerp, bouw en lanceer ik zelf producten."
                 products:
                     - name: Lokee
                       text: "Een iOS-app met reiszinnen die je meteen kunt gebruiken. Zoek de zin, hoor hoe je hem uitspreekt en gebruik hem, ook offline."
@@ -102,7 +102,7 @@ outputs:
 
 params:
     env: production
-    description: "Carlo Bloks is a freelance Product Owner and Product Manager who also builds. 14+ years of experience turning ideas into products people actually use."
+    description: "Carlo Bloks is a freelance Product Owner and Product Manager who also builds. 15+ years of experience turning ideas into products people actually use."
     # Shown on the homepage and the resume. Also written out in the description in content/resume.md.
     # The Dutch text is under languages > nl.
     availability: "Open to conversations for spring 2027"
@@ -136,7 +136,7 @@ params:
     home:
         title: "Carlo Bloks | Product Owner who also builds"
         headline: "Product Owner who also builds"
-        intro: "I'm a freelance Product Owner and Product Manager with 14+ years of experience turning ideas into products people actually use. I connect business and development teams, from first idea to daily use, with AI where it makes sense. In my own time, I design, build and ship products myself."
+        intro: "I'm a freelance Product Owner and Product Manager with 15+ years of experience turning ideas into products people actually use. I connect business and development teams, from first idea to daily use, with AI where it makes sense. In my own time, I design, build and ship products myself."
         products:
             - name: Lokee
               text: "An iOS app with travel phrases you can use on the spot. Find the phrase, hear how it sounds and use it, even offline."
