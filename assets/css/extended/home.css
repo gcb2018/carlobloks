@@ -36,3 +36,4 @@ body:has(.home-hero) .footer .avatar { display: none; }
   .home-points { grid-template-columns: 1fr; gap: 24px; }
 }
 .home-card-links a[target=_blank]::after { content: " ↗" / ""; font-size: .85em; }
+.home-card-links { font-size: 16px; }
