@@ -1,7 +1,5 @@
 // Small playful touches. The site works fine without them.
 (function () {
-  var calm = matchMedia('(prefers-reduced-motion: reduce)');
-
   // Homepage: from wish to working product.
   var wishes = document.querySelectorAll('.translator-wishes button');
   var steps = document.querySelector('.translator-steps');
@@ -29,20 +27,11 @@
     });
   }
 
-  // Every page: launch the rocket, meet the turtle.
+  // Every page: launch the rocket. It comes back by itself.
   var rocket = document.querySelector('.rocket');
   if (rocket) {
-    rocket.addEventListener('click', function () {
-      if (document.querySelector('.turtle')) return;
-      rocket.classList.add('launched');
-      var turtle = document.createElement('div');
-      turtle.className = 'turtle';
-      turtle.setAttribute('role', 'status');
-      turtle.innerHTML = '<img src="/apple-touch-icon.png" alt="" width="44" height="44"><span></span>';
-      turtle.querySelector('span').textContent = rocket.dataset.message;
-      setTimeout(function () { document.body.appendChild(turtle); }, calm.matches ? 0 : 900);
-      setTimeout(function () { turtle.remove(); rocket.classList.remove('launched'); }, calm.matches ? 6000 : 14900);
-    });
+    rocket.addEventListener('click', function () { rocket.classList.add('launched'); });
+    rocket.addEventListener('animationend', function () { rocket.classList.remove('launched'); });
   }
 
   // For people who look under the hood.

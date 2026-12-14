@@ -17,9 +17,6 @@
 .translator-steps dd { margin: 0; color: var(--primary); font-size: 18px; }
 .translator-steps div:last-child dd { color: #ee9c51; font-weight: 600; }
 
-.turtle { position: fixed; bottom: 10px; left: 16px; z-index: 98; display: flex; align-items: center; gap: 10px; pointer-events: none; }
-.turtle span { padding: 6px 12px; border-radius: 999px; background: #ee9c51; color: #1d1e20; font-size: 14px; font-weight: 600; white-space: nowrap; }
-
 @media screen and (max-width: 600px) {
   .translator-steps div { grid-template-columns: 1fr; }
 }
@@ -36,12 +33,9 @@
   .home-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0, 0, 0, .25); }
   .rocket { transition: transform .2s; }
   .rocket:hover { transform: rotate(-12deg) scale(1.2); }
-  .rocket.launched { transform: translate(40vw, -110vh) scale(1.8); transition: transform 1.2s cubic-bezier(.6, 0, .9, .5); }
-  .turtle { left: 0; animation: turtle-walk 14s linear both; }
-  .turtle img { animation: turtle-waddle .7s ease-in-out infinite alternate; }
+  .rocket.launched { animation: launch 2.6s both; pointer-events: none; }
 }
 @keyframes bridge-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes wave { 0%, 60%, 100% { transform: none; } 10%, 30% { transform: rotate(16deg); } 20%, 40% { transform: rotate(-10deg); } 50% { transform: rotate(8deg); } }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-@keyframes turtle-walk { from { transform: translateX(-100%); } to { transform: translateX(100vw); } }
-@keyframes turtle-waddle { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+@keyframes launch { 0% { transform: none; animation-timing-function: ease-in-out; } 12% { transform: translateY(5px); animation-timing-function: cubic-bezier(.6, 0, .9, .5); } 60% { transform: translate(40vw, -110vh) scale(1.8); opacity: 1; } 61% { transform: translateY(24px); opacity: 0; animation-timing-function: ease-out; } 80% { transform: translateY(24px); opacity: 0; animation-timing-function: ease-out; } 100% { transform: none; opacity: 1; } }
