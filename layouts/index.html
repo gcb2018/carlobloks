@@ -14,32 +14,22 @@
   <img src="{{ "images/carlo-400.webp" | relURL }}" alt="{{ i18n "home_portrait" }}" width="200" height="200">
 </section>
 
-{{- with $h.translator }}
-<section class="home-section translator" id="translator">
+{{- with $h.hire }}
+<section class="home-section" id="hire">
   <h2>{{ .title }}</h2>
-  <p>{{ .intro }}</p>
-  <div class="translator-wishes">
-    {{- range $i, $e := .examples }}
-    <button type="button" aria-pressed="{{ eq $i 0 }}" data-ask="{{ .ask }}" data-build="{{ .build }}">“{{ .wish }}”</button>
+  <div class="home-points">
+    {{- range .points }}
+    <div>
+      <h3>{{ .title }}</h3>
+      <p>{{ .text }}</p>
+    </div>
     {{- end }}
   </div>
-  {{- $first := index .examples 0 }}
-  <dl class="translator-steps" aria-live="polite">
-    <div><dt>{{ .wishLabel }}</dt><dd data-step="wish">“{{ $first.wish }}”</dd></div>
-    <div><dt>{{ .askLabel }}</dt><dd data-step="ask">“{{ $first.ask }}”</dd></div>
-    <div><dt>{{ .buildLabel }}</dt><dd data-step="build">{{ $first.build }}</dd></div>
-  </dl>
+  <p class="home-more">{{ .proof }} <a class="home-link" href="{{ "testimonials/" | relURL }}">{{ .proofLink }}</a>.</p>
 </section>
 {{- end }}
 
-<section class="home-section" id="work">
-  <h2>{{ i18n "home_clients" }}</h2>
-  <ul class="home-clients">
-    {{- range $h.clients }}
-    <li><strong>{{ .name }}</strong><span>{{ .text | markdownify }}</span></li>
-    {{- end }}
-  </ul>
-  <p><a class="home-link" href="{{ "resume/" | relLangURL }}">{{ i18n "home_experience" }}</a></p>
+<section class="home-section" id="projects">
   <h2>{{ i18n "home_building" }}</h2>
   <div class="home-grid">
     {{- range $h.products }}
@@ -47,23 +37,12 @@
       <h3>{{ .name }}</h3>
       <p>{{ .text | markdownify }}</p>
       <p class="home-card-links">
-        {{- range .links }}<a href="{{ .url }}">{{ .label }}</a>{{ end -}}
+        {{- range .links }}<a href="{{ .url }}"{{ if strings.HasPrefix .url "http" }} target="_blank" rel="noopener"{{ end }}>{{ .label }}</a>{{ end -}}
       </p>
     </article>
     {{- end }}
   </div>
   <p class="home-more"><a class="home-link" href="{{ "about/#at-home" | relLangURL }}">{{ i18n "home_tinkering" }}</a></p>
-</section>
-
-<section class="home-section">
-  <h2>{{ i18n "home_quotes" }}</h2>
-  {{- range $h.quotes }}
-  <figure class="home-quote">
-    <blockquote>“{{ .text }}”</blockquote>
-    <figcaption>{{ .name }}, {{ .role }}</figcaption>
-  </figure>
-  {{- end }}
-  <p><a class="home-link" href="{{ "testimonials/" | relURL }}">{{ i18n "home_testimonials" }}</a></p>
 </section>
 
 <section class="home-section">

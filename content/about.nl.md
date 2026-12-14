@@ -29,8 +29,10 @@ Natuurlijk begin je met een goed plan, maar ik ga graag snel aan de slag. Ik ver
 
 Daarom werk ik graag met wat ik '_makers_' noem, en omring ik me graag met ze. Collega's en experts die zelfstandig kunnen opleveren, niet terugdeinzen voor iets nieuws en ook graag willen leren. Veel uitproberen en snel ontdekken wat wel en niet werkt: ik geniet er echt van om daar deel van uit te maken.
 
-### Waar ik thuis mee bezig ben {#at-home}
-Sommige mensen hebben een schuurtje, ik heb een kleine server in huis. Daarop bouw ik dingen die onze dagen wat makkelijker maken. Het zijn geen producten en je kunt ze niet kopen, maar ik probeer er graag als eerste nieuwe technologie mee uit.
+### Wat me verder bezighoudt {#at-home}
+Mijn gezin, op de eerste plaats. Ik ben gelukkig getrouwd en we hebben één dochter. Zij zijn ook mijn eerlijkste gebruikers, want ik bouw graag dingen die onze dagen thuis wat makkelijker maken.
+
+Sommige mensen hebben een schuurtje, ik heb een kleine server in huis. Wat erop draait is niet te koop, maar het is wel de plek waar ik nieuwe technologie als eerste uitprobeer.
 
 * **Een huis dat meerekent.** De verwarming kijkt naar het weer, de zonnepanelen en de prijs van gas en stroom, en kiest dan de cv-ketel of de airco. Gebouwd met Home Assistant en Node-RED.
 * **By The Way.** Mijn eigen boekhoudapp voor de btw. Ja, dat is de hele grap.

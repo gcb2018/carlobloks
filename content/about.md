@@ -30,8 +30,10 @@ Of course you have to start with a solid plan, but I am someone who wants to get
 
 That is why I like to work with and surround myself with what I call '_makers_'. Colleagues and experts who can deliver by themselves, who don't shy away from picking up new things and are also eager to learn something new. Trying out a lot of things and quickly finding out what works and what doesn't. I truly enjoy being a part of that process.
 
-### What keeps me busy at home {#at-home}
-Some people have a shed, I have a small server in the house. I build things there that make our days a bit easier. They're not products and you can't buy them, but it's where I like to try out new technology first.
+### What else keeps me busy {#at-home}
+My family, first of all. I'm happily married and we have one daughter. They are also my most honest users, because I like to build things that make our days at home a bit easier.
+
+Some people have a shed, I have a small server in the house. What runs on it isn't for sale, but it's where I like to try out new technology first.
 
 * **A house that does the math.** The heating looks at the weather, the solar panels and the price of gas and electricity, and then picks the boiler or the airco. Built with Home Assistant and Node-RED.
 * **By The Way.** My own bookkeeping app for VAT, which is called _btw_ in Dutch. Yes, that's the whole joke.

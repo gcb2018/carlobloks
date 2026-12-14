@@ -14,18 +14,6 @@
 - id: home_building
   translation: "Side projects"
 
-- id: home_clients
-  translation: "Client work"
-
-- id: home_experience
-  translation: "More about my experience"
-
-- id: home_quotes
-  translation: "What others say"
-
-- id: home_testimonials
-  translation: "Read all testimonials"
-
 - id: home_blog
   translation: "Latest from the blog"
 
@@ -54,7 +42,7 @@
   translation: "Launch"
 
 - id: home_tinkering
-  translation: "What keeps me busy at home"
+  translation: "What else keeps me busy"
 
 - id: show_phone
   translation: "Show phone number"

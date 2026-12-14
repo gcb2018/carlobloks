@@ -14,18 +14,6 @@
 - id: home_building
   translation: "Eigen projecten"
 
-- id: home_clients
-  translation: "Opdrachten"
-
-- id: home_experience
-  translation: "Meer over mijn ervaring"
-
-- id: home_quotes
-  translation: "Wat anderen zeggen"
-
-- id: home_testimonials
-  translation: "Lees alle referenties (Engels)"
-
 - id: home_blog
   translation: "Nieuwste blogposts (Engels)"
 
@@ -66,7 +54,7 @@
   translation: "Lanceren"
 
 - id: home_tinkering
-  translation: "Waar ik thuis mee bezig ben"
+  translation: "Wat me verder bezighoudt"
 
 - id: show_phone
   translation: "Toon telefoonnummer"
