@@ -1,14 +1,14 @@
 // Carlo's notes: short posts with a link or a photo, sent from a phone (Shortcuts app). No deploy needed.
-//   GET    /api/notes?before=<id>      the newest notes, for the page
-//   GET    /api/notes/photo/<id>       a photo
-//   POST   /api/notes                  new note: form fields text, shared (text or link), photo (JPEG)
+//   GET    /api/notes?before=<code>    the newest notes, for the list
+//   GET    /api/notes/photo/<code>     the picture of a note
+//   POST   /api/notes                  new note: form fields text, shared (text or link), photo
 //   POST   /api/notes with undo=yes    delete the newest note
 import { createHash, timingSafeEqual } from 'node:crypto';
-import { getStore } from '@netlify/blobs';
+import { stores, idOf, codeOf, forVisitors } from '../lib/notes.mjs';
 
 // SHA-256 of the key. The key itself is only on Carlo's phone and at home.
 const KEY_HASH = 'c3fae4f67ef007a46ba43e1429f3adfdf395ab4df80a6b5704102c0b110e2aad';
-const PAGE = 20;
+const PAGE = 30;
 const text = (message, status = 200) => new Response(message, { status, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 
 // The link in what was shared, without the parts that only track people.
@@ -17,48 +17,40 @@ function findLink(shared) {
   if (!found) return null;
   try {
     const url = new URL(found[0]);
+    if (/(^|\.)reddit\.com$/.test(url.hostname) && url.pathname.includes('/comments/')) url.search = '';
     for (const name of [...url.searchParams.keys()]) if (/^(utm_.*|igsh|igshid|fbclid|gclid|si|share_id|rdt|ref|ref_source|ref_share|context)$/i.test(name)) url.searchParams.delete(name);
     return url.href;
   } catch { return null; }
 }
 
-// Reddit's short share links contain a code of the person who shared them. Use the real address.
-async function unmask(link) {
-  const url = new URL(link);
-  if (!/(^|\.)reddit\.com$/.test(url.hostname) || !/\/s\/\w+/.test(url.pathname)) return link;
-  for (const agent of ['curl/8.7.1', 'Mozilla/5.0 (compatible; link title)']) {
-    try {
-      const answer = await fetch(link, { redirect: 'manual', signal: AbortSignal.timeout(5000), headers: { 'User-Agent': agent } });
-      const real = answer.headers.get('location');
-      if (real && /\/comments\//.test(real)) { const found = new URL(real, link); return found.origin + found.pathname; }
-    } catch {}
-  }
-  // Not found: better the community than the code.
-  return url.origin + url.pathname.replace(/\/s\/.*$/, '/');
-}
-
 const decode = (s) => s.replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
   .replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
+const isPublic = (url) => /^https?:$/.test(url.protocol) && /\.[a-z]{2,}$/i.test(url.hostname) && !/\.(local|internal|lan|home)$/i.test(url.hostname);
+const get = (url) => {
+  if (!isPublic(new URL(url))) throw new Error('not a public address');
+  return fetch(url, { signal: AbortSignal.timeout(6000), headers: { 'User-Agent': 'carlobloks.com notes (link preview)', Accept: 'text/html,application/json,image/*' } });
+};
+const tidy = (title) => (title ? decode(String(title)).replace(/\s+/g, ' ').trim().slice(0, 200) : '') || null;
 
-// The title of the page behind the link. Nice to have: without it the note shows the site name.
-async function findTitle(link) {
+// Title and picture of the page behind the link, as far as that site shares them.
+async function lookUp(link) {
   const { hostname } = new URL(link);
-  // Instagram, Facebook and the like only give a login page.
-  if (/(^|\.)(instagram|facebook|threads|tiktok|linkedin|x|twitter)\.(com|net)$/.test(hostname) || !/\.[a-z]{2,}$/i.test(hostname)) return null;
-  const get = (url) => fetch(url, { signal: AbortSignal.timeout(5000), headers: { 'User-Agent': 'Mozilla/5.0 (compatible; link title)', Accept: 'text/html,application/json' } });
   try {
     const card = /(^|\.)(youtube\.com|youtu\.be)$/.test(hostname) ? 'https://www.youtube.com/oembed?format=json&url=' : /(^|\.)reddit\.com$/.test(hostname) ? 'https://www.reddit.com/oembed?url=' : null;
     if (card) {
-      const answer = await get(card + encodeURIComponent(link));
-      return answer.ok ? (await answer.json()).title?.slice(0, 200) || null : null;
+      const answer = await get(card + encodeURIComponent(link)), found = answer.ok ? await answer.json() : {};
+      return { title: tidy(found.title), picture: found.thumbnail_url || null };
     }
     const answer = await get(link);
-    if (!answer.ok || !/html/.test(answer.headers.get('content-type') || '')) return null;
-    const html = (await answer.text()).slice(0, 300000);
-    const og = html.match(/<meta[^>]+property=["']og:title["'][^>]*>/i)?.[0].match(/content=(["'])([\s\S]*?)\1/i)?.[2];
-    const title = og || html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1];
-    return title ? decode(title).replace(/\s+/g, ' ').trim().slice(0, 200) || null : null;
-  } catch { return null; }
+    if (!answer.ok || !/html/.test(answer.headers.get('content-type') || '')) return {};
+    const html = (await answer.text()).slice(0, 400000);
+    const meta = (name) => html.match(new RegExp('<meta[^>]+(?:property|name)=["\']' + name + '["\'][^>]*>', 'i'))?.[0].match(/content=(["'])([\s\S]*?)\1/i)?.[2];
+    const picture = meta('og:image') || meta('twitter:image');
+    const title = tidy(meta('og:title') || html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]);
+    // A login page says nothing about the post.
+    if (/^(instagram|log ?in|login|facebook|linkedin|x|tiktok)\b.{0,20}$/i.test(title || '')) return {};
+    return { title, picture: picture ? new URL(decode(picture), link).href : null };
+  } catch { return {}; }
 }
 
 // Removes everything a phone hides in a photo, such as the place. Only keeps which way is up.
@@ -91,22 +83,36 @@ export function cleanJpeg(bytes) {
   return new Uint8Array(Buffer.concat([Uint8Array.from([0xff, 0xd8]), ...up, ...keep]));
 }
 
+// Which kind of picture this really is. Photos of Carlo lose their hidden data.
+function checkPicture(bytes) {
+  if (bytes[0] === 0xff && bytes[1] === 0xd8) { const clean = cleanJpeg(bytes); return clean && { bytes: clean, type: 'image/jpeg' }; }
+  const start = String.fromCharCode(...bytes.subarray(0, 12));
+  if (start.startsWith('\x89PNG')) return { bytes, type: 'image/png' };
+  if (start.startsWith('RIFF') && start.endsWith('WEBP')) return { bytes, type: 'image/webp' };
+  return null;
+}
+async function fetchPicture(url) {
+  try {
+    const answer = await get(url);
+    if (!answer.ok || +(answer.headers.get('content-length') || 0) > 4e6) return null;
+    const bytes = new Uint8Array(await answer.arrayBuffer());
+    return bytes.length > 4e6 ? null : checkPicture(bytes);
+  } catch { return null; }
+}
+
 export default async (req, context) => {
-  // Previews have their own notes, so a test never ends up on the real site.
-  const name = context.deploy?.context === 'production' ? 'notes' : 'notes-preview';
-  const notes = getStore({ name, consistency: 'strong' }), photos = getStore({ name: name + '-photos', consistency: 'strong' });
-  const url = new URL(req.url);
+  const { notes, photos } = stores(context), url = new URL(req.url);
   const newestFirst = async () => (await notes.list()).blobs.map((b) => b.key).sort().reverse();
 
   if (req.method === 'GET') {
-    if (context.params.id) {
-      const photo = /^[\w-]+$/.test(context.params.id) ? await photos.get(context.params.id, { type: 'arrayBuffer' }) : null;
+    if (context.params.code) {
+      const id = idOf(context.params.code), photo = id && (await photos.getWithMetadata(id, { type: 'arrayBuffer' }));
       if (!photo) return text('Not found', 404);
-      return new Response(photo, { headers: { 'Content-Type': 'image/jpeg', 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'public, max-age=86400', 'Netlify-CDN-Cache-Control': 'public, max-age=86400' } });
+      return new Response(photo.data, { headers: { 'Content-Type': photo.metadata?.type || 'image/jpeg', 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'public, max-age=86400', 'Netlify-CDN-Cache-Control': 'public, max-age=86400' } });
     }
-    const before = url.searchParams.get('before');
+    const before = idOf(url.searchParams.get('before') || '');
     const keys = (await newestFirst()).filter((key) => !before || key < before), page = keys.slice(0, PAGE);
-    const found = (await Promise.all(page.map((key) => notes.get(key, { type: 'json' })))).filter(Boolean);
+    const found = (await Promise.all(page.map((key) => notes.get(key, { type: 'json' })))).filter(Boolean).map(forVisitors);
     return Response.json({ notes: found, more: keys.length > PAGE }, {
       headers: { 'Cache-Control': 'public, max-age=0, must-revalidate', 'Netlify-CDN-Cache-Control': 'public, max-age=20', 'Netlify-Vary': 'query=before' },
     });
@@ -124,24 +130,29 @@ export default async (req, context) => {
     const note = await notes.get(last, { type: 'json' });
     await notes.delete(last);
     if (note?.photo) await photos.delete(last);
-    return text('Deleted: ' + (note?.text || note?.title || note?.link || 'your last photo'));
+    return text('Deleted: ' + (note ? forVisitors(note).title : 'your last note'));
   }
 
-  const shared = String(form.get('shared') || ''), given = findLink(form.get('text')) || findLink(shared), link = given && await unmask(given);
+  const shared = String(form.get('shared') || ''), link = findLink(form.get('text')) || findLink(shared);
   // Without a link, shared text is a quote that belongs to the note.
-  const words = [String(form.get('text') || ''), link ? '' : shared].map((s) => s.trim()).filter(Boolean).join('\n\n').replace(/https?:\/\/[^\s<>"]+/, (found) => (link ? '' : found)).trim().slice(0, 2000);
+  const words = [String(form.get('text') || ''), link ? '' : shared].map((s) => s.trim()).filter(Boolean).join('\n\n').replace(link ? /https?:\/\/[^\s<>"]+/ : /$^/, '').trim().slice(0, 4000);
   const file = form.get('photo');
-  let photo = null;
+  let picture = null;
   if (file && typeof file !== 'string' && file.size) {
-    photo = cleanJpeg(new Uint8Array(await file.arrayBuffer()));
-    if (!photo) return text('That photo did not work. It has to be a JPEG.', 400);
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const clean = bytes[0] === 0xff ? cleanJpeg(bytes) : null;
+    if (!clean) return text('That photo did not work. It has to be a JPEG.', 400);
+    picture = { bytes: clean, type: 'image/jpeg' };
   }
-  if (!words && !link && !photo) return text('There was nothing in it, so I posted nothing.', 400);
+  if (!words && !link && !picture) return text('There was nothing in it, so I posted nothing.', 400);
 
+  const page = link ? await lookUp(link) : {};
+  if (!picture && page.picture) picture = await fetchPicture(page.picture);
   const date = new Date().toISOString(), id = date.replace(/[:.]/g, '-').replace('Z', '');
-  if (photo) await photos.set(id, new Blob([photo]));
-  await notes.setJSON(id, { id, date, text: words, link, title: link ? await findTitle(link) : null, photo: !!photo });
-  return text('Posted! ' + url.origin + '/notes/');
+  if (picture) await photos.set(id, new Blob([picture.bytes]), { metadata: { type: picture.type } });
+  const note = { id, date, text: words, link, title: page.title || null, photo: !!picture };
+  await notes.setJSON(id, note);
+  return text('Posted! ' + url.origin + '/notes/' + forVisitors(note).path);
 };
 
-export const config = { path: ['/api/notes', '/api/notes/photo/:id'], method: ['GET', 'POST'], rateLimit: { windowSize: 60, windowLimit: 60, aggregateBy: ['ip', 'domain'] } };
+export const config = { path: ['/api/notes', '/api/notes/photo/:code'], method: ['GET', 'POST'], rateLimit: { windowSize: 60, windowLimit: 100, aggregateBy: ['ip', 'domain'] } };

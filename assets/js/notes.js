@@ -4,11 +4,11 @@
   if (!box) return;
   var nl = document.documentElement.lang === 'nl', home = box.hasAttribute('data-home'), button = document.querySelector('.notes-more'), last;
 
+  var base = nl ? '/nl/notes/' : '/notes/';
+
   function when(date) {
-    var day = function (d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
-    var then = new Date(date), days = Math.round((day(new Date()) - day(then)) / 864e5);
-    if (days < 7) return new Intl.RelativeTimeFormat(nl ? 'nl' : 'en', { numeric: 'auto' }).format(-days, 'day');
-    return then.toLocaleDateString(nl ? 'nl-NL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    var day = new Date(date), thisYear = day.getFullYear() === new Date().getFullYear();
+    return day.toLocaleDateString(nl ? 'nl-NL' : 'en-GB', thisYear ? { day: 'numeric', month: 'short' } : { day: 'numeric', month: 'short', year: '2-digit' });
   }
   function add(parent, tag, className, text) {
     var el = document.createElement(tag);
@@ -18,29 +18,28 @@
     return el;
   }
   function show(note) {
-    var el = add(box, 'article', 'note'), foot;
-    el.id = note.id;
-    if (note.text) add(el, 'p', 'note-text', note.text);
-    if (note.photo) {
-      var photo = add(el, 'img', 'note-photo');
-      photo.loading = 'lazy';
-      photo.alt = note.text || (nl ? 'Foto van Carlo' : 'Photo by Carlo');
-      photo.src = '/api/notes/photo/' + note.id;
-    }
-    foot = add(el, 'p', 'note-foot');
-    if (note.link && /^https?:\/\//.test(note.link)) {
-      var site = new URL(note.link).hostname.replace(/^(www|m|old)\./, ''), link = add(foot, 'a', '', note.title || site);
-      link.href = note.link;
-      link.target = '_blank';
-      link.rel = 'noopener';
-      add(foot, 'span', '', (note.title ? site + ' · ' : '') + when(note.date));
-    } else add(foot, 'span', '', when(note.date));
+    var row = add(box, 'a', 'note'), thumb, words;
+    row.href = base + note.path;
+    add(row, 'time', '', when(note.date)).dateTime = note.date;
+    if (note.image) {
+      thumb = add(row, 'img', 'note-thumb');
+      thumb.alt = '';
+      thumb.loading = 'lazy';
+      thumb.width = 96;
+      thumb.height = 72;
+      // Netlify makes it small. If that fails: the full picture.
+      thumb.onerror = function () { thumb.onerror = null; thumb.src = note.image; };
+      thumb.src = '/.netlify/images?url=' + encodeURIComponent(note.image) + '&w=192&h=144&fit=cover';
+    } else add(row, 'span', 'note-thumb', note.site ? note.site.charAt(0).toUpperCase() : '✎').setAttribute('aria-hidden', 'true');
+    words = add(row, 'span', 'note-words');
+    add(words, 'span', 'note-title', note.title);
+    if (note.site) add(words, 'span', 'note-site', note.site);
   }
   function load() {
     fetch('/api/notes' + (last ? '?before=' + last : '')).then(function (r) { return r.json(); }).then(function (data) {
       var list = home ? data.notes.slice(0, +box.dataset.notes) : data.notes;
       list.forEach(show);
-      if (list.length) last = list[list.length - 1].id;
+      if (list.length) last = list[list.length - 1].code;
       if (home) box.closest('section').hidden = !list.length;
       else {
         button.hidden = !data.more;
