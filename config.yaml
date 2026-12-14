@@ -83,7 +83,6 @@ languages:
                             url: "https://www.plottbuild.com"
                           - label: Waarom we dit bouwen (Engels)
                             url: "/blog/plott-renovation-planning-app/"
-                workedFor: "Ik werkte voor Elektramat, het ministerie van Binnenlandse Zaken, Omron Healthcare en Allianz Direct"
                 hire:
                     title: "Wat je krijgt als je me inhuurt"
                     proof: "Geloof me niet op mijn woord,"
@@ -157,7 +156,6 @@ params:
                     url: "https://www.plottbuild.com"
                   - label: Why we're building it
                     url: "/blog/plott-renovation-planning-app/"
-        workedFor: "I've worked for Elektramat, the Dutch Ministry of the Interior, Omron Healthcare and Allianz Direct"
         hire:
             title: "What you get when you hire me"
             proof: "Don't just take my word for it,"
