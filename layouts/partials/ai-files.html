@@ -1,0 +1,15 @@
+{{- /* Files for AI assistants: /llms.txt, and /ai/site.json for the MCP server (netlify/functions/mcp.mjs).
+Both are made from the pages themselves, so there is nothing to keep up to date. */ -}}
+{{- with resources.Get "ai/llms.txt" | resources.ExecuteAsTemplate "llms.txt" . }}{{ .Publish }}{{ end -}}
+{{- $posts := slice -}}
+{{- range (where site.RegularPages "Section" "blog").ByDate.Reverse -}}
+{{- $posts = $posts | append (dict "slug" (path.Base .RelPermalink) "title" .Title "date" (.Date.Format "2006-01-02") "description" .Description "tags" (.Params.tags | default slice) "url" .Permalink "text" .RawContent) -}}
+{{- end -}}
+{{- $h := site.Params.home -}}
+{{- $site := dict
+  "headline" $h.headline "intro" $h.intro "availability" site.Params.availability
+  "hire" $h.hire.points "sideProjects" $h.products
+  "about" (site.GetPage "/about").RawContent "resume" (site.GetPage "/resume").RawContent "testimonials" (site.GetPage "/testimonials").RawContent
+  "posts" $posts
+-}}
+{{- (resources.FromString "ai/site.json" ($site | jsonify)).Publish -}}

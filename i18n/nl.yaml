@@ -106,3 +106,12 @@
 
 - id: reading_time
   translation: "{{ . }} min lezen (Engels)"
+
+- id: cm_ask
+  translation: "Vraag je AI naar mij"
+
+- id: copy
+  translation: "Kopieer"
+
+- id: copied
+  translation: "Gekopieerd!"

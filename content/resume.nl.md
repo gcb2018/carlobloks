@@ -11,7 +11,7 @@ TocOpen: true
 
 *{{< availability >}}*
 
-Benieuwd wat anderen [over mij zeggen](/testimonials/) (Engels)?
+Benieuwd wat anderen [over mij zeggen](/testimonials/) (Engels)? Of [vraag je AI naar mij](/nl/ask-ai/).
 
 Freelance Technical Product Manager en Product Owner met meer dan 15 jaar ervaring in het helpen van teams om ideeën om te zetten in betrouwbare digitale producten waarin de gebruiker centraal staat.
 

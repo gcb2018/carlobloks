@@ -24,6 +24,7 @@ language toggle: that one first has to save the choice. */ -}}
   (dict "g" (i18n "cm_contact") "t" "LinkedIn" "u" "https://www.linkedin.com/in/carlobloks/" "k" "contact")
   (dict "g" (i18n "cm_contact") "t" (i18n "cm_cv") "u" (printf "/docs/CV_Carlo_Bloks_%s.pdf" (upper site.Language.Lang)) "k" "resume cv download pdf")
 ) -}}
+{{- $items = $items | append (dict "g" (i18n "cm_more") "t" (i18n "cm_ask") "u" ("ask-ai/" | relLangURL) "k" "ai mcp claude chatgpt assistant") -}}
 {{- $items = $items | append (dict "g" (i18n "cm_more") "t" (i18n "cm_other") "lang" true "k" "language taal english engels dutch nederlands") (dict "g" (i18n "cm_more") "t" (i18n "cm_rocket") "rocket" true) -}}
 {{- range (where site.Sites.Default.RegularPages "Section" "blog").ByDate.Reverse -}}
 {{- $items = $items | append (dict "g" (i18n "cm_blog") "t" .Title "u" .RelPermalink "k" (delimit (.Params.tags | default slice) " ")) -}}

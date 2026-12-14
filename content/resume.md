@@ -13,7 +13,7 @@ TocOpen: true
 
 *{{< availability >}}*
 
-Curious what others [say about me](/testimonials/)?
+Curious what others [say about me](/testimonials/)? Or [ask your AI about me](/ask-ai/).
 
 Freelance Technical Product Manager and Product Owner with 15+ years of experience helping teams turn ideas into reliable, user-focused digital products.
 
