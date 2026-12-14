@@ -35,9 +35,9 @@
   };
   var MINUTE = 60000, shown = 0, lines = [];
 
-  function lines_for(data) {
+  function linesFor(data) {
     var age = Date.now() - data.updated, out = [];
-    var number = function (n) { return n.toLocaleString(nl ? 'nl-NL' : 'en-GB'); };
+    var number = function (n) { return typeof n === 'number' ? n.toLocaleString(nl ? 'nl-NL' : 'en-GB') : ''; };
     var add = function (kind) {
       var list = texts[kind], text = list[Math.floor(Date.now() / (1440 * MINUTE)) % list.length];
       out.push(text.replace('{sun}', number(data.sun)).replace('{day}', number(data.yesterday)).replace('{price}', data.price));
@@ -55,7 +55,7 @@
   }
   function load() {
     if (document.visibilityState !== 'visible') return;
-    fetch('/api/house').then(function (r) { return r.ok ? r.json() : {}; }).then(function (data) { lines = lines_for(data); show(); }).catch(function () {});
+    fetch('/api/house').then(function (r) { return r.ok ? r.json() : {}; }).then(function (data) { lines = linesFor(data); show(); }).catch(function () {});
   }
   line.addEventListener('click', function () { shown++; show(); });
   load();
