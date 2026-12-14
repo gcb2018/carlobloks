@@ -10,6 +10,6 @@ language toggle: that one first has to save the choice. */ -}}
   "date" (now.UTC.Format "2006-01-02 15:04 UTC")
   "pages" (len (where site.Sites.Default.RegularPages "Section" "blog"))
 -}}
-{{- with resources.Get "js/playful.js" | minify | fingerprint }}
+{{- with slice (resources.Get "js/house.js") (resources.Get "js/playful.js") | resources.Concat "js/site.js" | minify | fingerprint }}
 <script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" data-build="{{ $build | jsonify }}"></script>
 {{- end }}

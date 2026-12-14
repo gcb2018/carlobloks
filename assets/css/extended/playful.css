@@ -24,3 +24,9 @@
 @keyframes launch { 0% { transform: none; animation-timing-function: ease-in-out; } 12% { transform: translateY(5px); animation-timing-function: cubic-bezier(.6, 0, .9, .5); } 60% { transform: translate(40vw, -110vh) scale(1.8); opacity: 1; } 61% { transform: translateY(24px); opacity: 0; animation-timing-function: ease-out; } 80% { transform: translateY(24px); opacity: 0; animation-timing-function: ease-out; } 100% { transform: none; opacity: 1; } }
 
 .show-phone { padding: 0; border: 0; border-bottom: 1px solid; background: none; color: #ee9c51; font: inherit; line-height: 1.2; cursor: pointer; }
+.house-line { display: block; margin: 0 auto 20px; padding: 0; border: 0; background: none; color: var(--secondary); font: inherit; font-size: 13px; line-height: 1.6; cursor: pointer; }
+.house-line[hidden] { display: none; }
+.house-line:hover { color: var(--primary); }
+.home-house { min-height: 24px; margin-top: 8px; }
+.home-house .house-line { margin: 0; text-align: start; font-size: 15px; }
+@media screen and (max-width: 600px) { .home-house { min-height: 48px; } }

@@ -1,0 +1,9 @@
+{
+  "name": "carlobloks",
+  "private": true,
+  "description": "Only for netlify/functions. The site itself is built with Hugo.",
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13"
+  }
+}

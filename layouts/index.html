@@ -13,6 +13,8 @@
   </div>
   <img src="{{ "images/carlo-400.webp" | relURL }}" alt="{{ i18n "home_portrait" }}" width="200" height="200">
 </section>
+{{- /* Space is reserved, so nothing jumps when the numbers arrive. On other pages this line is in the footer. */}}
+<div class="home-house"><button type="button" class="house-line" aria-live="polite" hidden></button></div>
 
 {{- with $h.hire }}
 <section class="home-section" id="hire">
