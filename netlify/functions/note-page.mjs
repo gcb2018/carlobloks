@@ -3,6 +3,29 @@ import { stores, idOf, forVisitors } from '../lib/notes.mjs';
 
 const safe = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
+// Instagram and Reddit don't give their pictures to other sites, but do have an official way to show a post.
+// credentialless: the browser keeps no cookies of them (Chrome; Safari and Firefox block those by themselves).
+function embed(link) {
+  const { hostname, pathname } = new URL(link);
+  const instagram = /(^|\.)instagram\.com$/.test(hostname) && pathname.match(/\/(p|reel|tv)\/([\w-]+)/);
+  const reddit = /(^|\.)reddit\.com$/.test(hostname) && pathname.match(/^\/(r|user)\/[\w-]+\/comments\/\w+(\/[^/]*)?/);
+  const [name, src, height] = instagram ? ['Instagram', `https://www.instagram.com/${instagram[1]}/${instagram[2]}/embed/`, 720]
+    : reddit ? ['Reddit', `https://embed.reddit.com${reddit[0].replace(/\/?$/, '/')}?embed=true&theme=dark&showmedia=true`, 560] : [];
+  if (!src) return '';
+  return `<iframe class="note-embed" title="${name}" src="${safe(src)}" height="${height}" credentialless sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  <script>
+    // The post tells how high it is.
+    addEventListener('message', function (e) {
+      var frame = document.querySelector('.note-embed');
+      if (e.source !== frame.contentWindow || e.origin !== new URL(frame.src).origin) return;
+      var m = e.data;
+      try { if (typeof m === 'string') m = JSON.parse(m); } catch (x) { return; }
+      var height = +(m && (m.type === 'MEASURE' ? m.details && m.details.height : m.type === 'resize.embed' ? m.data : 0));
+      if (height > 100) frame.height = Math.min(height, 1600);
+    });
+  </script>`;
+}
+
 export default async (req, context) => {
   const url = new URL(req.url), list = '/blog/';
   const id = idOf(context.params.slug.split('-').pop());
@@ -18,6 +41,7 @@ export default async (req, context) => {
   const main = !note ? `${back}<h1>${title}</h1>` : `<article class="note-page">${back}
   <h1>${safe(note.title)}</h1>
   <p class="note-meta">${date}${note.site ? ' · ' + safe(note.site) : ''}</p>
+  ${!note.image && note.link ? embed(note.link) : ''}
   ${note.image ? `<img src="${note.image}" alt="${safe(note.source || note.title)}">` : ''}
   ${note.body ? `<div class="note-body">${note.body.split('\n\n').map((p) => `<p>${safe(p)}</p>`).join('')}</div>` : ''}
   ${note.link ? `<a class="note-go" href="${safe(note.link)}" target="_blank" rel="noopener"><span>${safe(note.source || 'See it on ' + note.site)}</span><small>${safe(note.site)} ↗</small></a>` : ''}

@@ -35,7 +35,12 @@
       img.dataset.full = note.image;
       img.src = '/.netlify/images?url=' + encodeURIComponent(note.image) + '&w=192&h=144&fit=cover';
       thumb(img);
-    } else add(el, 'span', 'post-thumb', note.site ? note.site.charAt(0).toUpperCase() : '“').setAttribute('aria-hidden', 'true');
+    } else {
+      var brand = /instagram/.test(note.site) ? 'instagram' : /reddit/.test(note.site) ? 'reddit' : '';
+      img = add(el, 'span', 'post-thumb ' + brand, brand === 'reddit' ? 'r/' : brand ? '' : note.site ? note.site.charAt(0).toUpperCase() : '“');
+      img.setAttribute('aria-hidden', 'true');
+      if (brand === 'instagram') img.innerHTML = '<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>';
+    }
     words = add(el, 'span', 'post-words');
     add(words, 'span', 'post-title', note.title);
     add(words, 'span', 'post-kind', note.site || 'Note');
