@@ -11,7 +11,8 @@
 .home-link:hover, .home-card-links a:hover, .home-posts a:hover { border-bottom: 1px solid var(--primary); }
 .home-section { padding: 32px 0; color: var(--content); line-height: 1.6; scroll-margin-top: 16px; }
 .home-section h2 { font-size: 24px; color: var(--primary); margin-bottom: 16px; }
-.home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-bottom: 40px; }
+.home-section p + h2 { margin-top: 40px; }
+.home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
 .home-card { display: flex; flex-direction: column; padding: var(--gap); border-radius: var(--radius); background: var(--entry); }
 .home-card h3 { color: var(--primary); font-size: 20px; margin-bottom: 8px; }
 .home-card-links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: auto; padding-top: 16px; }
