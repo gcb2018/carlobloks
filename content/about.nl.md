@@ -35,7 +35,7 @@ Sommige mensen hebben een schuurtje, ik heb een kleine server in huis. Daarop bo
 * **Een huis dat meerekent.** De verwarming kijkt naar het weer, de zonnepanelen en de prijs van gas en stroom, en kiest dan de cv-ketel of de airco. Gebouwd met Home Assistant en Node-RED.
 * **By The Way.** Mijn eigen boekhoudapp voor de btw. Ja, dat is de hele grap.
 * **Training Hub.** Mijn training, slaap en voeding op één plek, met een AI-coach die het schema aanpast als het leven ertussen komt.
-* **Hermes.** Een klein team van AI-assistenten, elk met een eigen taak. De ene coacht mijn training, de andere houdt de systemen in huis in de gaten en weer een andere maakt een korte podcast van mijn ochtendbriefing.
+* **Hermes.** Een klein team van AI-assistenten, vernoemd naar Griekse goden. Nike coacht mijn training, Argus houdt de systemen in huis in de gaten en elke ochtend staat er een korte podcast met mijn briefing klaar.
 * **Geen advertenties, in het hele huis.** [Pi-hole](/blog/pihole/) (Engels) blokkeert ze al jaren. Waarschijnlijk wordt deze het meest gewaardeerd.
 
 Niet alles werkt in één keer, en dat is de helft van de lol.
