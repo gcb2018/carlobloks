@@ -14,9 +14,6 @@
 - id: home_building
   translation: "Eigen projecten"
 
-- id: home_experience
-  translation: "Meer over mijn ervaring"
-
 - id: home_blog
   translation: "Nieuwste blogposts (Engels)"
 
