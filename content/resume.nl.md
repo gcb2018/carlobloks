@@ -37,7 +37,7 @@ Op dit moment werk ik als Digital Product Owner bij [Elektramat](https://www.ele
 
 ### Omron Healthcare
 
-Vóór Elektramat deed ik een opdracht voor de Nederlandse overheid, en daarvoor werd ik ingehuurd door Omron Healthcare. Zonder te diep op de details in te gaan: als Product Owner ondersteunde ik Omron bij de verdere ontwikkeling en automatisering van hun Salesforce-platform voor meerdere landen (SFCC/SFSC/SFMC) en van hun platform voor omnichannel ordermanagement. Daarnaast was ik nauw betrokken bij het opzetten van geautomatiseerde E2E-tests en beheerde ik de roadmap voor de komende één tot twee kwartalen, zodat het team werkt aan de onderwerpen die de meeste waarde opleveren voor gebruikers en business.
+Vóór Elektramat deed ik een opdracht voor het ministerie van Binnenlandse Zaken en Koninkrijksrelaties, en daarvoor werd ik ingehuurd door Omron Healthcare. Zonder te diep op de details in te gaan: als Product Owner ondersteunde ik Omron bij de verdere ontwikkeling en automatisering van hun Salesforce-platform voor meerdere landen (SFCC/SFSC/SFMC) en van hun platform voor omnichannel ordermanagement. Daarnaast was ik nauw betrokken bij het opzetten van geautomatiseerde E2E-tests en beheerde ik de roadmap voor de komende één tot twee kwartalen, zodat het team werkt aan de onderwerpen die de meeste waarde opleveren voor gebruikers en business.
 
 ### Allianz Direct
 
