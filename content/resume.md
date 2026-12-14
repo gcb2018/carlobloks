@@ -2,12 +2,12 @@
 layout: page
 title: Resume
 permalink: /resume/
-description: "Resume of Carlo Bloks, freelance Product Owner and Product Manager with 15+ years of experience. Open to conversations for spring 2027."
+description: "Resume of Carlo Bloks, freelance Technical Product Manager and Product Owner with 15+ years of experience. Open to conversations for spring 2027."
 tags: ["resume", "cv"]
 ShowToc: true
 TocOpen: true
 ---
-## Product Owner who also builds
+## Product Owner who bridges business and technology
 
 {{% contact %}}
 
@@ -15,13 +15,13 @@ TocOpen: true
 
 Curious what others [say about me](/testimonials/)?
 
-Freelance Product Owner and Product Manager with 15+ years of experience helping teams turn ideas into reliable, user-focused digital products.
+Freelance Technical Product Manager and Product Owner with 15+ years of experience helping teams turn ideas into reliable, user-focused digital products.
 
 Over the years, I’ve led cross-functional Agile teams across industries and countries, always focused on creating products that make sense for both users and the business. Known for bridging the gap between strategy and technology, translating complex ideas into clear priorities and deliverables that move teams forward.
 
 I’m naturally curious and love understanding how things work, whether it’s the architecture behind a platform, the data driving a dashboard, or the small UX/UI tweaks that make a big difference. That curiosity keeps me exploring new tools and smarter ways of building products.
 
-I also build products myself. I launched [Lokee](https://www.lokeeapp.com), an iOS app with travel phrases, and I'm building [PLOTT](https://www.plottbuild.com), a planning app for home renovations, together with a co-founder. It keeps me close to the work I ask of my teams.
+I also have two side projects. I launched [Lokee](https://www.lokeeapp.com), an iOS app with travel phrases, and I'm building [PLOTT](https://www.plottbuild.com), a planning app for home renovations, together with a co-founder. It keeps me close to the work I ask of my teams.
 
 If you value a pragmatic, tech-savvy Product Owner who enjoys connecting people, processes, and technology, I'd love to connect.
 
@@ -31,7 +31,7 @@ As you can read in the [About Me section](/about/) I have the _"sheer desire to 
 
 I truly own the topic/product/journey end-2-end. It starts with knowing the relevant data and checking the dashboards/data daily. All the way to knowing all customer journeys and making sure we build & improve (e.g. with A/B-testing, UX Research) incrementally and monitoring the production assets.
 
-I also like to describe myself as a Technical PO as I am used to diving into the different tools myself. I know my way around all the tools/services used by the team and don't shy away from diving in myself if it helps the team. For instance, in case of an incident I have no issues in opening up the monitoring & logging tools to see how we can solve the incident for the users. I feel it's truly necessary for a PO to understand the tools the experts in the team work with to make sure I understand the possibilities and limitations. I use AI the same way: as a tool to get from idea to working product faster. 
+I'm hands-on, but I'm not a developer. I dive in to understand things, ask better questions and make better choices. How it gets built is up to the team. I know my way around all the tools/services used by the team and don't shy away from diving in myself if it helps the team. For instance, in case of an incident I have no issues in opening up the monitoring & logging tools to see how we can solve the incident for the users. I feel it's truly necessary for a PO to understand the tools the experts in the team work with to make sure I understand the possibilities and limitations. I use AI the same way: as a tool to get from idea to working product faster. 
 
 ### Current assignment: Elektramat
 
