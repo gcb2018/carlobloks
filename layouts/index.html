@@ -13,48 +13,24 @@
   </div>
   <img src="{{ "images/carlo-400.webp" | relURL }}" alt="{{ i18n "home_portrait" }}" width="200" height="200">
 </section>
-
-{{- with $h.translator }}
-<section class="home-section translator" id="translator">
-  <h2>{{ .title }}</h2>
-  <p>{{ .intro }}</p>
-  <div class="translator-wishes">
-    {{- range $i, $e := .examples }}
-    <button type="button" aria-pressed="{{ eq $i 0 }}" data-ask="{{ .ask }}" data-build="{{ .build }}">“{{ .wish }}”</button>
-    {{- end }}
-  </div>
-  {{- $first := index .examples 0 }}
-  <dl class="translator-steps" aria-live="polite">
-    <div><dt>{{ .wishLabel }}</dt><dd data-step="wish">“{{ $first.wish }}”</dd></div>
-    <div><dt>{{ .askLabel }}</dt><dd data-step="ask">“{{ $first.ask }}”</dd></div>
-    <div><dt>{{ .buildLabel }}</dt><dd data-step="build">{{ $first.build }}</dd></div>
-  </dl>
-</section>
-{{- end }}
+<p class="home-worked-for">{{ $h.workedFor }}. <a class="home-link" href="{{ "resume/" | relLangURL }}">{{ i18n "home_experience" }}</a></p>
 
 {{- with $h.hire }}
 <section class="home-section" id="hire">
   <h2>{{ .title }}</h2>
-  <div class="home-grid">
+  <div class="home-points">
     {{- range .points }}
-    <article class="home-card">
+    <div>
       <h3>{{ .title }}</h3>
       <p>{{ .text }}</p>
-    </article>
+    </div>
     {{- end }}
   </div>
   <p class="home-more">{{ .proof }} <a class="home-link" href="{{ "testimonials/" | relURL }}">{{ .proofLink }}</a>.</p>
 </section>
 {{- end }}
 
-<section class="home-section" id="work">
-  <h2>{{ i18n "home_clients" }}</h2>
-  <ul class="home-clients">
-    {{- range $h.clients }}
-    <li><strong>{{ .name }}</strong><span>{{ .text | markdownify }}</span></li>
-    {{- end }}
-  </ul>
-  <p><a class="home-link" href="{{ "resume/" | relLangURL }}">{{ i18n "home_experience" }}</a></p>
+<section class="home-section" id="projects">
   <h2>{{ i18n "home_building" }}</h2>
   <div class="home-grid">
     {{- range $h.products }}

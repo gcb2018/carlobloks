@@ -12,21 +12,6 @@
     });
   });
 
-  // Homepage: from wish to working product.
-  var wishes = document.querySelectorAll('.translator-wishes button');
-  var steps = document.querySelector('.translator-steps');
-  wishes.forEach(function (button) {
-    button.addEventListener('click', function () {
-      wishes.forEach(function (b) { b.setAttribute('aria-pressed', b === button); });
-      steps.querySelector('[data-step=wish]').textContent = button.textContent;
-      steps.querySelector('[data-step=ask]').textContent = '“' + button.dataset.ask + '”';
-      steps.querySelector('[data-step=build]').textContent = button.dataset.build;
-      steps.classList.remove('play');
-      void steps.offsetWidth; // restart the animation
-      steps.classList.add('play');
-    });
-  });
-
   // Homepage: wave back.
   var wave = document.querySelector('.wave');
   if (wave) {

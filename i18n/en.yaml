@@ -14,9 +14,6 @@
 - id: home_building
   translation: "Side projects"
 
-- id: home_clients
-  translation: "Client work"
-
 - id: home_experience
   translation: "More about my experience"
 

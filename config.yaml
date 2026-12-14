@@ -23,9 +23,6 @@ languages:
         weight: 1
         menu:
             main:
-                - name: Work
-                  url: /#work
-                  weight: 5
                 - name: About
                   url: about/
                   weight: 10
@@ -45,9 +42,6 @@ languages:
         disableKinds: ["taxonomy", "term"]
         menu:
             main:
-                - name: Werk
-                  url: /#work
-                  weight: 5
                 - name: Over mij
                   url: about/
                   weight: 10
@@ -73,25 +67,6 @@ languages:
                 headline: "Product Owner die business en techniek verbindt"
                 # This word in the headline gets the bridge under it.
                 headlineAccent: "verbindt"
-                translator:
-                    title: "Van vraag naar live"
-                    intro: "Zinnen die je vast weleens op je werk hoort, en wat er dan gebeurt."
-                    wishLabel: "Iemand zegt"
-                    askLabel: "Ik vraag"
-                    buildLabel: "Dan doen we dit"
-                    examples:
-                        - wish: "Kan het vrijdag af?"
-                          ask: "Niet alles. Wat moet er vrijdag echt werken?"
-                          build: "Dat deel gaat vrijdag live. De rest volgt in kleine stappen."
-                        - wish: "We moeten dit eerst helemaal uitwerken."
-                          ask: "Wat kunnen we deze week al uitproberen?"
-                          build: "Een werkend prototype, getest door een paar echte gebruikers. Daarna beslissen we."
-                        - wish: "Wie moet deze release goedkeuren?"
-                          ask: "Zijn de tests groen, en kunnen we snel terug?"
-                          build: "Dan gaat het live, eerst voor een kleine groep. Het hoeft niet op mij te wachten."
-                        - wish: "Kan AI dat niet doen?"
-                          ask: "Welk deel is steeds hetzelfde werk, en waar heb je een mens nodig?"
-                          build: "AI doet het voorwerk, een mens controleert. Scheelt het tijd, dan breiden we het uit."
                 intro: "Ik ben freelance Technical Product Manager en Product Owner, met meer dan 15 jaar ervaring in het omzetten van ideeën in producten die mensen echt gebruiken. Ik ben hands-on en duik in de details, van het eerste idee tot dagelijks gebruik, met AI waar dat zinvol is."
                 products:
                     - name: Lokee
@@ -108,6 +83,7 @@ languages:
                             url: "https://www.plottbuild.com"
                           - label: Waarom we dit bouwen (Engels)
                             url: "/blog/plott-renovation-planning-app/"
+                workedFor: "Ik werkte voor Elektramat, het ministerie van Binnenlandse Zaken, Omron Healthcare en Allianz Direct"
                 hire:
                     title: "Wat je krijgt als je me inhuurt"
                     proof: "Geloof me niet op mijn woord,"
@@ -121,13 +97,6 @@ languages:
                           text: "Ik pas me aan jullie manier van werken aan en ruim obstakels op, zodat het team zijn werk kan doen."
                         - title: "Rust als het druk wordt"
                           text: "Deadlines, plannen die veranderen, veel meningen: ik houd overzicht en maak keuzes."
-                clients:
-                    - name: Elektramat
-                      text: "Digital Product Owner bij een elektrotechnische groothandel die online verkoopt aan professionals en consumenten. Mijn huidige opdracht."
-                    - name: Omron Healthcare
-                      text: "Product Owner voor een Salesforce-platform in meerdere landen en omnichannel ordermanagement."
-                    - name: Allianz Direct
-                      text: "European Product Owner voor een nieuwe, geharmoniseerde website en salesfunnels die in meerdere landen worden gebruikt."
 outputs:
     home:
         - HTML
@@ -172,25 +141,6 @@ params:
         headline: "Product Owner who bridges business and technology"
         # This word in the headline gets the bridge under it.
         headlineAccent: "bridges"
-        translator:
-            title: "From question to live"
-            intro: "Things you've probably heard at work, and what happens next."
-            wishLabel: "Someone says"
-            askLabel: "I ask"
-            buildLabel: "What we do"
-            examples:
-                - wish: "Can it be done by Friday?"
-                  ask: "Not all of it. What really has to work on Friday?"
-                  build: "That part goes live on Friday. The rest follows in small steps."
-                - wish: "We need to work this out in detail first."
-                  ask: "What can we already try this week?"
-                  build: "A working prototype, tested by a few real users. Then we decide."
-                - wish: "Who has to approve this release?"
-                  ask: "Are the tests green, and can we roll it back quickly?"
-                  build: "Then it goes live, for a small group first. It doesn't have to wait for me."
-                - wish: "Can't AI do that?"
-                  ask: "Which part is the same work every time, and where do we need a person?"
-                  build: "AI does the groundwork, a person checks it. If it saves time, we do more of it."
         intro: "I'm a freelance Technical Product Manager and Product Owner with 15+ years of experience turning ideas into products people actually use. I'm hands-on and dive into the details, from first idea to daily use, with AI where it makes sense."
         products:
             - name: Lokee
@@ -207,13 +157,7 @@ params:
                     url: "https://www.plottbuild.com"
                   - label: Why we're building it
                     url: "/blog/plott-renovation-planning-app/"
-        clients:
-            - name: Elektramat
-              text: "Digital Product Owner at a Dutch electrical wholesaler that sells online to professionals and consumers. My current assignment."
-            - name: Omron Healthcare
-              text: "Product Owner for a multi-country Salesforce platform and omnichannel order management."
-            - name: Allianz Direct
-              text: "European Product Owner for a new, harmonized website and sales funnels used across several countries."
+        workedFor: "I've worked for Elektramat, the Ministry of the Interior, Omron Healthcare and Allianz Direct"
         hire:
             title: "What you get when you hire me"
             proof: "Don't just take my word for it,"
