@@ -6,6 +6,13 @@ theme: papermod
 enableInlineShortcodes: true
 enableRobotsTXT: true
 
+markup:
+    goldmark:
+        renderHooks:
+            link:
+                # Hugo's built-in link template breaks tel: links.
+                useEmbedded: never
+
 minify:
     disableXML: true
     # minifyOutput: true
