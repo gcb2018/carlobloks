@@ -39,3 +39,5 @@
 @keyframes wave { 0%, 60%, 100% { transform: none; } 10%, 30% { transform: rotate(16deg); } 20%, 40% { transform: rotate(-10deg); } 50% { transform: rotate(8deg); } }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes launch { 0% { transform: none; animation-timing-function: ease-in-out; } 12% { transform: translateY(5px); animation-timing-function: cubic-bezier(.6, 0, .9, .5); } 60% { transform: translate(40vw, -110vh) scale(1.8); opacity: 1; } 61% { transform: translateY(24px); opacity: 0; animation-timing-function: ease-out; } 80% { transform: translateY(24px); opacity: 0; animation-timing-function: ease-out; } 100% { transform: none; opacity: 1; } }
+
+.show-phone { padding: 0; border: 0; border-bottom: 1px solid; background: none; color: #ee9c51; font: inherit; line-height: 1.2; cursor: pointer; }

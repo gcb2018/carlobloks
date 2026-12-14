@@ -55,3 +55,6 @@
 
 - id: home_tinkering
   translation: "What keeps me busy at home"
+
+- id: show_phone
+  translation: "Show phone number"

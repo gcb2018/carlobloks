@@ -1,2 +1,3 @@
-{{- /* Contact options on the About page and the resume. */ -}}
-[hi@carlobloks.com](mailto:hi@carlobloks.com) | [LinkedIn](https://www.linkedin.com/in/carlobloks/) | [+31614873993](tel:+31614873993)
+{{- /* Contact options on the About page and the resume. The phone number is reversed base64, so simple
+scrapers can't read it. assets/js/playful.js shows it after a click. */ -}}
+<p class="contact-options"><a href="mailto:hi@carlobloks.com">hi@carlobloks.com</a> | <a href="https://www.linkedin.com/in/carlobloks/">LinkedIn</a> | <button type="button" class="show-phone" data-phone="Mzk5Mzc4NDE2MTMr">{{ i18n "show_phone" }}</button></p>

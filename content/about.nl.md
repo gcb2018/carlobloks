@@ -45,7 +45,7 @@ Benieuwd wat anderen [over mij zeggen](/testimonials/) (Engels)?
 ### Neem contact op {#get-in-touch}
 Neem gerust direct contact met me op, of stuur een bericht via het formulier hieronder.
 
-{{% contact %}}
+{{< contact >}}
 
 {{< rawhtml >}}
 <form id="fs-frm" name="simple-contact-form" accept-charset="utf-8" action="https://formspree.io/f/xjvpngol" method="post">

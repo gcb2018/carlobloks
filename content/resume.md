@@ -9,7 +9,7 @@ TocOpen: true
 ---
 ## Product Owner who bridges business and technology
 
-{{% contact %}}
+{{< contact >}}
 
 *{{< availability >}}*
 
