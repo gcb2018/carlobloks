@@ -1,6 +1,6 @@
 [build]
   publish = "public"
-  command = "hugo"
+  command = "HUGO_PARAMS_COMMIT=$COMMIT_REF hugo"
 
 # One Hugo version for production, deploy previews and branch deploys.
 [build.environment]
@@ -11,10 +11,10 @@
   HUGO_ENV = "production"
 
 [context.deploy-preview]
-  command = "hugo -b $DEPLOY_PRIME_URL --buildFuture"
+  command = "HUGO_PARAMS_COMMIT=$COMMIT_REF hugo -b $DEPLOY_PRIME_URL --buildFuture"
 
 [context.branch-deploy]
-  command = "hugo -b $DEPLOY_PRIME_URL --buildFuture"
+  command = "HUGO_PARAMS_COMMIT=$COMMIT_REF hugo -b $DEPLOY_PRIME_URL --buildFuture"
 
 [[headers]]
   for = "/*"
