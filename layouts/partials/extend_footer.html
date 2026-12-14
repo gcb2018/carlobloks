@@ -1,0 +1,10 @@
+{{- /* Facts for the message in the browser console. Filled in by each build. */ -}}
+{{- $build := dict
+  "hugo" hugo.Version
+  "commit" (substr (site.Params.commit | default "local") 0 7)
+  "date" (now.UTC.Format "2006-01-02 15:04 UTC")
+  "pages" (len (where site.Sites.Default.RegularPages "Section" "blog"))
+-}}
+{{- with resources.Get "js/playful.js" | minify | fingerprint }}
+<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" data-build="{{ $build | jsonify }}"></script>
+{{- end }}

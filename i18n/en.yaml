@@ -46,3 +46,9 @@
 
 - id: language
   translation: "Language"
+
+- id: wave
+  translation: "Wave back"
+
+- id: launch
+  translation: "Launch"

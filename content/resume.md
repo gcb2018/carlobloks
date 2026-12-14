@@ -27,6 +27,8 @@ If you value a pragmatic, tech-savvy Product Owner who enjoys connecting people,
 
 ### How I work
 
+I don't see a product owner as the gatekeeper of the team. My job is to keep things moving: try things early, go live in small steps, trust the tests, and use AI where it saves time.
+
 As you can read in the [About Me section](/about/) I have the _"sheer desire to get ahead, solve problems and improve everyday"_. This you can clearly see in how I work as a Product Owner. 
 
 I truly own the topic/product/journey end-2-end. It starts with knowing the relevant data and checking the dashboards/data daily. All the way to knowing all customer journeys and making sure we build & improve (e.g. with A/B-testing, UX Research) incrementally and monitoring the production assets.

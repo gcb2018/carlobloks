@@ -1,0 +1,41 @@
+/* Small playful touches. Movement only for people who allow it. */
+.bridge { position: relative; display: inline-block; white-space: nowrap; }
+.bridge::after { content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 9px; background: no-repeat center / 100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 11 Q100 -7 198 11' fill='none' stroke='%23ee9c51' stroke-width='3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); }
+
+.wave, .rocket { display: inline-block; padding: 0; border: 0; background: none; font: inherit; line-height: inherit; cursor: pointer; }
+.wave { transform-origin: 70% 70%; }
+.wave-reply { margin-inline-start: 8px; color: #ee9c51; font-weight: 600; }
+
+.translator-wishes { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 20px; }
+.translator-wishes button { padding: 8px 14px; border: 1px solid var(--border); border-radius: 999px; background: none; color: var(--primary); font: inherit; font-size: 15px; cursor: pointer; }
+.translator-wishes button:hover { border-color: #ee9c51; }
+.translator-wishes button[aria-pressed=true] { background: #ee9c51; border-color: #ee9c51; color: #1d1e20; font-weight: 500; }
+.translator-steps { margin: 0; padding: 8px var(--gap); border-radius: var(--radius); background: var(--entry); }
+.translator-steps div { display: grid; grid-template-columns: 140px 1fr; gap: 4px 16px; padding: 14px 0; }
+.translator-steps div + div { border-top: 1px solid var(--tertiary); }
+.translator-steps dt { color: var(--secondary); }
+.translator-steps dd { margin: 0; color: var(--primary); font-size: 18px; }
+.translator-steps div:last-child dd { color: #ee9c51; font-weight: 600; }
+
+@media screen and (max-width: 600px) {
+  .translator-steps div { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bridge::after { animation: bridge-draw .9s .5s ease-out both; }
+  .wave { animation: wave 1.4s 1.2s; }
+  .wave.play { animation: wave 1.2s; }
+  .wave-reply.play { display: inline-block; animation: rise .4s ease-out both; }
+  .translator-steps.play dd { animation: rise .45s ease-out both; }
+  .translator-steps.play div:nth-child(2) dd { animation-delay: .45s; }
+  .translator-steps.play div:nth-child(3) dd { animation-delay: .9s; }
+  .home-card { transition: transform .2s ease-out, box-shadow .2s ease-out; }
+  .home-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0, 0, 0, .25); }
+  .rocket { transition: transform .2s; }
+  .rocket:hover { transform: rotate(-12deg) scale(1.2); }
+  .rocket.launched { animation: launch 2.6s both; pointer-events: none; }
+}
+@keyframes bridge-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes wave { 0%, 60%, 100% { transform: none; } 10%, 30% { transform: rotate(16deg); } 20%, 40% { transform: rotate(-10deg); } 50% { transform: rotate(8deg); } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes launch { 0% { transform: none; animation-timing-function: ease-in-out; } 12% { transform: translateY(5px); animation-timing-function: cubic-bezier(.6, 0, .9, .5); } 60% { transform: translate(40vw, -110vh) scale(1.8); opacity: 1; } 61% { transform: translateY(24px); opacity: 0; animation-timing-function: ease-out; } 80% { transform: translateY(24px); opacity: 0; animation-timing-function: ease-out; } 100% { transform: none; opacity: 1; } }

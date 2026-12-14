@@ -25,6 +25,8 @@ Zoek je een pragmatische Product Owner met gevoel voor techniek, die graag mense
 
 ### Hoe ik werk
 
+Ik zie een product owner niet als de poortwachter van het team. Het is mijn taak om vaart te houden: vroeg dingen uitproberen, in kleine stappen live gaan, op de tests vertrouwen en AI inzetten waar dat tijd scheelt.
+
 Zoals je op de pagina [Over mij](/nl/about/) leest, wil ik _"vooruitkomen, problemen oplossen en elke dag iets beter worden"_. Dat zie je duidelijk terug in hoe ik werk als Product Owner.
 
 Ik ben echt end-to-end eigenaar van het onderwerp, het product of de journey. Dat begint met het kennen van de relevante data en dagelijks de dashboards bekijken. En het loopt door tot het kennen van alle customer journeys, stapsgewijs bouwen en verbeteren (bijvoorbeeld met A/B-testen en UX-research) en het monitoren van alles wat in productie staat.

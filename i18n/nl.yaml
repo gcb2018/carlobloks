@@ -58,3 +58,9 @@
 
 - id: language
   translation: "Taal"
+
+- id: wave
+  translation: "Zwaai terug"
+
+- id: launch
+  translation: "Lanceren"

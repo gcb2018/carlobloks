@@ -2,8 +2,8 @@
 {{- $h := .Site.Params.home }}
 <section class="home-hero">
   <div class="home-hero-text">
-    <p class="home-name">{{ i18n "home_hello" }}</p>
-    <h1>{{ $h.headline }}</h1>
+    <p class="home-name">{{ replace (i18n "home_hello") "👋" (printf `<button type="button" class="wave" aria-label="%s">👋</button>` (i18n "wave")) | safeHTML }}<span class="wave-reply" aria-live="polite"></span></p>
+    <h1>{{ replace $h.headline $h.headlineAccent (printf `<span class="bridge">%s</span>` $h.headlineAccent) | safeHTML }}</h1>
     <p class="home-intro">{{ $h.intro | markdownify }}</p>
     <p class="home-availability">{{ .Site.Params.availability }}</p>
     <div class="home-actions">
@@ -13,6 +13,24 @@
   </div>
   <img src="{{ "images/carlo.jpg" | relURL }}" alt="{{ i18n "home_portrait" }}" width="200" height="200">
 </section>
+
+{{- with $h.translator }}
+<section class="home-section translator" id="translator">
+  <h2>{{ .title }}</h2>
+  <p>{{ .intro }}</p>
+  <div class="translator-wishes">
+    {{- range $i, $e := .examples }}
+    <button type="button" aria-pressed="{{ eq $i 0 }}" data-ask="{{ .ask }}" data-build="{{ .build }}">“{{ .wish }}”</button>
+    {{- end }}
+  </div>
+  {{- $first := index .examples 0 }}
+  <dl class="translator-steps" aria-live="polite">
+    <div><dt>{{ .wishLabel }}</dt><dd data-step="wish">“{{ $first.wish }}”</dd></div>
+    <div><dt>{{ .askLabel }}</dt><dd data-step="ask">“{{ $first.ask }}”</dd></div>
+    <div><dt>{{ .buildLabel }}</dt><dd data-step="build">{{ $first.build }}</dd></div>
+  </dl>
+</section>
+{{- end }}
 
 <section class="home-section" id="work">
   <h2>{{ i18n "home_clients" }}</h2>
