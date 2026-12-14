@@ -1,4 +1,4 @@
-// The quiet line in the footer, with numbers from Carlo's house (netlify/functions/house.mjs).
+// The quiet line below the intro on the homepage, and in the footer elsewhere, with numbers from Carlo's house (netlify/functions/house.mjs).
 // It starts with the sun. A click shows yesterday, then the power price. No fresh numbers: no line.
 (function () {
   var line = document.querySelector('.house-line');

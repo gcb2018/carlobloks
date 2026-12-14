@@ -27,3 +27,6 @@
 .house-line { display: block; margin: 0 auto 20px; padding: 0; border: 0; background: none; color: var(--secondary); font: inherit; font-size: 13px; line-height: 1.6; cursor: pointer; }
 .house-line[hidden] { display: none; }
 .house-line:hover { color: var(--primary); }
+.home-house { min-height: 24px; margin-top: 8px; }
+.home-house .house-line { margin: 0; text-align: start; font-size: 15px; }
+@media screen and (max-width: 600px) { .home-house { min-height: 48px; } }
