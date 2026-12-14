@@ -1,3 +1,8 @@
+{{- /* Chrome and Edge load a page when someone hovers over its link. Not for files, and not for the
+language toggle: that one first has to save the choice. */ -}}
+<script type="speculationrules">
+{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/docs/*"}},{"not":{"selector_matches":".lang-toggle a"}}]},"eagerness":"moderate"}]}
+</script>
 {{- /* Facts for the message in the browser console. Filled in by each build. */ -}}
 {{- $build := dict
   "hugo" hugo.Version

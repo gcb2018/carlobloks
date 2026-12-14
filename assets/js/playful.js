@@ -36,7 +36,7 @@
 
   // For people who look under the hood.
   var build = JSON.parse(document.currentScript.dataset.build);
-  addEventListener('load', function () {
+  function showFacts() {
     setTimeout(function () {
       var page = performance.getEntriesByType('navigation')[0];
       var files = performance.getEntriesByType('resource').concat(page || []);
@@ -50,7 +50,7 @@
         ['Cookies', '0 (analytics by Plausible)'],
         ['Languages', 'English and Dutch, plus ' + build.pages + ' blog posts'],
         ['CV', 'HTML turned into a PDF by a small script'],
-        ['This page', files.length + ' files, ' + kb + ' KB' + (page ? ', loaded in ' + Math.round(page.loadEventEnd) + ' ms' : '')],
+        ['This page', files.length + ' files, ' + kb + ' KB' + (page ? loaded(page) : '')],
         ['Source code', 'https://github.com/gcb2018/carlobloks']
       ];
       var label = 'color:#ee9c51;font-weight:bold', plain = 'color:inherit;font-weight:normal';
@@ -59,5 +59,14 @@
       text += '\n%cI’m not a developer, but I always want to know how it works too.\nLet’s talk: hi@carlobloks.com';
       console.log.apply(console, [text].concat(styles, plain));
     });
+  }
+  function loaded(page) {
+    var ms = Math.round(page.loadEventEnd - (page.activationStart || 0));
+    return ms > 0 ? ', loaded in ' + ms + ' ms' : ', ready before you clicked';
+  }
+  // A page loaded ahead of the click waits until it is really shown.
+  addEventListener('load', function () {
+    if (document.prerendering) document.addEventListener('prerenderingchange', showFacts, { once: true });
+    else showFacts();
   });
 })();
