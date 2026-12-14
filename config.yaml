@@ -47,7 +47,7 @@ outputs:
 params:
     env: production
     description: "Carlo Bloks is a freelance Product Owner and Product Manager who also builds. 14+ years of experience turning ideas into products people actually use."
-    # Shown on the homepage and the resume. Change it here only.
+    # Shown on the homepage and the resume. Also written out in the description in content/resume.md.
     availability: "Open to conversations for spring 2027"
     schema:
         publisherType: Person
