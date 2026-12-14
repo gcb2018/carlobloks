@@ -58,3 +58,45 @@
 
 - id: show_phone
   translation: "Toon telefoonnummer"
+
+- id: command_menu
+  translation: "Zoeken en snelkoppelingen"
+
+- id: cm_placeholder
+  translation: "Waar wil je heen?"
+
+- id: cm_empty
+  translation: "Niets gevonden. Probeer een ander woord."
+
+- id: cm_pages
+  translation: "Pagina's"
+
+- id: cm_contact
+  translation: "Contact"
+
+- id: cm_blog
+  translation: "Blog (Engels)"
+
+- id: cm_colours
+  translation: "Kleuren"
+
+- id: cm_more
+  translation: "Meer"
+
+- id: cm_home
+  translation: "Home"
+
+- id: cm_email
+  translation: "Stuur een e-mail"
+
+- id: cm_phone
+  translation: "Toon mijn telefoonnummer"
+
+- id: cm_cv
+  translation: "Open mijn cv (pdf)"
+
+- id: cm_rocket
+  translation: "Lanceer de raket"
+
+- id: cm_other
+  translation: "Switch to English"

@@ -3,7 +3,7 @@
 .nav .menu { margin-inline-end: 0; }
 .lang-toggle { display: flex; align-self: center; margin: 0 var(--gap); padding: 2px; border: 1px solid var(--border); border-radius: 999px; line-height: 1; }
 .lang-toggle a, .lang-toggle span { padding: 7px 11px; border-radius: 999px; font-size: 13px; font-weight: 600; }
-.lang-toggle span { background: #ee9c51; color: #1d1e20; }
+.lang-toggle span { background: var(--accent); color: #1d1e20; }
 .lang-toggle a { color: var(--secondary); }
 .lang-toggle a:hover { color: var(--primary); }
 @media screen and (max-width: 768px) {
