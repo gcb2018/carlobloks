@@ -112,6 +112,14 @@
             {{- end }}
             {{- end }}
         </div>
+        <script>
+            // Remember the chosen language. head.html uses it.
+            document.querySelectorAll('.lang-toggle a').forEach(function (a) {
+                a.addEventListener('click', function () {
+                    try { localStorage.setItem('pref-lang', a.lang); } catch (e) {}
+                });
+            });
+        </script>
         {{- end }}
     </nav>
 </header>

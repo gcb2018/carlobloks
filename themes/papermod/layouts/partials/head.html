@@ -6,6 +6,13 @@
 {{- else }}
 <meta name=" robots" content="noindex, nofollow">
 {{- end -}}
+
+{{- if eq .Lang .Sites.Default.Language.Lang }}{{ range .Translations }}
+<script>
+  // Someone who chose this language with the toggle gets it again. Runs before Plausible, so the visit counts once.
+  try { if (localStorage.getItem('pref-lang') === {{ .Lang }}) location.replace({{ .RelPermalink }} + location.search + location.hash); } catch (e) {}
+</script>
+{{- end }}{{ end }}
 <!-- Plausible -->
 <script async src="https://plausible.io/js/pa-mi1AHA0IKEqBAAGT75nLT.js"></script>
 <script>
