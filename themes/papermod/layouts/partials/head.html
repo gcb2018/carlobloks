@@ -7,7 +7,15 @@
 <meta name=" robots" content="noindex, nofollow">
 {{- end -}}
 <!-- Plausible -->
-<script defer data-domain="carlobloks.com" src="https://plausible.io/js/plausible.js"></script>
+<script async src="https://plausible.io/js/pa-mi1AHA0IKEqBAAGT75nLT.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+  // Plausible does not count email and phone links by itself.
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('a[href^="mailto:"], a[href^="tel:"]')) plausible('Contact Click');
+  });
+</script>
 <!-- Title -->
 <title>{{ if .IsHome }}{{ .Site.Params.home.title | default .Site.Title }}{{ else }}{{ if .Title }}{{ .Title }} | {{ end }}{{ .Site.Title }}{{ end }}</title>
 <!-- Meta -->
