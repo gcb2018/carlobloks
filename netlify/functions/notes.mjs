@@ -22,6 +22,21 @@ function findLink(shared) {
   } catch { return null; }
 }
 
+// Reddit's short share links contain a code of the person who shared them. Use the real address.
+async function unmask(link) {
+  const url = new URL(link);
+  if (!/(^|\.)reddit\.com$/.test(url.hostname) || !/\/s\/\w+/.test(url.pathname)) return link;
+  for (const agent of ['curl/8.7.1', 'Mozilla/5.0 (compatible; link title)']) {
+    try {
+      const answer = await fetch(link, { redirect: 'manual', signal: AbortSignal.timeout(5000), headers: { 'User-Agent': agent } });
+      const real = answer.headers.get('location');
+      if (real && /\/comments\//.test(real)) { const found = new URL(real, link); return found.origin + found.pathname; }
+    } catch {}
+  }
+  // Not found: better the community than the code.
+  return url.origin + url.pathname.replace(/\/s\/.*$/, '/');
+}
+
 const decode = (s) => s.replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
   .replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
 
@@ -112,9 +127,9 @@ export default async (req, context) => {
     return text('Deleted: ' + (note?.text || note?.title || note?.link || 'your last photo'));
   }
 
-  const shared = String(form.get('shared') || ''), link = findLink(form.get('text')) || findLink(shared);
+  const shared = String(form.get('shared') || ''), given = findLink(form.get('text')) || findLink(shared), link = given && await unmask(given);
   // Without a link, shared text is a quote that belongs to the note.
-  const words = [String(form.get('text') || ''), link ? '' : shared].map((s) => s.trim()).filter(Boolean).join('\n\n').replace(link || /$^/, '').trim().slice(0, 2000);
+  const words = [String(form.get('text') || ''), link ? '' : shared].map((s) => s.trim()).filter(Boolean).join('\n\n').replace(/https?:\/\/[^\s<>"]+/, (found) => (link ? '' : found)).trim().slice(0, 2000);
   const file = form.get('photo');
   let photo = null;
   if (file && typeof file !== 'string' && file.size) {
@@ -129,4 +144,4 @@ export default async (req, context) => {
   return text('Posted! ' + url.origin + '/notes/');
 };
 
-export const config = { path: ['/api/notes', '/api/notes/photo/:id'], method: ['GET', 'POST'] };
+export const config = { path: ['/api/notes', '/api/notes/photo/:id'], method: ['GET', 'POST'], rateLimit: { windowSize: 60, windowLimit: 60, aggregateBy: ['ip', 'domain'] } };
