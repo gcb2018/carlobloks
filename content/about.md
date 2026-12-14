@@ -33,7 +33,9 @@ That is why I like to work with and surround myself with what I call '_makers_'.
 Curious what others [say about me](/testimonials/)?
 
 ### Get in touch
-Feel free to get in touch and drop me a line in the form below.
+Feel free to contact me directly, or drop me a line in the form below.
+
+{{% contact %}}
 
 {{< rawhtml >}}
 <form id="fs-frm" name="simple-contact-form" accept-charset="utf-8" action="https://formspree.io/f/xjvpngol" method="post">

@@ -9,7 +9,7 @@ TocOpen: true
 ---
 ## Product Owner who also builds
 
-[hi@carlobloks.com](mailto:hi@carlobloks.com) | [LinkedIn](https://www.linkedin.com/in/carlobloks/) | [+31614873993](tel:+31614873993)
+{{% contact %}}
 
 *{{< availability >}}*
 
