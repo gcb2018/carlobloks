@@ -30,6 +30,12 @@
   status = 301
   force = true
 
+# The CV is now made from cv/ in this repo.
+[[redirects]]
+  from = "/docs/CV_Carlo_Bloks_25.pdf"
+  to = "/docs/CV_Carlo_Bloks_EN.pdf"
+  status = 301
+
 # The post list moved from the homepage to /blog/.
 [[redirects]]
   from = "/page/*"

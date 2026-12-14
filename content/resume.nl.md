@@ -37,7 +37,7 @@ Op dit moment werk ik als Digital Product Owner bij [Elektramat](https://www.ele
 
 ### Omron Healthcare
 
-Vóór Elektramat deed ik een opdracht voor de Nederlandse overheid, en daarvoor werd ik ingehuurd door Omron Healthcare. Zonder te diep op de details in te gaan: als Product Owner ondersteunde ik Omron bij de verdere ontwikkeling en automatisering van hun Salesforce-platform voor meerdere landen (SFCC/SFSC/SFMC) en van hun platform voor omnichannel ordermanagement. Daarnaast was ik nauw betrokken bij het opzetten van geautomatiseerde E2E-tests en beheerde ik de roadmap voor de komende één tot twee kwartalen, zodat het team werkt aan de onderwerpen die de meeste waarde opleveren voor gebruikers en business.
+Vóór Elektramat deed ik een opdracht voor het ministerie van Binnenlandse Zaken en Koninkrijksrelaties, en daarvoor werd ik ingehuurd door Omron Healthcare. Zonder te diep op de details in te gaan: als Product Owner ondersteunde ik Omron bij de verdere ontwikkeling en automatisering van hun Salesforce-platform voor meerdere landen (SFCC/SFSC/SFMC) en van hun platform voor omnichannel ordermanagement. Daarnaast was ik nauw betrokken bij het opzetten van geautomatiseerde E2E-tests en beheerde ik de roadmap voor de komende één tot twee kwartalen, zodat het team werkt aan de onderwerpen die de meeste waarde opleveren voor gebruikers en business.
 
 ### Allianz Direct
 
@@ -55,7 +55,7 @@ We hebben de volledige Adobe-suite geïmplementeerd en geoptimaliseerd, zodat de
 Github / Jenkins / Kibana / Kafka Operatr / Grafana / Sketch / Adobe CC / Adobe Experience Manager / ElastAlert / Adobe Target / Final Cut X / Pixelmator / Blueconic / Node-RED / Zigbee2mqtt / LAKKA / RetroPie / Abstract / Postman / Hotjar / MySQL / Omnigraffle / Trello / Invision / Miro / Figma / Google & Adobe Analytics / Twilio / Wordpress  / Whimsical / Lottie / Ryte / Crashlytics / iTunes Connect / Home Automation / Raspberry Pi / Home Assistant / Workflow Productivity / Notion / Slack / Teams / IoT / Jekyll / Netlify / HUGO / Visual Studio Code
 
 ### Download
-- [Cv in pdf (Engels)](/docs/CV_Carlo_Bloks_25.pdf)
+- [Cv in pdf](/docs/CV_Carlo_Bloks_NL.pdf)
 
 ### Samenwerken? Neem contact op!
 

@@ -39,7 +39,7 @@ I currently work as a Digital Product Owner at [Elektramat](https://www.elektram
 
 ### Omron Healthcare
 
-Before Elektramat I did an assignment for the Dutch government, and before that I was booked by Omron Healthcare. Without diving too deep into the details: I supported Omron as a Product Owner in the further development and automation of their multi-country platform in Salesforce (SFCC/SFSC/SFMC) as well as their omnichannel order management platform. Furthermore, I was fully involved in the automated E2E-tests setup as well as managing the Roadmap for the next 1-2 Qs to make sure the team works on the topics that deliver the most value to both users & business.
+Before Elektramat I did an assignment for the Dutch Ministry of the Interior and Kingdom Relations, and before that I was booked by Omron Healthcare. Without diving too deep into the details: I supported Omron as a Product Owner in the further development and automation of their multi-country platform in Salesforce (SFCC/SFSC/SFMC) as well as their omnichannel order management platform. Furthermore, I was fully involved in the automated E2E-tests setup as well as managing the Roadmap for the next 1-2 Qs to make sure the team works on the topics that deliver the most value to both users & business.
 
 ### Allianz Direct
 
@@ -57,7 +57,7 @@ We implemented and optimized the entire Adobe suite to enable the 4 countries in
 Github / Jenkins / Kibana / Kafka Operatr / Grafana / Sketch / Adobe CC / Adobe Experience Manager / ElastAlert / Adobe Target / Final Cut X / Pixelmator / Blueconic / Node-RED / Zigbee2mqtt / LAKKA / RetroPie / Abstract / Postman / Hotjar / MySQL / Omnigraffle / Trello / Invision / Miro / Figma / Google & Adobe Analytics / Twilio / Wordpress  / Whimsical / Lottie / Ryte / Crashlytics / iTunes Connect / Home Automation / Raspberry Pi / Home Assistant / Workflow Productivity / Notion / Slack / Teams / IoT / Jekyll / Netlify / HUGO / Visual Studio Code
 
 ### Download
-- [Resume in PDF](/docs/CV_Carlo_Bloks_25.pdf) 
+- [Resume in PDF](/docs/CV_Carlo_Bloks_EN.pdf) 
 
 ### Work together? Get in touch!
 
