@@ -20,9 +20,6 @@
 - id: home_experience
   translation: "More about my experience"
 
-- id: home_quotes
-  translation: "What others say"
-
 - id: home_testimonials
   translation: "Read all testimonials"
 

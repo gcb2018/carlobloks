@@ -32,6 +32,25 @@
 </section>
 {{- end }}
 
+{{- with $h.hire }}
+<section class="home-section" id="hire">
+  <h2>{{ .title }}</h2>
+  <div class="home-grid">
+    {{- range .points }}
+    <article class="home-card hire-card">
+      <h3>{{ .title }}</h3>
+      <p>{{ .text }}</p>
+      <figure>
+        <blockquote lang="en">“{{ .quote }}”</blockquote>
+        <figcaption>{{ .name }}</figcaption>
+      </figure>
+    </article>
+    {{- end }}
+  </div>
+  <p class="home-more"><a class="home-link" href="{{ "testimonials/" | relURL }}">{{ i18n "home_testimonials" }}</a></p>
+</section>
+{{- end }}
+
 <section class="home-section" id="work">
   <h2>{{ i18n "home_clients" }}</h2>
   <ul class="home-clients">
@@ -53,17 +72,6 @@
     {{- end }}
   </div>
   <p class="home-more"><a class="home-link" href="{{ "about/#at-home" | relLangURL }}">{{ i18n "home_tinkering" }}</a></p>
-</section>
-
-<section class="home-section">
-  <h2>{{ i18n "home_quotes" }}</h2>
-  {{- range $h.quotes }}
-  <figure class="home-quote">
-    <blockquote>“{{ .text }}”</blockquote>
-    <figcaption>{{ .name }}, {{ .role }}</figcaption>
-  </figure>
-  {{- end }}
-  <p><a class="home-link" href="{{ "testimonials/" | relURL }}">{{ i18n "home_testimonials" }}</a></p>
 </section>
 
 <section class="home-section">

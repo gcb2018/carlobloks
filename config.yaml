@@ -108,6 +108,26 @@ languages:
                             url: "https://www.plottbuild.com"
                           - label: Waarom we dit bouwen (Engels)
                             url: "/blog/plott-renovation-planning-app/"
+                hire:
+                    title: "Wat je krijgt als je me inhuurt"
+                    # The quotes are literal parts of the testimonials in content/testimonials.md.
+                    points:
+                        - title: "Het komt af"
+                          text: "Ik neem de verantwoordelijkheid, van de eerste vraag tot het live staat en mensen het gebruiken."
+                          quote: "He is a real teamplayer who gets things done."
+                          name: "Jeroen Millenaar, Allsecur"
+                        - title: "Wat je nodig hebt, niet alleen wat je vraagt"
+                          text: "Ik zoek uit wat er achter de vraag zit en maak er een duidelijk plan van."
+                          quote: "He is able to understand often vague requirements from stakeholders and to figure out what their actual need is."
+                          name: "Tobias Siebert, Allianz Global Digital Factory"
+                        - title: "Een team dat door kan"
+                          text: "Ik pas me aan jullie manier van werken aan en ruim obstakels op, zodat het team zijn werk kan doen."
+                          quote: "I could focus on my sprint goal, while Carlo was protecting me from the outside and solved impediments quickly."
+                          name: "Konstantin Riedel, Allianz Direct"
+                        - title: "Rust als het druk wordt"
+                          text: "Deadlines, plannen die veranderen, veel meningen: ik houd overzicht en maak keuzes."
+                          quote: "Even under stressful situations keeping a level head, committed to deliver a product which adds real value."
+                          name: "Alexander Csiba, Allianz Direct"
                 clients:
                     - name: Elektramat
                       text: "Digital Product Owner bij een elektrotechnische groothandel die online verkoopt aan professionals en consumenten. Mijn huidige opdracht."
@@ -201,13 +221,26 @@ params:
               text: "Product Owner for a multi-country Salesforce platform and omnichannel order management."
             - name: Allianz Direct
               text: "European Product Owner for a new, harmonized website and sales funnels used across several countries."
-        quotes:
-            - text: "Carlo is one of the rare product owners that combines a deep technological understanding with a clear product vision and strong communication skills."
-              name: Tobias Siebert
-              role: "Senior Software Developer at Allianz Global Digital Factory"
-            - text: "At Allianz Direct Carlo was able to bring a diverse group of technical and non technical people together in a high performing cohesive team."
-              name: Des Field Corbett
-              role: "CIO Allianz Direct"
+        hire:
+            title: "What you get when you hire me"
+            # The quotes are literal parts of the testimonials in content/testimonials.md.
+            points:
+                - title: "It gets done"
+                  text: "I take ownership, from the first question until it's live and people use it."
+                  quote: "He is a real teamplayer who gets things done."
+                  name: "Jeroen Millenaar, Allsecur"
+                - title: "What you need, not just what you asked for"
+                  text: "I find out what's behind the question and turn it into a clear plan."
+                  quote: "He is able to understand often vague requirements from stakeholders and to figure out what their actual need is."
+                  name: "Tobias Siebert, Allianz Global Digital Factory"
+                - title: "A team that can keep going"
+                  text: "I adapt to the way you work and clear the way, so the team can do its job."
+                  quote: "I could focus on my sprint goal, while Carlo was protecting me from the outside and solved impediments quickly."
+                  name: "Konstantin Riedel, Allianz Direct"
+                - title: "Calm when it gets busy"
+                  text: "Deadlines, changing plans, many opinions: I keep the overview and make choices."
+                  quote: "Even under stressful situations keeping a level head, committed to deliver a product which adds real value."
+                  name: "Alexander Csiba, Allianz Direct"
 
     socialIcons:
         - name: linkedin
