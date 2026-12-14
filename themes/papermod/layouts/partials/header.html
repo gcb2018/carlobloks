@@ -81,32 +81,6 @@
                     </a>
                 </span>
                 {{- end}}
-                {{ $lang := .Lang}}
-                {{- $page := . }}
-                {{- with $.Site.Home.Translations }}
-                <span class="lang-switch">
-                    <span>|</span>
-                    <ul>
-                        {{- range . -}}
-                        {{- if ne $lang .Lang }}
-                        {{- /* Go to the same page in the other language, or its homepage. */}}
-                        {{- $target := . }}
-                        {{- range where $page.Translations "Lang" .Lang }}{{ $target = . }}{{ end }}
-                        <li>
-                            <a href="{{- $target.Permalink -}}" lang="{{ .Lang }}" title="{{ .Language.LanguageName | default (.Lang | humanize) }}"
-                                aria-label="{{ .Language.LanguageName | default (.Lang | humanize) }}">
-                                {{- if (and $.Site.Params.displayFullLangName (.Language.LanguageName)) }}
-                                {{- .Language.LanguageName | emojify -}}
-                                {{- else }}
-                                {{- .Lang | humanize -}}
-                                {{- end -}}
-                            </a>
-                        </li>
-                        {{- end -}}
-                        {{- end}}
-                    </ul>
-                </span>
-                {{- end }}
             </span>
         </div>
         {{- $currentPage := . }}
@@ -125,5 +99,19 @@
             </li>
             {{- end -}}
         </ul>
+        {{- if hugo.IsMultilingual }}
+        <div class="lang-toggle" role="group" aria-label="{{ i18n "language" }}">
+            {{- range collections.Reverse $.Site.Home.AllTranslations }}
+            {{- if eq .Lang $currentPage.Lang }}
+            <span aria-current="true">{{ .Lang | upper }}</span>
+            {{- else }}
+            {{- /* Go to the same page in the other language, or its homepage. */}}
+            {{- $target := . }}
+            {{- range where $currentPage.Translations "Lang" .Lang }}{{ $target = . }}{{ end }}
+            <a href="{{ $target.Permalink }}" lang="{{ .Lang }}" hreflang="{{ .Lang }}" title="{{ .Language.LanguageName }}" aria-label="{{ .Language.LanguageName }}">{{ .Lang | upper }}</a>
+            {{- end }}
+            {{- end }}
+        </div>
+        {{- end }}
     </nav>
 </header>

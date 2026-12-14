@@ -55,3 +55,6 @@
 
 - id: translations
   translation: "Vertalingen"
+
+- id: language
+  translation: "Taal"

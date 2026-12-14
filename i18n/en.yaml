@@ -43,3 +43,6 @@
 
 - id: deployed_by
   translation: "and deployed by"
+
+- id: language
+  translation: "Language"
