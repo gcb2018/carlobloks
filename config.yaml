@@ -157,7 +157,7 @@ params:
                     url: "https://www.plottbuild.com"
                   - label: Why we're building it
                     url: "/blog/plott-renovation-planning-app/"
-        workedFor: "I've worked for Elektramat, the Ministry of the Interior, Omron Healthcare and Allianz Direct"
+        workedFor: "I've worked for Elektramat, the Dutch Ministry of the Interior, Omron Healthcare and Allianz Direct"
         hire:
             title: "What you get when you hire me"
             proof: "Don't just take my word for it,"
