@@ -1,7 +1,7 @@
 ---
 layout: post
 title:  "A product owner is not a gatekeeper"
-date:   2026-12-14 12:00:00 +0100
+date:   2026-12-14 11:51:00 +0100
 categories: agile
 description: The tests are green and the code is reviewed. So why is it still waiting for the product owner?
 tags: ["agile", "product"]
