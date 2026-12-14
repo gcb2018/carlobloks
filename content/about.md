@@ -30,6 +30,17 @@ Of course you have to start with a solid plan, but I am someone who wants to get
 
 That is why I like to work with and surround myself with what I call '_makers_'. Colleagues and experts who can deliver by themselves, who don't shy away from picking up new things and are also eager to learn something new. Trying out a lot of things and quickly finding out what works and what doesn't. I truly enjoy being a part of that process.
 
+### What keeps me busy at home {#at-home}
+Some people have a shed, I have a small server in the house. I build things there that make our days a bit easier. They're not products and you can't buy them, but it's where I like to try out new technology first.
+
+* **A house that does the math.** The heating looks at the weather, the solar panels and the price of gas and electricity, and then picks the boiler or the airco. Built with Home Assistant and Node-RED.
+* **By The Way.** My own bookkeeping app for VAT, which is called _btw_ in Dutch. Yes, that's the whole joke.
+* **Training Hub.** My training, sleep and nutrition in one place, with an AI coach that adjusts the plan when life gets in the way.
+* **Hermes.** A small team of AI assistants, each with its own job. One coaches my training, one keeps an eye on the systems at home and one makes a short podcast with my morning briefing.
+* **No ads, for the whole house.** [Pi-hole](/blog/pihole/) has been blocking them for years. Probably the most appreciated one.
+
+Not everything works the first time, and that's half the fun.
+
 Curious what others [say about me](/testimonials/)?
 
 ### Get in touch

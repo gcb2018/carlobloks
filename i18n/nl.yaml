@@ -64,3 +64,6 @@
 
 - id: launch
   translation: "Lanceren"
+
+- id: home_tinkering
+  translation: "Waar ik thuis mee bezig ben"

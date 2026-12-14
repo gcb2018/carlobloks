@@ -33,3 +33,4 @@ body:has(.home-hero) .footer .avatar { display: none; }
   .home-grid { grid-template-columns: 1fr; }
   .home-clients li { grid-template-columns: 1fr; gap: 4px; }
 }
+.home-more { margin-top: 20px; }
