@@ -7,28 +7,54 @@ ShowToc: true
 TocOpen: true
 ---
 
-### About me 
-I'm a freelance Technical Product Manager and Product Owner. I bridge business and technology and help teams ship digital products.
+### About me
+I'm a freelance Product Owner who bridges business and technology. I work closely with developers, get new things live quickly and steer on data.
 
-The sheer desire to get ahead, solve problems and improve everyday. That's what drives me both in my personal and professional life. I like challenging the status quo and trying out completely new approaches.
+From early on I have been curious about how things work and why. I take things apart to see the inside, and then I try to get them working again. That's still how I work: I dive into a topic until I understand it, so I can ask better questions and make better choices.
 
-From early on I have been curious and wanting to understand how things work and why. Always eager to learn something new and completely dive into the topic or taking it apart to see the inside and if I can get it to work again.
+Ideas often start big. My strength is cutting them into small pieces that a team can deliver soon, and then getting them live. I don't like endless meetings or plans that only exist on paper. Try something, look at the data, and decide: scrap it or improve it.
 
-This is also visible in my career. I have a lot of experience with innovation projects and Agile development, both in websites and mobile & web applications. I'm a true 'digital native' and have experience with every single touchpoint of the user. Besides having a deep knowledge on all aspects that are part of being a proper Product Owner I can help answer questions like:
-* 'How do I get users to my website' (and are we getting the right users in the right touchpoints)
-* 'How do I make sure the user can do _customer journey X & Y_ on my site/app' (and how can we improve this experience)
-* 'How do we engage our users'
-* 'How do we increase conversion'
-* 'What's happening in the back-end in system Z'
-* 'How do we track & measure 123' and so on.
+That's why I like to work with what I call _makers_: developers and experts who deliver by themselves and like to pick up new things.
 
-(Also do check my [Resume](/resume/) for more details)
+### What I believe
+1. **Live is the only place you learn.** Small steps, released often, behind a feature flag if needed. A plan on paper proves nothing.
+2. **Done means live, and you can see that it works.** Monitoring, logging and data are part of the feature, not something for later.
+3. **AI belongs in the team, not in a pilot.** Use it now for building, testing and reviewing, with people doing the checking.
 
-Ideas often start small and people are always very good at turning those ideas into something really big. My strength lies in being able to cut those bigger conceptual ideas into smaller pieces that are realistic and deliverable on the short term. And, naturally, I can then communicate these smaller pieces towards the team members and experts who will help develop it.
+More about this in [A product owner is not a gatekeeper](/blog/product-owner-not-a-gatekeeper/).
 
-Of course you have to start with a solid plan, but I am someone who wants to get started quickly. I don't like to waste time in endless meetings and creating plans on paper only. My goal is to quickly try something out, analyze it and get to work. If it doesn't work we scrap it and we have learned a valuable lesson in a short period of time. If it does work: great, now improve!
+### Where I fit
+**A good fit:**
+* Product Owner of a development team that builds and ships itself: a platform, an app, internal tools or integrations.
+* Teams that want to deliver faster, with smaller steps, more automated tests and better monitoring.
+* Organisations that want to use AI in how they build software.
+* Work where the product owner needs to understand the technology: APIs, data and integrations.
 
-That is why I like to work with and surround myself with what I call '_makers_'. Colleagues and experts who can deliver by themselves, who don't shy away from picking up new things and are also eager to learn something new. Trying out a lot of things and quickly finding out what works and what doesn't. I truly enjoy being a part of that process.
+**Less of a fit:**
+* Marketing roles: campaigns, ad pixels, SEA and SEO, marketing automation.
+* A Scrum master or project manager role without product ownership.
+* Developer roles. I'm hands-on, but I'm not a developer.
+* Roles that are only about requirements and documents, far away from the team.
+
+No preference for an industry.
+
+### How I stay sharp
+I'm a product owner, so the team decides how it gets built. But I know what they work with, because I use it myself:
+
+* **AI in the build.** In my side project [PLOTT](https://www.plottbuild.com), AI agents build features with Claude Code and Codex. Every change gets automated tests, an AI review and my approval before it goes live.
+* **MCP servers.** PLOTT can be used from Claude and ChatGPT, with a proper login. And [this site has one too](/ask-ai/): your AI can ask it about me.
+* **CI/CD and quality.** GitHub Actions, linters, Playwright tests and deploy previews for every change. I read code and review pull requests.
+* **Monitoring.** At home, watchdogs and Uptime Kuma tell me when a backup or a service fails, before anyone notices. At work I open Grafana or Kibana myself during an incident.
+* **A house that does the math.** Home Assistant and Node-RED pick the boiler or the airco based on weather, solar power and energy prices. [More below](#at-home).
+
+The full list of tools is on my [resume](/resume/#skills-tools).
+
+### Practical
+* {{< availability >}}.
+* Freelance, 32 to 40 hours a week. Directly or through an agency.
+* Hybrid, anywhere in the Netherlands.
+* Dutch, English and Italian.
+* My rate is on request. [Just ask me](#get-in-touch).
 
 ### What else keeps me busy {#at-home}
 My family, first of all. I'm happily married and we have one daughter. They are also my most honest users, because I like to build things that make our days at home a bit easier.

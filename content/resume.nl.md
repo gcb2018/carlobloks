@@ -52,9 +52,16 @@ We hebben de volledige Adobe-suite geïmplementeerd en geoptimaliseerd, zodat de
 
 ---
 
-### Skills, tools en interesses
+### Skills en tools {#skills-tools}
 
-Github / Jenkins / Kibana / Kafka Operatr / Grafana / Sketch / Adobe CC / Adobe Experience Manager / ElastAlert / Adobe Target / Final Cut X / Pixelmator / Blueconic / Node-RED / Zigbee2mqtt / LAKKA / RetroPie / Abstract / Postman / Hotjar / MySQL / Omnigraffle / Trello / Invision / Miro / Figma / Google & Adobe Analytics / Twilio / Wordpress  / Whimsical / Lottie / Ryte / Crashlytics / iTunes Connect / Home Automation / Raspberry Pi / Home Assistant / Workflow Productivity / Notion / Slack / Teams / IoT / Jekyll / Netlify / HUGO / Visual Studio Code
+* **Product:** Roadmap en backlog, user stories, UX-research, A/B-testen (Adobe Target), Jira, Linear, Notion, Miro, Figma, Storybook
+* **Data en analytics:** Google Analytics, Adobe Analytics, BigQuery, Looker, SQL, PostHog, Plausible, Hotjar
+* **Opleveren en kwaliteit:** CI/CD, GitHub en GitHub Actions, code review, linters (ESLint), geautomatiseerde tests (Playwright, Vitest, end-to-end), feature flags, deploy previews
+* **Monitoring:** Grafana, Kibana, Sentry, Uptime Kuma, logging, alerting en watchdogs, PM2, launchd
+* **AI:** Claude Code, Codex, MCP servers, AI-agents in het ontwikkelproces, OpenAI- en Gemini-API's
+* **Platforms en cloud:** Salesforce (SFCC, SFSC, SFMC), Adobe Experience Manager, Magento, Adyen, Algolia, AWS (Lambda, Aurora, SES, Route 53), Docker, Supabase, Postgres, SQLite, Netlify, Vercel, GraphQL- en REST-API's, Postman, OAuth (Auth0, Kinde), Resend
+* **Front-end die ik kan lezen:** React, TypeScript, Vite, Tailwind, Hugo
+* **Thuislab:** Home Assistant, Node-RED, Raspberry Pi, UniFi, Tailscale, Pi-hole
 
 ### Download
 - [Cv in pdf](/docs/CV_Carlo_Bloks_NL.pdf)

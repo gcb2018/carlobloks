@@ -54,9 +54,16 @@ We implemented and optimized the entire Adobe suite to enable the 4 countries in
 
 --- 
 
-### Skills & Tools & Interests
+### Skills & tools {#skills-tools}
 
-Github / Jenkins / Kibana / Kafka Operatr / Grafana / Sketch / Adobe CC / Adobe Experience Manager / ElastAlert / Adobe Target / Final Cut X / Pixelmator / Blueconic / Node-RED / Zigbee2mqtt / LAKKA / RetroPie / Abstract / Postman / Hotjar / MySQL / Omnigraffle / Trello / Invision / Miro / Figma / Google & Adobe Analytics / Twilio / Wordpress  / Whimsical / Lottie / Ryte / Crashlytics / iTunes Connect / Home Automation / Raspberry Pi / Home Assistant / Workflow Productivity / Notion / Slack / Teams / IoT / Jekyll / Netlify / HUGO / Visual Studio Code
+* **Product:** Roadmap and backlog, user stories, UX research, A/B testing (Adobe Target), Jira, Linear, Notion, Miro, Figma, Storybook
+* **Data and analytics:** Google Analytics, Adobe Analytics, BigQuery, Looker, SQL, PostHog, Plausible, Hotjar
+* **Delivery and quality:** CI/CD, GitHub and GitHub Actions, code review, linters (ESLint), automated tests (Playwright, Vitest, end-to-end), feature flags, deploy previews
+* **Monitoring:** Grafana, Kibana, Sentry, Uptime Kuma, logging, alerting and watchdogs, PM2, launchd
+* **AI:** Claude Code, Codex, MCP servers, AI agents in the development process, OpenAI and Gemini APIs
+* **Platforms and cloud:** Salesforce (SFCC, SFSC, SFMC), Adobe Experience Manager, Magento, Adyen, Algolia, AWS (Lambda, Aurora, SES, Route 53), Docker, Supabase, Postgres, SQLite, Netlify, Vercel, GraphQL and REST APIs, Postman, OAuth (Auth0, Kinde), Resend
+* **Front-end I can read:** React, TypeScript, Vite, Tailwind, Hugo
+* **Home lab:** Home Assistant, Node-RED, Raspberry Pi, UniFi, Tailscale, Pi-hole
 
 ### Download
 - [Resume in PDF](/docs/CV_Carlo_Bloks_EN.pdf) 
