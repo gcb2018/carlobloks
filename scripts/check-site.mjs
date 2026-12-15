@@ -3,6 +3,7 @@
 // - no phone number anywhere: not in the built site, not in the repository
 // - every page has an English and a Dutch version (with a few pages that are English on purpose)
 // - the sitemap only lists pages that exist, and the files for AI assistants are there
+// - the command menu: quick answers in English and Dutch, and their links work
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative, extname, dirname } from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -109,6 +110,34 @@ if (existsSync(join(site, 'ai/site.json'))) {
   const data = JSON.parse(readFileSync(join(site, 'ai/site.json'), 'utf8'));
   for (const key of ['headline', 'intro', 'availability', 'about', 'resume', 'testimonials', 'posts']) if (!data[key] || !data[key].length) problem(`ai/site.json has no ${key}`);
 }
+
+// 5. The command menu: quick answers in both languages, and every link in the menu and the search index works.
+const menuFile = (kind, lang) => readdirSync(join(site, 'js')).find((f) => f.startsWith(`${kind}.${lang}.`) && f.endsWith('.json'));
+const checkLink = (where, link) => {
+  const url = new URL(link, 'https://' + HOST);
+  if (url.host !== HOST) return;
+  const target = fileFor(url.pathname);
+  if (!target) return problem(`${where}: link to ${url.pathname}, which does not exist`);
+  const anchor = decodeURIComponent(url.hash.slice(1));
+  if (anchor && extname(target) === '.html' && !idsOf(target).has(anchor)) problem(`${where}: link to ${url.pathname}#${anchor}, but that anchor is not on the page`);
+};
+const answerIds = {};
+for (const lang of ['en', 'nl']) {
+  const menu = existsSync(join(site, 'js')) && menuFile('menu', lang);
+  if (!menu) { problem(`the ${lang} command menu is missing`); continue; }
+  const data = JSON.parse(readFileSync(join(site, 'js', menu), 'utf8'));
+  answerIds[lang] = (data.answers || []).map((a) => a.id).sort().join(' ');
+  for (const a of data.answers || []) {
+    if (!a.q || !a.a || !a.u) problem(`quick answer ${a.id} (${lang}) misses a question, answer or link`);
+    else checkLink(`quick answer ${a.id} (${lang})`, a.u);
+  }
+  const search = menuFile('search', lang);
+  if (!search || !data.search?.endsWith(search)) { problem(`the ${lang} search index is missing`); continue; }
+  const sections = JSON.parse(readFileSync(join(site, 'js', search), 'utf8'));
+  if (sections.length < 20) problem(`the ${lang} search index has only ${sections.length} sections`);
+  for (const s of sections) checkLink(`search index (${lang})`, s.u);
+}
+if (answerIds.en !== answerIds.nl) problem('the quick answers differ between English and Dutch (data/answers.yaml)');
 
 if (problems.length) {
   console.error(`${problems.length} problem${problems.length === 1 ? '' : 's'} found:\n` + problems.map((p) => '- ' + p).join('\n'));

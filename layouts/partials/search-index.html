@@ -1,0 +1,51 @@
+{{- /* The text of every page, cut into sections at the headings, for the command menu
+(assets/js/find.js). Each section: t = page title, h = heading, u = link to that heading, x = the text.
+Dutch: the Dutch pages, plus the English pages that have no Dutch version (blog, testimonials).
+Returns the JSON as a resource; extend_footer.html links it. */ -}}
+{{- $lang := site.Language.Lang -}}
+{{- $pages := slice -}}
+{{- range site.RegularPages -}}{{- $pages = $pages | append . -}}{{- end -}}
+{{- if ne $lang site.Sites.Default.Language.Lang -}}
+  {{- range site.Sites.Default.RegularPages -}}
+    {{- if not (where .Translations "Lang" $lang) -}}{{- $pages = $pages | append . -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $out := slice -}}
+{{- /* The homepage text lives in the settings, not in a page. */ -}}
+{{- $h := site.Params.home -}}
+{{- $home := "" | relLangURL -}}
+{{- $out = $out | append (dict "t" (i18n "cm_home") "h" "" "u" $home "x" (printf "%s. %s" $h.headline $h.intro)) -}}
+{{- range $h.products -}}
+  {{- $out = $out | append (dict "t" (i18n "cm_home") "h" .name "u" $home "x" .text) -}}
+{{- end -}}
+{{- with $h.hire -}}
+  {{- range .points -}}
+    {{- $out = $out | append (dict "t" (i18n "cm_home") "h" .title "u" $home "x" .text) -}}
+  {{- end -}}
+{{- end -}}
+{{- range $pages -}}
+  {{- $page := . -}}
+  {{- $html := .Content -}}
+  {{- /* Forms, scripts and the # links next to headings are not text to search. */ -}}
+  {{- $html = replaceRE `(?s)<(form|script|style)\b.*?</(form|script|style)>` " " $html -}}
+  {{- $html = replaceRE `<a hidden class="anchor"[^>]*>#</a>` "" $html -}}
+  {{- $html = replaceRE `(?s)<h[2-4][^>]*\bid="([^"]+)"[^>]*>(.*?)</h[2-4]>` "\x1e${1}\x1f${2}\x1f" $html -}}
+  {{- range $i, $part := split $html "\x1e" -}}
+    {{- $id := "" -}}{{- $head := "" -}}{{- $body := $part -}}
+    {{- if gt $i 0 -}}
+      {{- $bits := split $part "\x1f" -}}
+      {{- $id = index $bits 0 -}}
+      {{- $head = index $bits 1 | plainify | htmlUnescape | strings.TrimSpace -}}
+      {{- $body = index $bits 2 -}}
+    {{- end -}}
+    {{- $text := $body | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
+    {{- if or $text $head -}}
+      {{- $url := $page.RelPermalink -}}
+      {{- with $id -}}{{- $url = printf "%s#%s" $url . -}}{{- end -}}
+      {{- $out = $out | append (dict "t" $page.Title "h" $head "u" $url "x" $text) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $json := $out | jsonify -}}
+{{- $file := resources.FromString (printf "js/search.%s.json" $lang) $json | fingerprint -}}
+{{- return $file -}}

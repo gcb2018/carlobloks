@@ -33,3 +33,12 @@
 #command-list [data-swatch] { display: inline-flex; margin-inline-end: 4px; }
 #command-list [data-swatch].current::after { margin-inline-start: 0; }
 @media screen and (max-width: 360px) { .logo a { margin-inline-end: 0; font-size: 19px; } .lang-toggle { margin-inline-end: 10px; } }
+
+/* Quick answers and search results: a title with text under it. */
+#command-list .answer { flex-direction: column; align-items: flex-start; gap: 2px; }
+#command-list .answer strong { font-weight: 600; }
+#command-list .answer span { color: var(--secondary); font-size: 14px; }
+#command-list .answer mark { background: none; color: var(--accent); font-weight: 600; }
+#command-list [aria-selected=true].answer span, #command-list [aria-selected=true] mark { color: inherit; }
+#command-list [aria-selected=true] mark { text-decoration: underline; }
+#command-list .suggest::before { content: "?"; display: inline-grid; place-items: center; width: 18px; height: 18px; flex-shrink: 0; border: 1px solid currentColor; border-radius: 50%; font-size: 12px; opacity: .7; }

@@ -1,0 +1,288 @@
+# Quick answers in the command menu (Cmd+K). When someone types a question, the answer whose words
+# match best shows at the top. Everything here is public.
+#
+# - keys: extra words that should find the answer, in English and Dutch. The words of the question
+#   itself count too, so only add other words (synonyms, tools, typical recruiter words).
+# - en / nl: q = the question as shown, a = the answer, link = where Enter takes you.
+#   {availability} is replaced by the availability text from config.yaml.
+# - suggest: true = shown as an example question when the menu opens.
+# Never put the phone number here. scripts/check-site.mjs checks both languages and every link.
+
+- id: available
+  suggest: true
+  keys: [availability, start, starting, free, beschikbaarheid, beschikbaar, wanneer, vrij, starten, beginnen, begin, inzetbaar]
+  en:
+    q: "When are you available?"
+    a: "{availability}. Freelance, 32 to 40 hours a week."
+    link: /about/#practical
+  nl:
+    q: "Wanneer ben je beschikbaar?"
+    a: "{availability}. Freelance, 32 tot 40 uur per week."
+    link: /nl/about/#praktisch
+
+- id: hours
+  keys: [hours, fulltime, full-time, parttime, part-time, days, uur, uren, dagen, fte]
+  en:
+    q: "How many hours a week do you work?"
+    a: "32 to 40 hours a week, as a freelancer."
+    link: /about/#practical
+  nl:
+    q: "Hoeveel uur per week werk je?"
+    a: "32 tot 40 uur per week, als freelancer."
+    link: /nl/about/#praktisch
+
+- id: agency
+  keys: [agencies, intermediary, recruiter, broker, directly, detachering, bureau, bureaus, bemiddelaar, direct, inhuren, hire]
+  en:
+    q: "Can I hire you through an agency?"
+    a: "Yes. You can hire me directly or through an agency."
+    link: /about/#practical
+  nl:
+    q: "Kan ik je via een bureau inhuren?"
+    a: "Ja. Je kunt me direct inhuren of via een bureau."
+    link: /nl/about/#praktisch
+
+- id: rate
+  keys: [price, cost, costs, hourly, fee, salary, money, budget, tarief, prijs, kosten, uurtarief, salaris]
+  en:
+    q: "What is your rate?"
+    a: "My rate is on request. Just ask me."
+    link: /about/#get-in-touch
+  nl:
+    q: "Wat is je tarief?"
+    a: "Mijn tarief is op aanvraag. Vraag het me gerust."
+    link: /nl/about/#get-in-touch
+
+- id: location
+  keys: [remote, hybrid, location, office, onsite, travel, region, city, amsterdam, utrecht, rotterdam, randstad, netherlands, thuiswerken, hybride, locatie, kantoor, regio, reizen, nederland]
+  en:
+    q: "Where do you work? Remote or on site?"
+    a: "Hybrid, anywhere in the Netherlands."
+    link: /about/#practical
+  nl:
+    q: "Waar werk je? Op afstand of op locatie?"
+    a: "Hybride, overal in Nederland."
+    link: /nl/about/#praktisch
+
+- id: languages
+  keys: [language, speak, dutch, english, italian, taal, talen, spreek, nederlands, engels, italiaans]
+  en:
+    q: "Which languages do you speak?"
+    a: "Dutch, English and Italian."
+    link: /about/#practical
+  nl:
+    q: "Welke talen spreek je?"
+    a: "Nederlands, Engels en Italiaans."
+    link: /nl/about/#praktisch
+
+- id: certificate
+  suggest: true
+  keys: [certified, certificate, certification, cspo, scrum, psm, psmo, pspo, safe, gecertificeerd, certificaat, certificering]
+  en:
+    q: "Are you certified?"
+    a: "Yes, I'm a Certified Scrum Product Owner (CSPO)."
+    link: /resume/#education--certificate
+  nl:
+    q: "Ben je gecertificeerd?"
+    a: "Ja, ik ben Certified Scrum Product Owner (CSPO)."
+    link: /nl/resume/#opleiding-en-certificaat
+
+- id: education
+  keys: [education, study, studied, degree, university, master, bachelor, msc, bsc, opleiding, studie, gestudeerd, universiteit, diploma, school]
+  en:
+    q: "What did you study?"
+    a: "An MSc in Entrepreneurship at the Vrije Universiteit Amsterdam (2013) and a BSc in International Business Administration at Erasmus University Rotterdam (2009)."
+    link: /resume/#education--certificate
+  nl:
+    q: "Wat heb je gestudeerd?"
+    a: "Een master Entrepreneurship aan de Vrije Universiteit Amsterdam (2013) en een bachelor International Business Administration aan de Erasmus Universiteit Rotterdam (2009)."
+    link: /nl/resume/#opleiding-en-certificaat
+
+- id: role
+  keys: [who, job, title, product, owner, manager, po, tpm, pm, wie, functie, rol, doe]
+  en:
+    q: "What do you do?"
+    a: "I'm a freelance Technical Product Manager and Product Owner. I bridge business and technology: I work closely with developers, get new things live quickly and steer on data."
+    link: /about/
+  nl:
+    q: "Wat doe je?"
+    a: "Ik ben freelance Technical Product Manager en Product Owner en verbind business en techniek: ik werk nauw samen met developers, breng nieuwe dingen snel live en stuur op data."
+    link: /nl/about/
+
+- id: experience
+  keys: [experience, years, clients, companies, background, worked, career, previous, ervaring, jaren, klanten, bedrijven, achtergrond, gewerkt, loopbaan, eerder]
+  en:
+    q: "How much experience do you have?"
+    a: "More than 15 years. Most recently at Elektramat, the Dutch Ministry of the Interior, Omron Healthcare and Allianz Direct."
+    link: /resume/
+  nl:
+    q: "Hoeveel ervaring heb je?"
+    a: "Meer dan 15 jaar. De laatste jaren bij Elektramat, het ministerie van Binnenlandse Zaken, Omron Healthcare en Allianz Direct."
+    link: /nl/resume/
+
+- id: fit
+  suggest: true
+  keys: [fit, fits, assignment, assignments, project, match, suits, ideal, looking, opdracht, opdrachten, past, passen, zoek, zoekt]
+  en:
+    q: "What kind of assignment fits you?"
+    a: "Product Owner of a team that builds and ships itself: a platform, an app, internal tools or integrations. Teams that want to deliver faster with more tests and better monitoring, or want to use AI in how they build software."
+    link: /about/#where-i-fit
+  nl:
+    q: "Welke opdracht past bij je?"
+    a: "Product Owner van een team dat zelf bouwt en oplevert: een platform, een app, interne tools of koppelingen. Teams die sneller willen opleveren met meer tests en betere monitoring, of AI willen inzetten bij het bouwen van software."
+    link: /nl/about/#waar-ik-pas
+
+- id: notfit
+  keys: [marketing, campaigns, seo, sea, pixels, scrummaster, projectmanager, developer, niet, minder, campagnes]
+  en:
+    q: "What doesn't fit you?"
+    a: "Marketing roles (campaigns, ad pixels, SEA and SEO), a Scrum master or project manager role without product ownership, and developer roles."
+    link: /about/#where-i-fit
+  nl:
+    q: "Wat past niet bij je?"
+    a: "Marketingrollen (campagnes, advertentiepixels, SEA en SEO), een rol als Scrum master of projectmanager zonder productverantwoordelijkheid, en developerrollen."
+    link: /nl/about/#waar-ik-pas
+
+- id: industry
+  keys: [industry, industries, sector, sectors, domain, ecommerce, e-commerce, insurance, healthcare, government, retail, branche, branches, overheid, verzekeraar, zorg]
+  en:
+    q: "Which industries do you work in?"
+    a: "I have no preference for an industry. So far: e-commerce, insurance, healthcare and government."
+    link: /resume/
+  nl:
+    q: "In welke branches werk je?"
+    a: "Ik heb geen voorkeur voor een branche. Tot nu toe: e-commerce, verzekeringen, zorg en overheid."
+    link: /nl/resume/
+
+- id: technical
+  suggest: true
+  keys: [technical, tech, code, coding, programming, hands-on, engineer, techie, technisch, programmeren, techniek]
+  en:
+    q: "How technical are you?"
+    a: "Hands-on, but not a developer. I read code, review pull requests and know CI/CD, GitHub Actions, automated tests and monitoring, because I use them myself."
+    link: /about/#how-i-stay-sharp
+  nl:
+    q: "Hoe technisch ben je?"
+    a: "Hands-on, maar geen developer. Ik lees code, review pull requests en ken CI/CD, GitHub Actions, geautomatiseerde tests en monitoring, omdat ik ze zelf gebruik."
+    link: /nl/about/#hoe-ik-bij-blijf
+
+- id: ai
+  keys: [ai, claude, codex, chatgpt, llm, llms, agents, agent, openai, gemini, artificial, intelligence, kunstmatige, intelligentie]
+  en:
+    q: "What do you do with AI?"
+    a: "In my side project PLOTT, AI agents build features with Claude Code and Codex. Every change gets automated tests, an AI review and my approval before it goes live."
+    link: /about/#how-i-stay-sharp
+  nl:
+    q: "Wat doe je met AI?"
+    a: "In mijn zijproject PLOTT bouwen AI-agents features met Claude Code en Codex. Elke wijziging krijgt geautomatiseerde tests, een AI-review en mijn akkoord voordat hij live gaat."
+    link: /nl/about/#hoe-ik-bij-blijf
+
+- id: tools
+  keys: [tools, skills, stack, tooling, software, jira, linear, figma, salesforce, adobe, magento, aws, docker, vaardigheden, kennis]
+  en:
+    q: "Which tools do you know?"
+    a: "Among others Jira, Linear, Figma, Google Analytics, BigQuery, SQL, GitHub Actions, Playwright, Grafana, Sentry, Salesforce, Adobe, Magento, AWS, Docker and Supabase. The full list is on my resume."
+    link: /resume/#skills-tools
+  nl:
+    q: "Welke tools ken je?"
+    a: "Onder andere Jira, Linear, Figma, Google Analytics, BigQuery, SQL, GitHub Actions, Playwright, Grafana, Sentry, Salesforce, Adobe, Magento, AWS, Docker en Supabase. De volledige lijst staat op mijn cv."
+    link: /nl/resume/#skills-tools
+
+- id: data
+  keys: [data, analytics, dashboard, dashboards, sql, bigquery, looker, kpi, kpis, metrics, ab, a/b, testing, posthog, analyse, cijfers]
+  en:
+    q: "Do you work with data?"
+    a: "Every day. I steer on data with Google Analytics, Adobe Analytics, BigQuery, Looker, SQL, PostHog and A/B tests."
+    link: /resume/#skills-tools
+  nl:
+    q: "Werk je met data?"
+    a: "Elke dag. Ik stuur op data met Google Analytics, Adobe Analytics, BigQuery, Looker, SQL, PostHog en A/B-tests."
+    link: /nl/resume/#skills-tools
+
+- id: monitoring
+  keys: [monitoring, incident, incidents, logging, logs, grafana, kibana, sentry, alerts, alerting, uptime, outage, storing, storingen]
+  en:
+    q: "How do you handle monitoring and incidents?"
+    a: "Monitoring, logging and data are part of the feature, not something for later. During an incident I open Grafana or Kibana myself."
+    link: /about/#what-i-believe
+  nl:
+    q: "Hoe ga je om met monitoring en incidenten?"
+    a: "Monitoring, logging en data horen bij de feature, niet bij later. Bij een incident open ik zelf Grafana of Kibana."
+    link: /nl/about/#waar-ik-in-geloof
+
+- id: approach
+  keys: [agile, scrum, kanban, approach, style, method, way, believe, beliefs, gatekeeper, werkwijze, aanpak, manier, geloof]
+  en:
+    q: "How do you work?"
+    a: "Small steps, released often, behind a feature flag if needed. Done means live, and you can see that it works. I'm not the gatekeeper of the team: I keep things moving."
+    link: /about/#what-i-believe
+  nl:
+    q: "Hoe werk je?"
+    a: "Kleine stappen, vaak releasen, zo nodig achter een feature flag. Klaar is: live, en je ziet dat het werkt. Ik ben niet de poortwachter van het team: ik houd de vaart erin."
+    link: /nl/about/#waar-ik-in-geloof
+
+- id: sideprojects
+  keys: [side, projects, lokee, plott, app, apps, ios, startup, zijproject, zijprojecten, eigen]
+  en:
+    q: "What are your side projects?"
+    a: "Lokee, an iOS app with travel phrases, and PLOTT, a planning app for home renovations that I build with a co-founder."
+    link: /
+  nl:
+    q: "Wat zijn je zijprojecten?"
+    a: "Lokee, een iOS-app met reiszinnen, en PLOTT, een planningsapp voor verbouwingen die ik samen met een medeoprichter bouw."
+    link: /nl/
+
+- id: contact
+  keys: [contact, reach, email, mail, linkedin, call, touch, message, form, bereiken, bellen, bericht, formulier]
+  en:
+    q: "How can I reach you?"
+    a: "Email hi@carlobloks.com, send me a message on LinkedIn or use the form on my About page."
+    link: /about/#get-in-touch
+  nl:
+    q: "Hoe kan ik je bereiken?"
+    a: "Mail naar hi@carlobloks.com, stuur me een bericht op LinkedIn of gebruik het formulier op mijn Over mij-pagina."
+    link: /nl/about/#get-in-touch
+
+- id: cv
+  keys: [cv, resume, pdf, download, curriculum]
+  en:
+    q: "Can I download your CV?"
+    a: "Yes, as a PDF."
+    link: /docs/CV_Carlo_Bloks_EN.pdf
+  nl:
+    q: "Kan ik je cv downloaden?"
+    a: "Ja, als pdf."
+    link: /docs/CV_Carlo_Bloks_NL.pdf
+
+- id: references
+  keys: [references, testimonials, reviews, recommendations, say, others, colleagues, referenties, aanbevelingen, zeggen, collega]
+  en:
+    q: "What do others say about you?"
+    a: "People I worked with wrote about it on my testimonials page."
+    link: /testimonials/
+  nl:
+    q: "Wat zeggen anderen over je?"
+    a: "Mensen met wie ik heb gewerkt schreven erover op mijn pagina met referenties (Engels)."
+    link: /testimonials/
+
+- id: askai
+  keys: [mcp, connect, assistant, chatgpt, claude, ai, koppelen, assistent]
+  en:
+    q: "Can my own AI ask about you?"
+    a: "Yes. Connect your AI, like Claude or ChatGPT, to this site and ask it anything about my work."
+    link: /ask-ai/
+  nl:
+    q: "Kan mijn eigen AI vragen over je stellen?"
+    a: "Ja. Koppel je AI, zoals Claude of ChatGPT, aan deze site en vraag hem alles over mijn werk."
+    link: /nl/ask-ai/
+
+- id: personal
+  keys: [hobby, hobbies, family, personal, free, time, home, lab, married, kids, children, daughter, outside, gezin, familie, privé, vrije, tijd, thuis, getrouwd, kinderen, dochter]
+  en:
+    q: "What do you do outside work?"
+    a: "My family comes first: I'm married and we have one daughter. And I have a small server at home where I try out new technology, like a house that picks the boiler or the airco."
+    link: /about/#at-home
+  nl:
+    q: "Wat doe je naast je werk?"
+    a: "Mijn gezin gaat voor: ik ben getrouwd en we hebben één dochter. En ik heb een kleine server in huis waar ik nieuwe technologie uitprobeer, zoals een huis dat kiest tussen de cv-ketel en de airco."
+    link: /nl/about/#at-home
