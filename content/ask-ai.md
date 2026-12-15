@@ -26,4 +26,4 @@ claude mcp add --transport http carlobloks https://www.carlobloks.com/mcp
 
 ### Good to know
 
-It can only read what is on this site, and I don't see what you ask. It doesn't know my rate, and an AI can be wrong. So if it sounds good, [just ask me](/about/#get-in-touch).
+It can only read what is on this site, and I don't see what you ask. It doesn't know my rate, and an AI can be wrong. Sounds too good to be true? [Ask me](/about/#get-in-touch). Sounds just right? Definitely ask me.

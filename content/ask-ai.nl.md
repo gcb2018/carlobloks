@@ -26,4 +26,4 @@ claude mcp add --transport http carlobloks https://www.carlobloks.com/mcp
 
 ### Goed om te weten
 
-De AI kan alleen lezen wat er op deze site staat, en ik zie niet wat je vraagt. Mijn tarief staat er niet bij, en een AI kan zich vergissen. Klinkt het goed? [Vraag het dan gewoon aan mij](/nl/about/#get-in-touch).
+De AI kan alleen lezen wat er op deze site staat, en ik zie niet wat je vraagt. Mijn tarief staat er niet bij, en een AI kan zich vergissen. Klinkt het te mooi om waar te zijn? [Vraag het me](/nl/about/#get-in-touch). Klinkt het precies goed? Dan zeker.
