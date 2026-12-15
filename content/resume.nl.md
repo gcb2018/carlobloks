@@ -56,6 +56,13 @@ We hebben de volledige Adobe-suite geïmplementeerd en geoptimaliseerd, zodat de
 
 Github / Jenkins / Kibana / Kafka Operatr / Grafana / Sketch / Adobe CC / Adobe Experience Manager / ElastAlert / Adobe Target / Final Cut X / Pixelmator / Blueconic / Node-RED / Zigbee2mqtt / LAKKA / RetroPie / Abstract / Postman / Hotjar / MySQL / Omnigraffle / Trello / Invision / Miro / Figma / Google & Adobe Analytics / Twilio / Wordpress  / Whimsical / Lottie / Ryte / Crashlytics / iTunes Connect / Home Automation / Raspberry Pi / Home Assistant / Workflow Productivity / Notion / Slack / Teams / IoT / Jekyll / Netlify / HUGO / Visual Studio Code
 
+### Opleiding en certificaat
+
+- Certified Scrum Product Owner (CSPO)
+- MSc Entrepreneurship, Vrije Universiteit Amsterdam (2013)
+- BSc International Business Administration, Erasmus Universiteit Rotterdam (2009)
+- Talen: Nederlands, Engels, Italiaans
+
 ### Download
 - [Cv in pdf](/docs/CV_Carlo_Bloks_NL.pdf)
 
