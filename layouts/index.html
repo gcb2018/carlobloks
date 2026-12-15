@@ -1,5 +1,6 @@
 {{- define "main" }}
 {{- $h := .Site.Params.home }}
+{{- if eq .Lang .Sites.Default.Language.Lang }}{{ partial "ai-files.html" . }}{{ end }}
 <section class="home-hero">
   <div class="home-hero-text">
     <p class="home-name">{{ replace (i18n "home_hello") "👋" (printf `<button type="button" class="wave" aria-label="%s">👋</button>` (i18n "wave")) | safeHTML }}<span class="wave-reply" aria-live="polite"></span></p>

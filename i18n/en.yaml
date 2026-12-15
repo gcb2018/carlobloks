@@ -94,3 +94,12 @@
 
 - id: reading_time
   translation: "{{ . }} min read"
+
+- id: cm_ask
+  translation: "Ask your AI about me"
+
+- id: copy
+  translation: "Copy"
+
+- id: copied
+  translation: "Copied!"

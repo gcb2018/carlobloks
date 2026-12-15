@@ -13,7 +13,7 @@ TocOpen: true
 
 *{{< availability >}}*
 
-Curious what others [say about me](/testimonials/)?
+Curious what others [say about me](/testimonials/)? Or [ask your AI about me](/ask-ai/).
 
 Freelance Technical Product Manager and Product Owner with 15+ years of experience helping teams turn ideas into reliable, user-focused digital products.
 
@@ -57,6 +57,13 @@ We implemented and optimized the entire Adobe suite to enable the 4 countries in
 ### Skills & Tools & Interests
 
 Github / Jenkins / Kibana / Kafka Operatr / Grafana / Sketch / Adobe CC / Adobe Experience Manager / ElastAlert / Adobe Target / Final Cut X / Pixelmator / Blueconic / Node-RED / Zigbee2mqtt / LAKKA / RetroPie / Abstract / Postman / Hotjar / MySQL / Omnigraffle / Trello / Invision / Miro / Figma / Google & Adobe Analytics / Twilio / Wordpress  / Whimsical / Lottie / Ryte / Crashlytics / iTunes Connect / Home Automation / Raspberry Pi / Home Assistant / Workflow Productivity / Notion / Slack / Teams / IoT / Jekyll / Netlify / HUGO / Visual Studio Code
+
+### Education & certificate
+
+- Certified Scrum Product Owner (CSPO)
+- MSc Entrepreneurship, Vrije Universiteit Amsterdam (2013)
+- BSc International Business Administration, Erasmus Universiteit Rotterdam (2009)
+- Languages: Dutch, English, Italian
 
 ### Download
 - [Resume in PDF](/docs/CV_Carlo_Bloks_EN.pdf) 

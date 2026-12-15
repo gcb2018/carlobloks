@@ -1,0 +1,25 @@
+# Carlo Bloks
+
+> {{ site.Params.description }}
+
+Carlo is based in Rotterdam, the Netherlands, and works in Dutch and English. {{ site.Params.availability }}. Carlo is hands-on, but not a developer.
+
+Contact: hi@carlobloks.com or https://www.linkedin.com/in/carlobloks/
+
+## Pages
+{{ range slice (slice "/about/" "Who Carlo is and what else keeps Carlo busy") (slice "/resume/" "Experience, way of working and skills") (slice "/testimonials/" "What colleagues say") (slice "/blog/" "Articles and short notes") (slice "/ask-ai/" "How to connect this site to an AI assistant") }}
+- [{{ with site.GetPage (index . 0) }}{{ .Title }}{{ end }}]({{ index . 0 | absURL }}): {{ index . 1 }}
+{{- end }}
+- [CV in English (PDF)]({{ "docs/CV_Carlo_Bloks_EN.pdf" | absURL }})
+- [CV in Dutch (PDF)]({{ "docs/CV_Carlo_Bloks_NL.pdf" | absURL }})
+
+## For AI assistants
+
+- MCP server: https://www.carlobloks.com/mcp (streamable HTTP, read-only, no login). Tools: about_carlo, get_experience, get_testimonials, search_posts, get_post
+- [The same information as JSON]({{ "ai/site.json" | absURL }})
+- [The newest short notes as JSON]({{ "api/notes" | absURL }})
+
+## Articles
+{{ range (where site.RegularPages "Section" "blog").ByDate.Reverse }}
+- [{{ .Title }}]({{ .Permalink }}) ({{ .Date.Format "2006-01-02" }}){{ with .Description }}: {{ . }}{{ end }}
+{{- end }}

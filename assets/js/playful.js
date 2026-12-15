@@ -12,6 +12,17 @@
     });
   });
 
+  // Copy buttons.
+  document.querySelectorAll('[data-copy]').forEach(function (button) {
+    var label = button.textContent;
+    button.addEventListener('click', function () {
+      navigator.clipboard.writeText(button.dataset.copy).then(function () {
+        button.textContent = button.dataset.done;
+        setTimeout(function () { button.textContent = label; }, 2000);
+      }).catch(function () {});
+    });
+  });
+
   // Homepage: wave back.
   var wave = document.querySelector('.wave');
   if (wave) {

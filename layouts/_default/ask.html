@@ -1,0 +1,7 @@
+{{- define "main" }}
+<article class="post-single">
+  <header class="post-header"><h1 class="post-title">{{ .Title }}</h1></header>
+  <div class="ask-address"><code>https://www.carlobloks.com<wbr>/mcp</code><button type="button" data-copy="https://www.carlobloks.com/mcp" data-done="{{ i18n "copied" }}">{{ i18n "copy" }}</button></div>
+  <div class="post-content">{{ .Content }}</div>
+</article>
+{{- end }}
