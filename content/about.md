@@ -8,7 +8,7 @@ TocOpen: true
 ---
 
 ### About me
-I'm a freelance Product Owner who bridges business and technology. I work closely with developers, get new things live quickly and steer on data.
+I'm a freelance Technical Product Manager and Product Owner who bridges business and technology. I work closely with developers, get new things live quickly and steer on data.
 
 From early on I have been curious about how things work and why. I take things apart to see the inside, and then I try to get them working again. That's still how I work: I dive into a topic until I understand it, so I can ask better questions and make better choices.
 

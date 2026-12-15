@@ -7,7 +7,7 @@ TocOpen: true
 ---
 
 ### Over mij
-Ik ben freelance Product Owner en verbind business en techniek. Ik werk nauw samen met developers, breng nieuwe dingen snel live en stuur op data.
+Ik ben freelance Technical Product Manager en Product Owner en verbind business en techniek. Ik werk nauw samen met developers, breng nieuwe dingen snel live en stuur op data.
 
 Van jongs af aan ben ik nieuwsgierig naar hoe dingen werken en waarom. Ik haal dingen uit elkaar om te zien hoe het vanbinnen zit, en dan probeer ik ze weer aan de praat te krijgen. Zo werk ik nog steeds: ik duik in een onderwerp tot ik het snap, zodat ik betere vragen kan stellen en betere keuzes kan maken.
 
