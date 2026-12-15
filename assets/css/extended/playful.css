@@ -24,9 +24,18 @@
 @keyframes launch { 0% { transform: none; animation-timing-function: ease-in-out; } 12% { transform: translateY(5px); animation-timing-function: cubic-bezier(.6, 0, .9, .5); } 60% { transform: translate(40vw, -110vh) scale(1.8); opacity: 1; } 61% { transform: translateY(24px); opacity: 0; animation-timing-function: ease-out; } 80% { transform: translateY(24px); opacity: 0; animation-timing-function: ease-out; } 100% { transform: none; opacity: 1; } }
 
 .show-phone { padding: 0; border: 0; border-bottom: 1px solid; background: none; color: var(--accent); font: inherit; line-height: 1.2; cursor: pointer; }
-.house-line { display: block; margin: 0 auto 20px; padding: 0; border: 0; background: none; color: var(--secondary); font: inherit; font-size: 13px; line-height: 1.6; cursor: pointer; }
-.house-line[hidden] { display: none; }
+.house { display: flex; align-items: baseline; justify-content: center; gap: 6px; margin: 0 auto 20px; color: var(--secondary); font-size: 13px; line-height: 1.6; touch-action: pan-y; }
+.house[hidden] { display: none; }
+.house-line { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: inherit; cursor: pointer; transition: opacity .2s; }
 .house-line:hover { color: var(--primary); }
+.house-line.house-fade { opacity: 0; }
+.house-arrow { padding: 0 4px; border: 0; background: none; color: inherit; font: inherit; font-size: 1.2em; line-height: 1; cursor: pointer; opacity: 0; transition: opacity .2s; }
+.house-arrow:hover, .house-arrow:focus-visible { color: var(--primary); }
+.house-count { font-size: .8em; opacity: 0; transition: opacity .2s; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.house:hover .house-arrow, .house:focus-within .house-arrow, .house:hover .house-count, .house:focus-within .house-count { opacity: 1; }
+@media (hover: none) { .house-arrow, .house-count { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .house-line, .house-arrow, .house-count { transition: none; } }
 .home-house { min-height: 24px; margin-top: 8px; }
-.home-house .house-line { margin: 0; text-align: start; font-size: 15px; }
+.home-house .house { justify-content: flex-start; margin: 0; font-size: 15px; }
+.home-house .house-line { text-align: start; }
 @media screen and (max-width: 600px) { .home-house { min-height: 48px; } }

@@ -1,5 +1,5 @@
 // The quiet line below the intro on the homepage, and in the footer elsewhere, with numbers from Carlo's house (netlify/functions/house.mjs).
-// It starts with the sun. Each click shows the next line. No fresh numbers: no line.
+// A random line first; ‹ › or a click to move, and on the homepage it moves on by itself. No fresh numbers: no line.
 (function () {
   var line = document.querySelector('.house-line');
   if (!line) return;
@@ -139,15 +139,73 @@
     if (typeof data.sensors === 'number') add('sensors', { sensors: data.sensors });
     return out;
   }
-  function show() {
-    line.hidden = !lines.length;
-    if (lines.length) line.textContent = lines[shown % lines.length];
+  // After the line: ‹ 3/14 › to go back and forth. Click the line itself: next.
+  // On the homepage it moves on by itself every 7 seconds, until someone hovers, focuses or takes over.
+  var box = document.createElement('div');
+  box.className = 'house';
+  box.hidden = true;
+  line.parentNode.insertBefore(box, line);
+  var arrow = function (cls, label, text) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'house-arrow ' + cls; b.setAttribute('aria-label', label); b.textContent = text;
+    return b;
+  };
+  var prev = arrow('house-prev', nl ? 'Vorige' : 'Previous', '‹');
+  var next = arrow('house-next', nl ? 'Volgende' : 'Next', '›');
+  var count = document.createElement('span');
+  count.className = 'house-count';
+  count.setAttribute('aria-hidden', 'true');
+  line.hidden = false;
+  box.append(line, prev, count, next);
+
+  var auto = !!line.closest('.home-house') && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var paused = false, started = false, timer = null;
+  // While it moves by itself, screen readers are not told about every new line.
+  line.setAttribute('aria-live', auto ? 'off' : 'polite');
+
+  function show(fade) {
+    box.hidden = !lines.length;
+    if (!lines.length) return;
+    var i = ((shown % lines.length) + lines.length) % lines.length;
+    var put = function () { line.textContent = lines[i]; count.textContent = (i + 1) + '/' + lines.length; line.classList.remove('house-fade'); };
+    if (fade) { line.classList.add('house-fade'); setTimeout(put, 200); } else put();
   }
+  function step(by, byHand) {
+    if (byHand && auto) { auto = false; clearInterval(timer); line.setAttribute('aria-live', 'polite'); }
+    shown += by;
+    show(!byHand);
+  }
+  function tick() { if (auto && !paused && document.visibilityState === 'visible') step(1, false); }
+
+  line.addEventListener('click', function () { step(1, true); });
+  next.addEventListener('click', function () { step(1, true); });
+  prev.addEventListener('click', function () { step(-1, true); });
+  box.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { step(1, true); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { step(-1, true); e.preventDefault(); }
+  });
+  var touchX = null;
+  box.addEventListener('touchstart', function (e) { touchX = e.touches[0].clientX; paused = true; }, { passive: true });
+  box.addEventListener('touchend', function (e) {
+    var dx = touchX === null ? 0 : e.changedTouches[0].clientX - touchX;
+    touchX = null; paused = false;
+    if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1, true);
+  }, { passive: true });
+  box.addEventListener('mouseenter', function () { paused = true; });
+  box.addEventListener('mouseleave', function () { paused = false; });
+  box.addEventListener('focusin', function () { paused = true; });
+  box.addEventListener('focusout', function () { paused = false; });
+
   function load() {
     if (document.visibilityState !== 'visible') return;
-    fetch('/api/house').then(function (r) { return r.ok ? r.json() : {}; }).then(function (data) { lines = linesFor(data); show(); }).catch(function () {});
+    fetch('/api/house').then(function (r) { return r.ok ? r.json() : {}; }).then(function (data) {
+      lines = linesFor(data);
+      // A different first line each visit.
+      if (!started && lines.length) { shown = Math.floor(Math.random() * lines.length); started = true; }
+      show(false);
+      if (auto && !timer) timer = setInterval(tick, 7000);
+    }).catch(function () {});
   }
-  line.addEventListener('click', function () { shown++; show(); });
   load();
   setInterval(load, 5 * MINUTE);
   document.addEventListener('visibilitychange', load);
