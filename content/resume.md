@@ -13,7 +13,7 @@ TocOpen: true
 
 *{{< availability >}}*
 
-Curious what others [say about me](/testimonials/)?
+Curious what others [say about me](/testimonials/)? Or [ask your AI about me](/ask-ai/).
 
 Freelance Technical Product Manager and Product Owner with 15+ years of experience helping teams turn ideas into reliable, user-focused digital products.
 
@@ -64,6 +64,13 @@ We implemented and optimized the entire Adobe suite to enable the 4 countries in
 * **Platforms and cloud:** Salesforce (SFCC, SFSC, SFMC), Adobe Experience Manager, Magento, Adyen, Algolia, AWS (Lambda, Aurora, SES, Route 53), Docker, Supabase, Postgres, SQLite, Netlify, Vercel, GraphQL and REST APIs, Postman, OAuth (Auth0, Kinde), Resend
 * **Front-end I can read:** React, TypeScript, Vite, Tailwind, Hugo
 * **Home lab:** Home Assistant, Node-RED, Raspberry Pi, UniFi, Tailscale, Pi-hole
+
+### Education & certificate
+
+- Certified Scrum Product Owner (CSPO)
+- MSc Entrepreneurship, Vrije Universiteit Amsterdam (2013)
+- BSc International Business Administration, Erasmus Universiteit Rotterdam (2009)
+- Languages: Dutch, English, Italian
 
 ### Download
 - [Resume in PDF](/docs/CV_Carlo_Bloks_EN.pdf) 

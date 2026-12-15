@@ -11,7 +11,7 @@ TocOpen: true
 
 *{{< availability >}}*
 
-Benieuwd wat anderen [over mij zeggen](/testimonials/) (Engels)?
+Benieuwd wat anderen [over mij zeggen](/testimonials/) (Engels)? Of [vraag je AI naar mij](/nl/ask-ai/).
 
 Freelance Technical Product Manager en Product Owner met meer dan 15 jaar ervaring in het helpen van teams om ideeën om te zetten in betrouwbare digitale producten waarin de gebruiker centraal staat.
 
@@ -62,6 +62,13 @@ We hebben de volledige Adobe-suite geïmplementeerd en geoptimaliseerd, zodat de
 * **Platforms en cloud:** Salesforce (SFCC, SFSC, SFMC), Adobe Experience Manager, Magento, Adyen, Algolia, AWS (Lambda, Aurora, SES, Route 53), Docker, Supabase, Postgres, SQLite, Netlify, Vercel, GraphQL- en REST-API's, Postman, OAuth (Auth0, Kinde), Resend
 * **Front-end die ik kan lezen:** React, TypeScript, Vite, Tailwind, Hugo
 * **Thuislab:** Home Assistant, Node-RED, Raspberry Pi, UniFi, Tailscale, Pi-hole
+
+### Opleiding en certificaat
+
+- Certified Scrum Product Owner (CSPO)
+- MSc Entrepreneurship, Vrije Universiteit Amsterdam (2013)
+- BSc International Business Administration, Erasmus Universiteit Rotterdam (2009)
+- Talen: Nederlands, Engels, Italiaans
 
 ### Download
 - [Cv in pdf](/docs/CV_Carlo_Bloks_NL.pdf)
