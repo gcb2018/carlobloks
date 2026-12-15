@@ -115,3 +115,8 @@
 
 - id: copied
   translation: "Gekopieerd!"
+
+- id: read_time
+  translation:
+    one: "1 min lezen"
+    other: "{{ .Count }} min lezen"

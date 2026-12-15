@@ -1,0 +1,34 @@
+# On every pull request and on main: build the site like Netlify does, then run the tests and the site check.
+name: Check
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install Hugo (the same version as netlify.toml)
+        run: |
+          version=$(sed -n 's/^ *HUGO_VERSION *= *"\(.*\)"/\1/p' netlify.toml)
+          curl -sSL "https://github.com/gohugoio/hugo/releases/download/v${version}/hugo_extended_${version}_linux-amd64.tar.gz" | tar -xz -C /usr/local/bin hugo
+          hugo version
+      - name: Build the site
+        run: hugo --quiet
+        env:
+          HUGO_ENV: production
+      - name: Tests (house line, notes, AI connection)
+        run: npm test
+      - name: Site check (links, phone numbers, English and Dutch, sitemap)
+        run: npm run check
