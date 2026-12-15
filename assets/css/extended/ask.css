@@ -2,3 +2,4 @@
 .ask-address code { color: var(--primary); font-size: 16px; overflow-wrap: break-word; }
 .ask-address button { flex-shrink: 0; padding: 8px 16px; border: 0; border-radius: 8px; background: var(--accent); color: #1d1e20; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
 @media (max-width: 480px) { .ask-address { padding-left: 14px; } .ask-address code { font-size: 14px; } }
+.footer .ask-link { display: block; margin: 4px 0 6px; }
