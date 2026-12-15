@@ -51,7 +51,7 @@
   translation: "Search and shortcuts"
 
 - id: cm_placeholder
-  translation: "Where do you want to go?"
+  translation: "Search or ask a question"
 
 - id: cm_empty
   translation: "Nothing found. Try another word."
@@ -103,3 +103,18 @@
 
 - id: copied
   translation: "Copied!"
+
+- id: cm_answers
+  translation: "Quick answer"
+
+- id: cm_found
+  translation: "On the site"
+
+- id: cm_suggest
+  translation: "Ask a question"
+
+- id: cm_shortcuts
+  translation: "Pages and shortcuts"
+
+- id: cm_noanswer
+  translation: "No direct answer here. Ask me, or ask your own AI:"

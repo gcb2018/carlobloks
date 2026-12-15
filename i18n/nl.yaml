@@ -63,7 +63,7 @@
   translation: "Zoeken en snelkoppelingen"
 
 - id: cm_placeholder
-  translation: "Waar wil je heen?"
+  translation: "Zoek of stel een vraag"
 
 - id: cm_empty
   translation: "Niets gevonden. Probeer een ander woord."
@@ -120,3 +120,18 @@
   translation:
     one: "1 min lezen"
     other: "{{ .Count }} min lezen"
+
+- id: cm_answers
+  translation: "Kort antwoord"
+
+- id: cm_found
+  translation: "Op de site"
+
+- id: cm_suggest
+  translation: "Stel een vraag"
+
+- id: cm_shortcuts
+  translation: "Pagina's en snelkoppelingen"
+
+- id: cm_noanswer
+  translation: "Hier geen direct antwoord. Vraag het mij, of vraag je eigen AI:"

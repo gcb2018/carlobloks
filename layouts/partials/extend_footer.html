@@ -29,7 +29,16 @@ language toggle: that one first has to save the choice. */ -}}
 {{- range (where site.Sites.Default.RegularPages "Section" "blog").ByDate.Reverse -}}
 {{- $items = $items | append (dict "g" (i18n "cm_blog") "t" .Title "u" .RelPermalink "k" (delimit (.Params.tags | default slice) " ")) -}}
 {{- end -}}
-{{- $list := resources.FromString (printf "js/menu.%s.json" site.Language.Lang) (dict "placeholder" (i18n "cm_placeholder") "empty" (i18n "cm_empty") "label" (i18n "command_menu") "items" $items | jsonify) | fingerprint -}}
-{{- with slice (resources.Get "js/menu.js") (resources.Get "js/notes.js") (resources.Get "js/house.js") (resources.Get "js/playful.js") | resources.Concat "js/site.js" | minify | fingerprint }}
+{{- /* Quick answers (data/answers.yaml) and the text of every page, for questions typed in the menu. */ -}}
+{{- $answers := slice -}}
+{{- range $a := site.Data.answers -}}
+{{- with index . site.Language.Lang -}}
+{{- $answers = $answers | append (dict "id" $a.id "q" .q "a" (replace .a "{availability}" site.Params.availability) "u" .link "keys" ($a.keys | default slice) "s" ($a.suggest | default false)) -}}
+{{- end -}}
+{{- end -}}
+{{- $search := partialCached "search-index.html" . site.Language.Lang -}}
+{{- $labels := dict "answers" (i18n "cm_answers") "found" (i18n "cm_found") "suggest" (i18n "cm_suggest") "shortcuts" (i18n "cm_shortcuts") "noanswer" (i18n "cm_noanswer") -}}
+{{- $list := resources.FromString (printf "js/menu.%s.json" site.Language.Lang) (dict "placeholder" (i18n "cm_placeholder") "empty" (i18n "cm_empty") "label" (i18n "command_menu") "items" $items "answers" $answers "search" $search.RelPermalink "labels" $labels | jsonify) | fingerprint -}}
+{{- with slice (resources.Get "js/find.js") (resources.Get "js/menu.js") (resources.Get "js/notes.js") (resources.Get "js/house.js") (resources.Get "js/playful.js") | resources.Concat "js/site.js" | minify | fingerprint }}
 <script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" data-build="{{ $build | jsonify }}" data-menu="{{ $list.RelPermalink }}"></script>
 {{- end }}
