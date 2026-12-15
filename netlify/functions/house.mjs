@@ -28,6 +28,8 @@ const GAS_METER_START = { month: '2026-12', reading: 9740.3 };
 
 const inHolland = (time, part) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Amsterdam', year: 'numeric', month: '2-digit', day: '2-digit' }).format(time).slice(0, part === 'month' ? 7 : 10);
 const isNumber = (value, min, max) => typeof value === 'number' && Number.isFinite(value) && value >= min && value <= max;
+const isDate = (value) => typeof value === 'string' && value.length < 40 && !Number.isNaN(Date.parse(value));
+const isVersion = (value) => typeof value === 'string' && /^[\w.\-]{1,20}$/.test(value);
 const optional = (value, min, max) => (isNumber(value, min, max) ? value : null);
 const monthBefore = (month, years) => `${Number(month.slice(0, 4)) - years}${month.slice(4)}`;
 const previousMonth = (month) => {
@@ -77,16 +79,28 @@ function readBody(body) {
     outdoor: optional(body.outdoor, -40, 50),            // °C, public weather
     fossil: optional(body.fossil, 0, 100),               // % fossil on the Dutch grid, public
     tomorrow: optional(body.tomorrow, 0, 150),           // kWh the panels expect tomorrow
-    upSince: typeof body.upSince === 'string' && !Number.isNaN(Date.parse(body.upSince)) ? body.upSince.slice(0, 10) : null,
+    upSince: isDate(body.upSince) ? body.upSince.slice(0, 10) : null,
+    // Only whether Home Assistant and its operating system are up to date, never which devices wait for an update.
+    versions: isVersion(body.core) && isVersion(body.coreLatest) && isVersion(body.os) && isVersion(body.osLatest)
+      ? { core: body.core, coreLatest: body.coreLatest, os: body.os, osLatest: body.osLatest } : null,
+    backupAt: isDate(body.backupAt) ? new Date(body.backupAt).toISOString() : null,
+    sensors: isNumber(body.sensors, 1, 100000) ? Math.round(body.sensors) : null,
   };
 }
 
-// Cents for one kWh of warmth. Airco: power price / COP (rated 3.7 at 7°C, less when it's colder).
-// Gas: about 8.8 kWh of warmth per m³ (9.77 kWh, boiler about 90%). Below -12°C the airco stays off.
+// Cents for one kWh of warmth, with the same numbers as the heating flow in Node-RED (Climate Control, v39):
+// airco COP = 3.0 + 0.1 per °C outside, between 1.5 and 4.0; gas 9.77 kWh per m³ and a boiler of 90%;
+// the airco only wins when it is at least 10% cheaper; below -12°C the airco stays off.
 function heatCost(outdoor, power, gas) {
   if (outdoor === null || gas === null) return null;
-  const cop = outdoor >= 7 ? 3.7 : outdoor >= 0 ? 3 : 2.3;
-  return { outdoor: Math.round(outdoor), airco: outdoor < -12 ? null : Math.round(power / cop), gas: Math.round((gas * 100) / 8.8) };
+  const cop = Math.min(4, Math.max(1.5, 3 + 0.1 * outdoor));
+  const aircoCents = power / cop, gasCents = (gas * 100) / (9.77 * 0.9);
+  return {
+    outdoor: Math.round(outdoor),
+    airco: outdoor < -12 ? null : Math.round(aircoCents),
+    gas: Math.round(gasCents),
+    winner: outdoor < -12 ? 'gas' : aircoCents <= gasCents * 0.9 ? 'airco' : 'gas',
+  };
 }
 
 export default async (req) => {
@@ -127,6 +141,7 @@ export default async (req) => {
       gasStart, gasHistory,
       gasPrice: body.gasPrice, outdoor: body.outdoor, fossil: body.fossil,
       tomorrow: body.tomorrow, upSince: body.upSince,
+      versions: body.versions ?? last.versions ?? null, backupAt: body.backupAt ?? last.backupAt ?? null, sensors: body.sensors ?? last.sensors ?? null,
     });
     return new Response('OK');
   }
@@ -141,6 +156,9 @@ export default async (req) => {
     fossil: typeof data.fossil === 'number' ? Math.round(data.fossil) : null,
     tomorrow: typeof data.tomorrow === 'number' ? Math.round(data.tomorrow * 10) / 10 : null,
     upSince: data.upSince ?? null,
+    versions: data.versions ?? null,
+    backupAt: data.backupAt ?? null,
+    sensors: data.sensors ?? null,
   } : {};
   return Response.json(visible, {
     headers: { 'Cache-Control': 'public, max-age=60', 'Netlify-CDN-Cache-Control': 'public, max-age=120' },

@@ -24,23 +24,27 @@
     batteryFull: ['🔋 Mijn thuisbatterij is vol. Bewaard voor vanavond.'],
     batteryEmpty: ['🪫 Mijn thuisbatterij is zo goed als leeg ({soc}%). Hij wacht op goedkope stroom.'],
     batteryRest: ['🔋 Mijn thuisbatterij staat op {soc}% en neemt even pauze.'],
-    payback: ['💶 Mijn thuisbatterij heeft al €{earned} terugverdiend. Nog €{toGo} te gaan. Geduld.', '💶 De thuisbatterij: €{earned} terugverdiend, €{toGo} te gaan. We komen er wel.'],
+    payback: ['💶 Mijn thuisbatterij heeft al €{earned} bespaard. Nog €{toGo} en hij heeft zichzelf terugverdiend. Geduld.', '💶 De thuisbatterij heeft €{earned} bespaard. Nog €{toGo} tot hij zichzelf heeft terugverdiend.'],
     gasLess: ['🔥 Nog steeds aardgas, maar minder: {m3} m³ in {month}. Een jaar eerder: {prev}.'],
     gasSame: ['🔥 Nog steeds aardgas: {m3} m³ in {month}, ongeveer evenveel als een jaar eerder. We werken eraan.'],
     gasMore: ['🔥 Nog steeds aardgas: {m3} m³ in {month}, tegen {prev} een jaar eerder. Dat moet beter.'],
     gasBefore: [' Voor de airco was het {old}.'],
-    gasYearLess: ['🔥 Aardgas dit jaar tot en met {month}: {ytd} m³. Dezelfde maanden vorig jaar: {prev}. Het gaat de goede kant op.'],
-    gasYearMore: ['🔥 Aardgas dit jaar tot en met {month}: {ytd} m³. Dezelfde maanden vorig jaar: {prev}. Daar ben ik niet trots op.'],
-    heatAirco: ['🧠 Het is {outdoor}°C buiten. Warmte uit de airco kost nu zo’n {airco} cent per kWh, uit gas {gas} cent. Het huis kiest de airco.'],
-    heatGas: ['🧠 Het is {outdoor}°C buiten. Warmte uit gas kost nu zo’n {gas} cent per kWh, uit de airco {airco} cent. Vandaag wint de cv-ketel.'],
-    heatCold: ['🧠 Het is {outdoor}°C buiten, te koud voor de airco. De cv-ketel doet het werk.'],
+    gasYearLess: ['🔥 Aardgas dit jaar tot en met {month}: {ytd} m³. In dezelfde maanden vorig jaar: {prev}. Het gaat de goede kant op.'],
+    gasYearMore: ['🔥 Aardgas dit jaar tot en met {month}: {ytd} m³. In dezelfde maanden vorig jaar: {prev}. Daar ben ik niet trots op.'],
+    heatAirco: ['🧠 Het is {outdoor}°C buiten. Een kWh warmte kost nu zo’n {airco} cent met de airco en {gas} cent met gas. De airco is nu dus de goedkoopste kachel.'],
+    heatGas: ['🧠 Het is {outdoor}°C buiten. Een kWh warmte kost nu zo’n {gas} cent met gas en {airco} cent met de airco. De cv-ketel is nu dus de goedkoopste.'],
+    heatCold: ['🧠 Het is {outdoor}°C buiten, te koud voor de airco. Dan doet de cv-ketel het werk.'],
     gridDirty: ['🌍 Het Nederlandse stroomnet draait nu voor {fossil}% op fossiel. De batterij springt bij waar het kan.'],
     gridMixed: ['🌍 Het Nederlandse stroomnet draait nu voor {fossil}% op fossiel.'],
     gridClean: ['🌍 Het Nederlandse stroomnet draait nu maar voor {fossil}% op fossiel. Goed moment om te laden.'],
-    tomorrowPoor: ['🔮 Morgen verwachten mijn panelen {tomorrow} kWh. Winter, hè.'],
-    tomorrowFair: ['🔮 Morgen verwachten mijn panelen {tomorrow} kWh.'],
-    tomorrowGood: ['🔮 Morgen verwachten mijn panelen {tomorrow} kWh. Zonnebril klaarleggen.'],
-    uptime: ['🖥️ Home Assistant draait hier al {days} dagen zonder herstart.']
+    tomorrowPoor: ['🔮 Volgens de voorspelling leveren mijn panelen morgen {tomorrow} kWh. Het is winter.'],
+    tomorrowFair: ['🔮 Volgens de voorspelling leveren mijn panelen morgen {tomorrow} kWh.'],
+    tomorrowGood: ['🔮 Volgens de voorspelling leveren mijn panelen morgen {tomorrow} kWh. Zonnebril klaarleggen.'],
+    uptime: ['🖥️ De server met Home Assistant draait al {days} dagen zonder herstart.'],
+    upToDate: ['🆕 Home Assistant {core} op besturingssysteem {os}: allebei de nieuwste versie.'],
+    updateWaiting: ['🆕 Home Assistant {core} draait hier, en er staat een update klaar. Komt goed.'],
+    backup: ['💾 De back-up van Home Assistant is {when} gelukt.'],
+    sensors: ['👀 Home Assistant houdt hier {sensors} sensoren in de gaten. Niet allemaal even nuttig.']
   } : {
     night: ['🌙 The sun is down, so my solar panels have the night off.'],
     none: ['☁️ My solar panels are waiting for the sun.'],
@@ -61,23 +65,27 @@
     batteryFull: ['🔋 My home battery is full. Saving it for tonight.'],
     batteryEmpty: ['🪫 My home battery is almost empty ({soc}%). Waiting for cheap power.'],
     batteryRest: ['🔋 My home battery is at {soc}% and taking a break.'],
-    payback: ['💶 My home battery has earned back €{earned} so far. €{toGo} to go. Patience.', '💶 The home battery: €{earned} earned back, €{toGo} to go. We’ll get there.'],
+    payback: ['💶 My home battery has saved €{earned} so far. Another €{toGo} and it has paid for itself. Patience.', '💶 The home battery has saved €{earned}. €{toGo} to go before it has paid for itself.'],
     gasLess: ['🔥 Still on gas, but less: {m3} m³ in {month}. A year earlier: {prev}.'],
     gasSame: ['🔥 Still on gas: {m3} m³ in {month}, about the same as a year earlier. Working on it.'],
     gasMore: ['🔥 Still on gas: {m3} m³ in {month}, against {prev} a year earlier. Must do better.'],
     gasBefore: [' Before the airco it was {old}.'],
-    gasYearLess: ['🔥 Gas this year up to {month}: {ytd} m³. Same months last year: {prev}. Going the right way.'],
-    gasYearMore: ['🔥 Gas this year up to {month}: {ytd} m³. Same months last year: {prev}. Not proud of that one.'],
-    heatAirco: ['🧠 It’s {outdoor}°C outside. Heat from the airco costs about {airco} cents per kWh right now, from gas {gas} cents. The house picks the airco.'],
-    heatGas: ['🧠 It’s {outdoor}°C outside. Heat from gas costs about {gas} cents per kWh right now, from the airco {airco} cents. The boiler wins today.'],
-    heatCold: ['🧠 It’s {outdoor}°C outside, too cold for the airco. The boiler does the work.'],
+    gasYearLess: ['🔥 Gas used this year through {month}: {ytd} m³. Same months last year: {prev}. Heading the right way.'],
+    gasYearMore: ['🔥 Gas used this year through {month}: {ytd} m³. Same months last year: {prev}. Not proud of that one.'],
+    heatAirco: ['🧠 It’s {outdoor}°C outside. A kWh of heat costs about {airco} cents from the airco right now and {gas} cents from gas. So the airco is the cheaper heater.'],
+    heatGas: ['🧠 It’s {outdoor}°C outside. A kWh of heat costs about {gas} cents from gas right now and {airco} cents from the airco. So the boiler is the cheaper one.'],
+    heatCold: ['🧠 It’s {outdoor}°C outside, too cold for the airco. The boiler takes over.'],
     gridDirty: ['🌍 The Dutch grid runs on {fossil}% fossil fuel right now. The battery helps out where it can.'],
     gridMixed: ['🌍 The Dutch grid runs on {fossil}% fossil fuel right now.'],
     gridClean: ['🌍 The Dutch grid runs on only {fossil}% fossil fuel right now. Good time to charge.'],
-    tomorrowPoor: ['🔮 Tomorrow my panels expect {tomorrow} kWh. Winter, you know.'],
-    tomorrowFair: ['🔮 Tomorrow my panels expect {tomorrow} kWh.'],
-    tomorrowGood: ['🔮 Tomorrow my panels expect {tomorrow} kWh. Sunglasses ready.'],
-    uptime: ['🖥️ Home Assistant has been running here for {days} days without a restart.']
+    tomorrowPoor: ['🔮 The forecast gives my panels {tomorrow} kWh tomorrow. It’s winter.'],
+    tomorrowFair: ['🔮 The forecast gives my panels {tomorrow} kWh tomorrow.'],
+    tomorrowGood: ['🔮 The forecast gives my panels {tomorrow} kWh tomorrow. Sunglasses ready.'],
+    uptime: ['🖥️ The server that runs Home Assistant has been up for {days} days without a reboot.'],
+    upToDate: ['🆕 Home Assistant {core} on operating system {os}: both the latest version.'],
+    updateWaiting: ['🆕 Home Assistant {core} runs here, and an update is waiting. I’ll get to it.'],
+    backup: ['💾 Home Assistant’s backup ran fine {when}.'],
+    sensors: ['👀 Home Assistant keeps an eye on {sensors} sensors here. Not all of them equally useful.']
   };
   var MINUTE = 60000, shown = 0, lines = [];
   var locale = nl ? 'nl-NL' : 'en-GB';
@@ -115,13 +123,20 @@
     if (g && typeof g.ytd === 'number' && typeof g.ytdPrev === 'number' && g.ytdPrev > 0) add(g.ytd < g.ytdPrev ? 'gasYearLess' : 'gasYearMore', { ytd: g.ytd, prev: g.ytdPrev, month: monthName(g.month) });
 
     var h = data.heat;
-    if (fresh && h) add(h.airco === null ? 'heatCold' : h.airco <= h.gas ? 'heatAirco' : 'heatGas', h);
+    if (fresh && h) add(h.airco === null ? 'heatCold' : h.winner === 'airco' ? 'heatAirco' : 'heatGas', h);
     if (fresh && typeof data.fossil === 'number') add(data.fossil >= 50 ? 'gridDirty' : data.fossil <= 25 ? 'gridClean' : 'gridMixed', { fossil: data.fossil });
     if (typeof data.tomorrow === 'number') add(data.tomorrow < 3 ? 'tomorrowPoor' : data.tomorrow < 15 ? 'tomorrowFair' : 'tomorrowGood', { tomorrow: data.tomorrow });
     if (data.upSince) {
       var days = Math.floor((Date.now() - Date.parse(data.upSince)) / (1440 * MINUTE));
       if (days >= 7) add('uptime', { days: days });
     }
+    var v = data.versions;
+    if (v) add(v.core === v.coreLatest && v.os === v.osLatest ? 'upToDate' : 'updateWaiting', { core: v.core, os: v.os });
+    if (data.backupAt) {
+      var hours = (Date.now() - Date.parse(data.backupAt)) / (60 * MINUTE);
+      if (hours < 36) add('backup', { when: hours < 18 ? (nl ? 'vannacht' : 'last night') : (nl ? 'gisteren' : 'yesterday') });
+    }
+    if (typeof data.sensors === 'number') add('sensors', { sensors: data.sensors });
     return out;
   }
   function show() {
