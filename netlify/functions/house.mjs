@@ -22,6 +22,10 @@ const GAS_HISTORY = {
   '2026-07': 23, '2026-08': 13, '2026-09': 24, '2026-10': 43, '2026-11': 89,
 };
 
+// Gas meter reading (m³) at the start of the month the code started counting in.
+// 9787.142 on 2026-12-15 minus the 46.84 m³ Home Assistant counted for December up to then.
+const GAS_METER_START = { month: '2026-12', reading: 9740.3 };
+
 const inHolland = (time, part) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Amsterdam', year: 'numeric', month: '2-digit', day: '2-digit' }).format(time).slice(0, part === 'month' ? 7 : 10);
 const isNumber = (value, min, max) => typeof value === 'number' && Number.isFinite(value) && value >= min && value <= max;
 const optional = (value, min, max) => (isNumber(value, min, max) ? value : null);
@@ -33,7 +37,9 @@ const previousMonth = (month) => {
 
 // What a visitor may see about gas: the last finished month and the year so far, both with a year earlier.
 function gasForVisitors(history, thisMonth) {
-  const last = previousMonth(thisMonth);
+  // Just after a new month the last one may not be known yet (no meter reading): then the one before.
+  let last = previousMonth(thisMonth);
+  if (typeof history[last] !== 'number') last = previousMonth(last);
   if (typeof history[last] !== 'number') return null;
   const year = last.slice(0, 4);
   let ytd = 0, ytdPrev = 0, complete = true;
@@ -66,7 +72,7 @@ function readBody(body) {
   return {
     sun: Math.round(body.sun / 10) * 10, night: body.night, price: Math.round(body.price * 100), today: Math.round(body.today * 10) / 10,
     battery, payback,
-    gasMonth: optional(body.gasMonth, 0, 2000),          // this month so far: kept, never shown
+    gasMeter: optional(body.gasMeter, 0, 1000000),       // meter reading in m³: kept, never shown
     gasPrice: optional(body.gasPrice, 0, 10),            // euro per m³, all in
     outdoor: optional(body.outdoor, -40, 50),            // °C, public weather
     fossil: optional(body.fossil, 0, 100),               // % fossil on the Dutch grid, public
@@ -101,10 +107,14 @@ export default async (req) => {
     // First message of a new day: the last count of the day before is final.
     if (last.day === inHolland(now - DAY)) yesterday = last.today;
 
-    // First message of a new month: the last total of the month before is final.
-    const gasHistory = { ...GAS_HISTORY, ...(last.gasHistory || {}) };
-    if (last.gasMonthOf && last.gasMonthOf !== month && typeof last.gasMonth === 'number') gasHistory[last.gasMonthOf] = Math.round(last.gasMonth);
-    const gasMonth = body.gasMonth ?? (last.gasMonthOf === month ? last.gasMonth : null);
+    // First meter reading in a new month: the month before is the difference with its first reading.
+    // A reading that is missing for a while (the Toon drops off Wi-Fi) changes nothing.
+    const gasHistory = { ...(last.gasHistory || {}) };
+    let gasStart = last.gasStart || GAS_METER_START;
+    if (body.gasMeter !== null && gasStart.month !== month) {
+      if (body.gasMeter >= gasStart.reading) gasHistory[gasStart.month] = Math.round(body.gasMeter - gasStart.reading);
+      gasStart = { month, reading: body.gasMeter };
+    }
 
     // The battery changes at most once an hour.
     const batteryFresh = body.battery && (!last.batteryAt || now - last.batteryAt >= HOUR);
@@ -114,7 +124,7 @@ export default async (req) => {
       updated: now, day, sun: body.sun, night: body.night, price: body.price, today: body.today, yesterday,
       battery: batteryFresh ? body.battery : last.battery ?? null, batteryAt: batteryFresh ? now : last.batteryAt ?? null,
       payback: body.payback ?? last.payback ?? null,
-      gasMonth, gasMonthOf: month, gasHistory,
+      gasStart, gasHistory,
       gasPrice: body.gasPrice, outdoor: body.outdoor, fossil: body.fossil,
       tomorrow: body.tomorrow, upSince: body.upSince,
     });
