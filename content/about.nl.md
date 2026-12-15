@@ -7,27 +7,53 @@ TocOpen: true
 ---
 
 ### Over mij
-Ik ben freelance Technical Product Manager en Product Owner. Ik verbind business en techniek en help teams digitale producten op te leveren.
+Ik ben freelance Product Owner en verbind business en techniek. Ik werk nauw samen met developers, breng nieuwe dingen snel live en stuur op data.
 
-Vooruit willen komen, problemen oplossen en elke dag iets beter worden: dat drijft me, zowel in mijn werk als privé. Ik stel de status quo graag ter discussie en probeer graag een compleet nieuwe aanpak uit.
+Van jongs af aan ben ik nieuwsgierig naar hoe dingen werken en waarom. Ik haal dingen uit elkaar om te zien hoe het vanbinnen zit, en dan probeer ik ze weer aan de praat te krijgen. Zo werk ik nog steeds: ik duik in een onderwerp tot ik het snap, zodat ik betere vragen kan stellen en betere keuzes kan maken.
 
-Van jongs af aan ben ik nieuwsgierig en wil ik begrijpen hoe dingen werken en waarom. Ik wil altijd iets nieuws leren en duik dan helemaal in het onderwerp. Of ik haal iets uit elkaar om te zien hoe het vanbinnen zit, en of ik het weer aan de praat krijg.
+Ideeën beginnen vaak groot. Mijn kracht is ze opknippen in kleine stukken die een team snel kan opleveren, en die dan live krijgen. Ik hou niet van eindeloze vergaderingen of plannen die alleen op papier bestaan. Probeer iets, kijk naar de data en beslis: weggooien of verbeteren.
 
-Dat zie je ook terug in mijn loopbaan. Ik heb veel ervaring met innovatieprojecten en Agile development, voor websites en voor mobiele en webapplicaties. Ik ben een echte 'digital native' en heb ervaring met elk touchpoint van de gebruiker. Naast een diepgaande kennis van alles wat bij een goede Product Owner hoort, kan ik helpen met vragen als:
-* 'Hoe krijg ik bezoekers naar mijn website?' (en zijn dat de juiste bezoekers op de juiste touchpoints)
-* 'Hoe zorg ik dat de gebruiker _customer journey X en Y_ kan doorlopen op mijn site of in mijn app?' (en hoe maken we die ervaring beter)
-* 'Hoe houden we onze gebruikers betrokken?'
-* 'Hoe verhogen we de conversie?'
-* 'Wat gebeurt er in de back-end van systeem Z?'
-* 'Hoe meten en volgen we 123?' enzovoort.
+Daarom werk ik graag met wat ik _makers_ noem: developers en experts die zelfstandig opleveren en graag iets nieuws oppakken.
 
-(Bekijk ook mijn [cv](/nl/resume/) voor meer details)
+### Waar ik in geloof
+1. **Alleen live leer je echt.** Kleine stappen, vaak releasen, zo nodig achter een feature flag. Een plan op papier bewijst niets.
+2. **Klaar is: live, en je ziet dat het werkt.** Monitoring, logging en data horen bij de feature, niet bij later.
+3. **AI hoort in het team, niet in een pilot.** Gebruik het nu bij bouwen, testen en reviewen, met mensen die controleren.
 
-Ideeën beginnen vaak klein, en mensen zijn er altijd goed in om er iets heel groots van te maken. Mijn kracht is dat ik die grote, conceptuele ideeën kan opknippen in kleinere stukken die realistisch zijn en op korte termijn opgeleverd kunnen worden. Die kleinere stukken kan ik vervolgens goed overbrengen aan het team en de experts die ze gaan ontwikkelen.
+Meer hierover in [A product owner is not a gatekeeper](/blog/product-owner-not-a-gatekeeper/) (Engels).
 
-Natuurlijk begin je met een goed plan, maar ik ga graag snel aan de slag. Ik verspil geen tijd aan eindeloze vergaderingen en plannen die alleen op papier bestaan. Mijn doel is om snel iets uit te proberen, het te analyseren en aan het werk te gaan. Werkt het niet, dan gooien we het weg en hebben we in korte tijd een waardevolle les geleerd. Werkt het wel: mooi, dan gaan we het verbeteren!
+### Waar ik pas
+**Past goed:**
+* Product Owner van een ontwikkelteam dat zelf bouwt en oplevert: een platform, een app, interne tools of koppelingen.
+* Teams die sneller willen opleveren, met kleinere stappen, meer geautomatiseerde tests en betere monitoring.
+* Organisaties die AI willen inzetten bij het bouwen van software.
+* Werk waarbij de product owner de techniek moet snappen: API's, data en koppelingen.
 
-Daarom werk ik graag met wat ik '_makers_' noem, en omring ik me graag met ze. Collega's en experts die zelfstandig kunnen opleveren, niet terugdeinzen voor iets nieuws en ook graag willen leren. Veel uitproberen en snel ontdekken wat wel en niet werkt: ik geniet er echt van om daar deel van uit te maken.
+**Past minder:**
+* Marketingrollen: campagnes, advertentiepixels, SEA en SEO, marketingautomatisering.
+* Een rol als Scrum master of projectmanager zonder productverantwoordelijkheid.
+* Developerrollen. Ik ben hands-on, maar ik ben geen developer.
+* Rollen die alleen over eisen en documenten gaan, ver van het team.
+
+Geen voorkeur voor een branche.
+
+### Hoe ik bij blijf
+Ik ben product owner, dus het team bepaalt hoe het gebouwd wordt. Maar ik weet waar ze mee werken, omdat ik het zelf gebruik:
+
+* **AI bij het bouwen.** In mijn zijproject [PLOTT](https://www.plottbuild.com) bouwen AI-agents features met Claude Code en Codex. Elke wijziging krijgt geautomatiseerde tests, een AI-review en mijn akkoord voordat hij live gaat.
+* **MCP-servers.** PLOTT is te gebruiken vanuit Claude en ChatGPT, met een echte login. En [deze site heeft er ook een](/nl/ask-ai/): je AI kan hem vragen over mij stellen.
+* **CI/CD en kwaliteit.** GitHub Actions, linters, Playwright-tests en een preview voor elke wijziging. Ik lees code en review pull requests.
+* **Monitoring.** Thuis laten watchdogs en Uptime Kuma me weten als een back-up of een dienst faalt, voordat iemand het merkt. Op het werk open ik zelf Grafana of Kibana bij een incident.
+* **Een huis dat meerekent.** Home Assistant en Node-RED kiezen de cv-ketel of de airco op basis van het weer, zonnestroom en energieprijzen. [Meer hieronder](#at-home).
+
+De volledige lijst met tools staat op mijn [cv](/nl/resume/#skills-tools).
+
+### Praktisch
+* {{< availability >}}.
+* Freelance, 32 tot 40 uur per week. Direct of via een bureau.
+* Hybride, overal in Nederland.
+* Nederlands, Engels en Italiaans.
+* Mijn tarief is op aanvraag. [Vraag het me gerust](#get-in-touch).
 
 ### Wat me verder bezighoudt {#at-home}
 Mijn gezin, op de eerste plaats. Ik ben gelukkig getrouwd en we hebben één dochter. Zij zijn ook mijn eerlijkste gebruikers, want ik bouw graag dingen die onze dagen thuis wat makkelijker maken.
