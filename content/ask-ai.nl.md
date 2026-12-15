@@ -13,7 +13,9 @@ Zoek je een product owner? Dan kun je je eigen AI-assistent deze site laten leze
 
 Gebruik je Claude Code?
 
-`claude mcp add --transport http carlobloks https://www.carlobloks.com/mcp`
+```sh
+claude mcp add --transport http carlobloks https://www.carlobloks.com/mcp
+```
 
 ### Wat je kunt vragen
 

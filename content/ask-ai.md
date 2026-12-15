@@ -13,7 +13,9 @@ Looking for a product owner? You can let your own AI assistant read this site. I
 
 Do you use Claude Code?
 
-`claude mcp add --transport http carlobloks https://www.carlobloks.com/mcp`
+```sh
+claude mcp add --transport http carlobloks https://www.carlobloks.com/mcp
+```
 
 ### Things you could ask
 
