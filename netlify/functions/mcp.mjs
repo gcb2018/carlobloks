@@ -18,12 +18,14 @@ const TOOLS = [
   { name: 'get_post', title: 'Read a post', description: 'The full text of one article or note.', inputSchema: { type: 'object', properties: { slug: { type: 'string', description: 'The slug from search_posts' } }, required: ['slug'], additionalProperties: false } },
 ].map((tool) => ({ ...tool, annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } }));
 
+// Keyed by deploy: a warm function can outlive a deploy, and then it must not keep the old resume.
 let cached;
-async function loadSite(origin) {
-  if (cached && cached.until > Date.now()) return cached.site;
-  const answer = await fetch(origin + '/ai/site.json');
+async function loadSite(origin, context) {
+  const deploy = context?.deploy?.id || '';
+  if (cached && cached.deploy === deploy && cached.until > Date.now()) return cached.site;
+  const answer = await fetch(origin + '/ai/site.json?deploy=' + encodeURIComponent(deploy), { cache: 'no-store' });
   if (!answer.ok) throw new Error('site.json: ' + answer.status);
-  cached = { site: await answer.json(), until: Date.now() + 5 * 60 * 1000 };
+  cached = { site: await answer.json(), deploy, until: Date.now() + 5 * 60 * 1000 };
   return cached.site;
 }
 
@@ -41,7 +43,7 @@ async function loadNotes(context) {
 }
 
 async function run(name, input, origin, context) {
-  const site = await loadSite(origin);
+  const site = await loadSite(origin, context);
   if (name === 'about_carlo') return [
     '# Carlo Bloks', `${site.headline}. ${site.intro}`, `Availability: ${site.availability}`, 'Based in Rotterdam, the Netherlands. Languages: Dutch, English, Italian.', CONTACT,
     '## What a client gets', site.hire.map((p) => `- ${p.title}: ${p.text}`).join('\n'),
