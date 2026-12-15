@@ -1,9 +1,16 @@
 {
   "name": "carlobloks",
   "private": true,
-  "description": "Only for netlify/functions. The site itself is built with Hugo.",
+  "description": "Only for netlify/functions and the checks. The site itself is built with Hugo.",
   "type": "module",
   "dependencies": {
     "@netlify/blobs": "^11.1.13"
+  },
+  "scripts": {
+    "test": "node --test --experimental-test-module-mocks \"test/*.test.mjs\"",
+    "check": "node scripts/check-site.mjs public"
+  },
+  "engines": {
+    "node": ">=22.3"
   }
 }

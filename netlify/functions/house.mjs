@@ -103,13 +103,14 @@ function heatCost(outdoor, power, gas) {
   };
 }
 
-export default async (req) => {
+// The tests pass their own key; the site uses KEY_HASH.
+export const makeHandler = (keyHash = KEY_HASH) => async (req) => {
   const store = getStore({ name: 'house', consistency: 'strong' });
 
   if (req.method === 'POST') {
     const key = (req.headers.get('authorization') || '').replace(/^Bearer /, '');
     const hash = createHash('sha256').update(key).digest();
-    if (!timingSafeEqual(hash, Buffer.from(KEY_HASH, 'hex'))) return new Response('No', { status: 401 });
+    if (!timingSafeEqual(hash, Buffer.from(keyHash, 'hex'))) return new Response('No', { status: 401 });
 
     const body = readBody(await req.json().catch(() => null));
     if (!body) return new Response('Wrong numbers', { status: 400 });
@@ -164,5 +165,7 @@ export default async (req) => {
     headers: { 'Cache-Control': 'public, max-age=60', 'Netlify-CDN-Cache-Control': 'public, max-age=120' },
   });
 };
+
+export default makeHandler();
 
 export const config = { path: '/api/house', method: ['GET', 'POST'] };

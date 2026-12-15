@@ -100,7 +100,8 @@ async function fetchPicture(url) {
   } catch { return null; }
 }
 
-export default async (req, context) => {
+// The tests pass their own key; the site uses KEY_HASH.
+export const makeHandler = (keyHash = KEY_HASH) => async (req, context) => {
   const { notes, photos } = stores(context), url = new URL(req.url);
   const newestFirst = async () => (await notes.list()).blobs.map((b) => b.key).sort().reverse();
 
@@ -119,7 +120,7 @@ export default async (req, context) => {
   }
 
   const key = (req.headers.get('authorization') || '').replace(/^Bearer /, '').trim().toUpperCase();
-  if (!timingSafeEqual(createHash('sha256').update(key).digest(), Buffer.from(KEY_HASH, 'hex'))) return text('The key is not right.', 401);
+  if (!timingSafeEqual(createHash('sha256').update(key).digest(), Buffer.from(keyHash, 'hex'))) return text('The key is not right.', 401);
 
   const form = await req.formData().catch(() => null);
   if (!form) return text('Nothing arrived.', 400);
@@ -154,5 +155,7 @@ export default async (req, context) => {
   await notes.setJSON(id, note);
   return text('Posted! ' + url.origin + '/blog/' + forVisitors(note).path);
 };
+
+export default makeHandler();
 
 export const config = { path: ['/api/notes', '/api/notes/photo/:code'], method: ['GET', 'POST'], rateLimit: { windowSize: 60, windowLimit: 100, aggregateBy: ['ip', 'domain'] } };
