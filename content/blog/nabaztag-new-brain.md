@@ -1,7 +1,7 @@
 ---
 layout: post
 title:  "My Nabaztag got a new brain"
-date:   2026-12-21 13:00:00 +0100
+date:   2026-12-21 12:00:00 +0100
 categories: home
 description: A wifi rabbit from twenty years ago, brought back by its community, and now it talks back. A weekend project on top of other people's great work.
 tags: ["raspberry", "pi", "home"]
