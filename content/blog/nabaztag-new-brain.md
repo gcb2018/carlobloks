@@ -11,7 +11,7 @@ draft: false
 
 About twenty years ago I got a Nabaztag: a white plastic rabbit with wifi, made by the French company [Violet](https://en.wikipedia.org/wiki/Nabaztag). It read out the weather and messages, its belly lit up in different colours and its ears turned to show its mood. I had a lot of fun with it. For a gadget from that time it felt almost alive.
 
-![A drawing of a white Nabaztag rabbit with its ears tilted and its lights on](/images/nabaztag/rabbit.svg)
+{{< figure src="/images/nabaztag/my-nabaztag.jpg" alt="My Nabaztag, one ear up and one tilted, sitting on a beer glass on the kitchen table" width="540" >}}
 
 Then it went quiet. Violet went bankrupt, the new owner switched the servers off in 2011, and without them the rabbit couldn't do much. Mine ended up on a shelf, looking cute and doing nothing.
 
