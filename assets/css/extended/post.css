@@ -1,0 +1,4 @@
+/* Figures in blog posts: space above and below, so the text doesn't stick to the image. */
+.post-content figure {
+    margin: 28px 0;
+}
